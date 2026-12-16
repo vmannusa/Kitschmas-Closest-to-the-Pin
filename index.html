@@ -1,0 +1,4672 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>KITSCHMAS: Closest to the Pin</title>
+  <meta name="description" content="A live multiplayer Christmas movie trivia golf tournament party game with Closest-to-the-Pin scoring, an interactive SVG putting green, championship scorecard, and White Elephant tracker." />
+  <meta property="og:title" content="KITSCHMAS: Closest to the Pin" />
+  <meta property="og:description" content="A live multiplayer Christmas movie trivia golf tournament party game with Closest-to-the-Pin scoring, an interactive SVG putting green, championship scorecard, and White Elephant tracker." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#0B3B24" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Kitschmas" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B3B24'/%3E%3Cellipse cx='32' cy='48' rx='18' ry='6' fill='%23165B33'/%3E%3Crect x='31' y='13' width='2.5' height='35' rx='1' fill='%23FAF7F0'/%3E%3Cpath d='M33.5 14 L52 21 L33.5 28 Z' fill='%23C81E32'/%3E%3Ccircle cx='32.25' cy='12' r='2.5' fill='%23D4AF37'/%3E%3Ccircle cx='21' cy='46' r='3.5' fill='%23FAF7F0'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --masters: #0B3B24;
+      --masters-deep: #072818;
+      --fairway: #165B33;
+      --fairway-hover: #124B2A;
+      --green-turf: #1E7543;
+      --cream: #FAF7F0;
+      --linen: #F2ECE0;
+      --paper: #FFFFFF;
+      --crimson: #C81E32;
+      --crimson-soft: #FDF2F3;
+      --crimson-border: #F2C2C8;
+      --gold: #D4AF37;
+      --gold-ink: #8C6D0B;
+      --gold-soft: #FCF8E8;
+      --gold-border: #EBD894;
+      --ink: #13221A;
+      --muted: #4E6156;
+      --subtle: #708278;
+      --border: #E2DACB;
+      --border-strong: #C9BFA9;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --shadow-card: 0 1px 2px rgba(11, 59, 36, 0.05), 0 8px 24px rgba(11, 59, 36, 0.06);
+      --font-display: 'Fraunces', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background-color: var(--cream);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: var(--font-display);
+      letter-spacing: -0.015em;
+      text-wrap: balance;
+      margin: 0;
+    }
+
+    .mono, .tabular {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    button, input, select {
+      font: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      padding: 0;
+      transition: transform 150ms var(--ease), background-color 150ms var(--ease), border-color 150ms var(--ease), color 150ms var(--ease), opacity 150ms var(--ease);
+    }
+
+    button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 2px;
+    }
+
+    button:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    /* ============================================================
+       TOP NAVIGATION BAR (Strict 3-Zone Contract)
+    ============================================================ */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--masters);
+      color: var(--cream);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.28);
+    }
+
+    .topbar-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      height: 58px;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--cream);
+      text-decoration: none;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.18rem;
+      white-space: nowrap;
+      flex-shrink: 0;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-link svg {
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+
+    .topnav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .nav-link {
+      color: rgba(250, 247, 240, 0.78);
+      font-size: 0.92rem;
+      font-weight: 500;
+      white-space: nowrap;
+      flex-shrink: 0;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      position: relative;
+      padding: 0 2px;
+    }
+
+    .nav-link:hover {
+      color: #FFFFFF;
+    }
+
+    .nav-link.active {
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+
+    .nav-link.active::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 8px;
+      height: 2px;
+      background: var(--gold);
+      border-radius: 1px;
+    }
+
+    .topbar-action {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+    }
+
+    .btn-header {
+      background: var(--gold);
+      color: var(--masters-deep);
+      font-weight: 700;
+      font-size: 0.86rem;
+      padding: 9px 16px;
+      min-height: 40px;
+      border-radius: var(--radius-sm);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .btn-header:hover {
+      background: #DFBE50;
+    }
+
+    .btn-header-ghost {
+      color: var(--cream);
+      border: 1px solid rgba(250, 247, 240, 0.34);
+      font-weight: 600;
+      font-size: 0.85rem;
+      padding: 8px 14px;
+      min-height: 40px;
+      border-radius: var(--radius-sm);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .btn-header-ghost:hover {
+      background: rgba(250, 247, 240, 0.1);
+      border-color: rgba(250, 247, 240, 0.6);
+    }
+
+    /* ============================================================
+       LAYOUT SHELL
+    ============================================================ */
+    .app-shell {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 24px 20px 64px;
+    }
+
+    .workspace-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 20px;
+      padding-bottom: 16px;
+      margin-bottom: 22px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.875rem;
+      color: var(--muted);
+    }
+
+    .meta-strip strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .meta-sep {
+      color: var(--border-strong);
+      user-select: none;
+    }
+
+    .toolbar-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* ============================================================
+       BUTTONS & INPUTS
+    ============================================================ */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 10px 20px;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 0.92rem;
+      white-space: nowrap;
+      flex-shrink: 0;
+      line-height: 1.2;
+    }
+
+    .btn:active:not(:disabled) {
+      transform: scale(0.985);
+    }
+
+    .btn-sm {
+      min-height: 38px;
+      padding: 7px 14px;
+      font-size: 0.84rem;
+    }
+
+    .btn-lg {
+      min-height: 50px;
+      padding: 12px 26px;
+      font-size: 1rem;
+    }
+
+    .btn-primary {
+      background: var(--fairway);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--fairway-hover);
+    }
+
+    .btn-masters {
+      background: var(--masters);
+      color: var(--cream);
+    }
+
+    .btn-masters:hover:not(:disabled) {
+      background: var(--masters-deep);
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: var(--masters-deep);
+    }
+
+    .btn-gold:hover:not(:disabled) {
+      background: #DFBE50;
+    }
+
+    .btn-crimson {
+      background: var(--crimson);
+      color: #FFFFFF;
+    }
+
+    .btn-crimson:hover:not(:disabled) {
+      background: #A91728;
+    }
+
+    .btn-outline {
+      background: var(--paper);
+      color: var(--ink);
+      border: 1px solid var(--border-strong);
+    }
+
+    .btn-outline:hover:not(:disabled) {
+      background: var(--linen);
+      border-color: var(--masters);
+    }
+
+    .btn-subtle {
+      background: var(--linen);
+      color: var(--ink);
+    }
+
+    .btn-subtle:hover:not(:disabled) {
+      background: #E7DFCF;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .input {
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--paper);
+      color: var(--ink);
+      font-size: 1rem;
+      transition: border-color 150ms var(--ease), box-shadow 150ms var(--ease);
+    }
+
+    .input:focus {
+      outline: none;
+      border-color: var(--fairway);
+      box-shadow: 0 0 0 3px rgba(22, 91, 51, 0.14);
+    }
+
+    .input-code {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      text-align: center;
+      font-size: 1.35rem;
+    }
+
+    .input-guess {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 1.65rem;
+      min-height: 58px;
+      padding: 12px 18px;
+      text-align: center;
+      letter-spacing: 0.02em;
+    }
+
+    /* ============================================================
+       SURFACES & CARDS (Single-Elevation Discipline)
+    ============================================================ */
+    .surface {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+    }
+
+    .surface-pad {
+      padding: 24px;
+    }
+
+    .surface-clubhouse {
+      background: var(--masters);
+      color: var(--cream);
+      border: 1px solid rgba(212, 175, 55, 0.32);
+      border-radius: var(--radius-lg);
+    }
+
+    .divider {
+      height: 1px;
+      background: var(--border);
+      margin: 20px 0;
+      border: none;
+    }
+
+    /* ============================================================
+       LANDING / CLUBHOUSE ENTRY
+    ============================================================ */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .hero-clubhouse {
+      padding: 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 88% 18%, rgba(212, 175, 55, 0.16), transparent 44%),
+        radial-gradient(circle at 12% 92%, rgba(200, 30, 50, 0.14), transparent 40%),
+        linear-gradient(155deg, #0D472B 0%, #0B3B24 58%, #072818 100%);
+    }
+
+    .hero-kicker {
+      font-size: 0.85rem;
+      color: rgba(250, 247, 240, 0.76);
+      font-weight: 500;
+      margin-bottom: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hero-title {
+      font-size: clamp(2.15rem, 4.1vw, 3.35rem);
+      line-height: 1.07;
+      color: #FFFFFF;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .hero-title em {
+      color: var(--gold);
+      font-style: italic;
+    }
+
+    .hero-desc {
+      color: rgba(250, 247, 240, 0.86);
+      font-size: 1.02rem;
+      max-width: 52ch;
+      margin: 0 0 28px;
+    }
+
+    .hero-facts {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      padding-top: 22px;
+      border-top: 1px solid rgba(250, 247, 240, 0.16);
+    }
+
+    .hero-fact-num {
+      font-family: var(--font-mono);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1.2;
+    }
+
+    .hero-fact-label {
+      font-size: 0.82rem;
+      color: rgba(250, 247, 240, 0.78);
+      margin-top: 3px;
+    }
+
+    .entry-panel {
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .segmented {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 4px;
+      padding: 4px;
+      background: var(--linen);
+      border-radius: 10px;
+      margin-bottom: 22px;
+    }
+
+    .segmented button {
+      min-height: 40px;
+      padding: 8px 10px;
+      border-radius: 7px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .segmented button.active {
+      background: var(--paper);
+      color: var(--masters);
+      box-shadow: 0 1px 3px rgba(11, 59, 36, 0.12);
+    }
+
+    .form-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .mode-note {
+      font-size: 0.83rem;
+      color: var(--muted);
+      line-height: 1.5;
+      padding-top: 16px;
+      margin-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .mode-note a, .link-btn {
+      color: var(--fairway);
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    /* ============================================================
+       LOBBY VIEW
+    ============================================================ */
+    .lobby-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    .room-code-display {
+      font-family: var(--font-mono);
+      font-size: clamp(2.4rem, 5vw, 3.6rem);
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      color: var(--gold);
+      line-height: 1.1;
+      margin: 6px 0 8px;
+    }
+
+    .qr-wrap {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      margin-top: 18px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(250, 247, 240, 0.18);
+    }
+
+    .qr-box {
+      width: 128px;
+      height: 128px;
+      background: #FFFFFF;
+      padding: 8px;
+      border-radius: 10px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .qr-box svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .settings-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .setting-row:last-child {
+      border-bottom: none;
+    }
+
+    .setting-title {
+      font-weight: 600;
+      font-size: 0.92rem;
+      color: var(--ink);
+    }
+
+    .setting-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .toggle-btn {
+      min-width: 72px;
+      min-height: 36px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      border: 1px solid var(--border-strong);
+      background: var(--linen);
+      color: var(--muted);
+    }
+
+    .toggle-btn.on {
+      background: var(--masters);
+      border-color: var(--masters);
+      color: var(--cream);
+    }
+
+    .roster-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .roster-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+      min-height: 50px;
+    }
+
+    .roster-item:last-child {
+      border-bottom: none;
+    }
+
+    .roster-name {
+      font-weight: 600;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .roster-status {
+      font-size: 0.84rem;
+      color: var(--muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .roster-status.locked {
+      color: var(--fairway);
+      font-weight: 600;
+    }
+
+    /* ============================================================
+       ACTIVE HOLE PLAY LAYOUT
+    ============================================================ */
+    .play-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.48fr) minmax(300px, 0.72fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    .hole-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px 18px;
+      margin-bottom: 12px;
+    }
+
+    .hole-kicker {
+      font-size: 0.86rem;
+      color: var(--muted);
+      font-weight: 500;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hole-kicker strong {
+      color: var(--masters);
+      font-weight: 700;
+    }
+
+    .hole-kicker .tiebreaker-label {
+      color: var(--crimson);
+      font-weight: 700;
+    }
+
+    .timer-readout {
+      font-family: var(--font-mono);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--masters);
+      white-space: nowrap;
+    }
+
+    .timer-readout.urgent {
+      color: var(--crimson);
+    }
+
+    .hole-question {
+      font-family: var(--font-display);
+      font-size: clamp(1.45rem, 2.5vw, 2.05rem);
+      line-height: 1.24;
+      color: var(--ink);
+      font-weight: 700;
+      margin: 0 0 20px;
+    }
+
+    /* ============================================================
+       INTERACTIVE SVG PUTTING GREEN
+    ============================================================ */
+    .green-stage {
+      position: relative;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: #104929;
+      border: 1px solid #0B3B24;
+      margin-bottom: 20px;
+    }
+
+    .green-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      user-select: none;
+    }
+
+    .golf-ball-group {
+      cursor: pointer;
+      transition: transform 650ms var(--ease), opacity 350ms var(--ease);
+    }
+
+    .golf-ball-group.selected .ball-ring {
+      stroke: var(--gold);
+      stroke-width: 3;
+      opacity: 1;
+    }
+
+    .hio-pulse {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: hioRing 1.9s var(--ease) infinite;
+    }
+
+    @keyframes hioRing {
+      0% { transform: scale(0.85); opacity: 0.9; }
+      100% { transform: scale(1.9); opacity: 0; }
+    }
+
+    .answer-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 20px;
+      padding: 16px 20px;
+      border-radius: var(--radius-md);
+      background: var(--masters);
+      color: var(--cream);
+      margin-bottom: 18px;
+    }
+
+    .answer-banner-value {
+      font-family: var(--font-display);
+      font-size: clamp(1.35rem, 2.4vw, 1.85rem);
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1.2;
+    }
+
+    .answer-banner-sub {
+      font-size: 0.86rem;
+      color: rgba(250, 247, 240, 0.82);
+    }
+
+    /* ============================================================
+       GUESS SUBMISSION BOX (Thumb-Friendly Mobile + Clean Desktop)
+    ============================================================ */
+    .guess-box {
+      padding: 20px;
+      border-radius: var(--radius-md);
+      background: var(--cream);
+      border: 1px solid var(--border);
+    }
+
+    .guess-input-row {
+      display: flex;
+      align-items: stretch;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .unit-adorn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 16px;
+      background: var(--linen);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: var(--masters);
+      font-size: 1.05rem;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .pass-player-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .pass-player-btn {
+      min-height: 46px;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--paper);
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .pass-player-btn.selected {
+      border-color: var(--masters);
+      background: var(--masters);
+      color: var(--cream);
+    }
+
+    .pass-player-btn.locked:not(.selected) {
+      border-color: rgba(22, 91, 51, 0.35);
+      background: #EFF7F2;
+      color: var(--masters);
+    }
+
+    /* ============================================================
+       HOST CALLS & RANKED REVEAL TABLE
+    ============================================================ */
+    .call-panel {
+      padding: 18px 20px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--gold-border);
+      background: var(--gold-soft);
+      margin-bottom: 18px;
+    }
+
+    .call-panel.ob-call {
+      border-color: var(--crimson-border);
+      background: var(--crimson-soft);
+    }
+
+    .call-panel h3 {
+      font-size: 1.15rem;
+      margin-bottom: 6px;
+      color: var(--ink);
+    }
+
+    .call-panel p {
+      margin: 0 0 14px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .call-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .reveal-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .reveal-table th {
+      text-align: left;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .reveal-table td {
+      padding: 12px 10px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.93rem;
+      vertical-align: middle;
+    }
+
+    .reveal-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .reveal-table tr.is-row-clickable {
+      cursor: pointer;
+    }
+
+    .reveal-table tr.is-row-clickable:hover {
+      background: var(--cream);
+    }
+
+    .reveal-table tr.is-selected {
+      background: var(--gold-soft);
+    }
+
+    .reveal-table tr.is-winner td:first-child {
+      color: var(--fairway);
+      font-weight: 700;
+    }
+
+    .reveal-table tr.is-ob {
+      color: var(--crimson);
+    }
+
+    .outcome-text-win {
+      color: var(--fairway);
+      font-weight: 700;
+    }
+
+    .outcome-text-hio {
+      color: var(--gold-ink);
+      font-weight: 700;
+    }
+
+    .outcome-text-ob {
+      color: var(--crimson);
+      font-weight: 700;
+    }
+
+    .host-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 18px;
+      margin-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* ============================================================
+       SCORECARD & WHITE ELEPHANT TRACKER
+    ============================================================ */
+    .scorecard-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--paper);
+    }
+
+    .scorecard-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 780px;
+      font-size: 0.84rem;
+    }
+
+    .scorecard-table th, .scorecard-table td {
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid #EFEAE0;
+      padding: 9px 7px;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .scorecard-table thead th {
+      background: var(--masters);
+      color: var(--cream);
+      font-weight: 600;
+      border-right-color: rgba(250, 247, 240, 0.14);
+    }
+
+    .scorecard-table thead th.current-hole-col {
+      background: var(--fairway);
+      color: var(--gold);
+    }
+
+    .scorecard-table th.sticky-col,
+    .scorecard-table td.sticky-col {
+      position: sticky;
+      left: 0;
+      z-index: 2;
+      text-align: left;
+      padding-left: 14px;
+      padding-right: 14px;
+      min-width: 140px;
+      max-width: 180px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .scorecard-table thead th.sticky-col {
+      background: var(--masters-deep);
+      z-index: 3;
+    }
+
+    .scorecard-table tbody td.sticky-col {
+      background: var(--paper);
+      font-weight: 600;
+    }
+
+    .scorecard-table tbody tr:nth-child(even) td {
+      background: #FCFBF7;
+    }
+
+    .scorecard-table tbody tr:nth-child(even) td.sticky-col {
+      background: #FCFBF7;
+    }
+
+    .cell-win {
+      background: #EAF5EE !important;
+      color: var(--masters);
+      font-weight: 700;
+    }
+
+    .cell-hio {
+      background: var(--gold-soft) !important;
+      color: var(--gold-ink);
+      font-weight: 700;
+    }
+
+    .cell-ob {
+      background: var(--crimson-soft) !important;
+      color: var(--crimson);
+      font-weight: 600;
+    }
+
+    .cell-total {
+      background: var(--linen) !important;
+      font-weight: 700;
+      color: var(--masters);
+    }
+
+    .hole-jump-btn {
+      color: inherit;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      width: 100%;
+      min-height: 28px;
+    }
+
+    .hole-jump-btn:hover {
+      color: var(--gold);
+      text-decoration: underline;
+    }
+
+    .leaderboard-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 24px;
+      margin-top: 24px;
+    }
+
+    /* ============================================================
+       TV / PROJECTOR VIEW
+    ============================================================ */
+    body.tv-mode {
+      background: var(--masters-deep);
+      color: var(--cream);
+    }
+
+    body.tv-mode .topbar {
+      background: #051D11;
+    }
+
+    body.tv-mode .app-shell {
+      max-width: 1420px;
+      padding: 20px 28px 44px;
+    }
+
+    body.tv-mode .workspace-toolbar {
+      border-bottom-color: rgba(250, 247, 240, 0.16);
+    }
+
+    body.tv-mode .meta-strip,
+    body.tv-mode .meta-strip strong {
+      color: var(--cream);
+    }
+
+    body.tv-mode .surface {
+      background: #0F472B;
+      border-color: rgba(212, 175, 55, 0.3);
+      color: var(--cream);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+    }
+
+    body.tv-mode .hole-question {
+      color: #FFFFFF;
+      font-size: clamp(2rem, 3.2vw, 2.95rem);
+    }
+
+    body.tv-mode .hole-kicker,
+    body.tv-mode .hole-kicker strong,
+    body.tv-mode .roster-name,
+    body.tv-mode .roster-status,
+    body.tv-mode .reveal-table th,
+    body.tv-mode .reveal-table td,
+    body.tv-mode .field-label {
+      color: rgba(250, 247, 240, 0.92);
+    }
+
+    body.tv-mode .roster-item,
+    body.tv-mode .reveal-table th,
+    body.tv-mode .reveal-table td,
+    body.tv-mode .divider,
+    body.tv-mode .host-bar {
+      border-color: rgba(250, 247, 240, 0.16);
+    }
+
+    body.tv-mode .reveal-table tr.is-row-clickable:hover,
+    body.tv-mode .reveal-table tr.is-selected {
+      background: rgba(212, 175, 55, 0.14);
+    }
+
+    body.tv-mode .reveal-table tr.is-ob,
+    body.tv-mode .outcome-text-ob {
+      color: #FF8E9B;
+    }
+
+    body.tv-mode .outcome-text-win,
+    body.tv-mode .roster-status.locked {
+      color: #7CF2A9;
+    }
+
+    body.tv-mode .outcome-text-hio {
+      color: var(--gold);
+    }
+
+    body.tv-mode .guess-box {
+      background: #0B3620;
+      border-color: rgba(250, 247, 240, 0.18);
+    }
+
+    body.tv-mode .btn-outline {
+      background: rgba(250, 247, 240, 0.08);
+      color: var(--cream);
+      border-color: rgba(250, 247, 240, 0.3);
+    }
+
+    body.tv-mode .btn-outline:hover:not(:disabled) {
+      background: rgba(250, 247, 240, 0.16);
+    }
+
+    body.tv-mode .call-panel {
+      background: rgba(212, 175, 55, 0.14);
+      border-color: rgba(212, 175, 55, 0.45);
+    }
+
+    body.tv-mode .call-panel h3,
+    body.tv-mode .call-panel p {
+      color: var(--cream);
+    }
+
+    body.tv-mode .call-panel.ob-call {
+      background: rgba(200, 30, 50, 0.22);
+      border-color: rgba(255, 142, 155, 0.45);
+    }
+
+    body.tv-mode .timer-readout {
+      color: var(--gold);
+      font-size: 1.55rem;
+    }
+
+    /* ============================================================
+       RULES DRAWER & MODALS
+    ============================================================ */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(7, 40, 24, 0.56);
+      backdrop-filter: blur(3px);
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .drawer-panel {
+      width: min(480px, 100%);
+      height: 100%;
+      background: var(--cream);
+      color: var(--ink);
+      overflow-y: auto;
+      padding: 28px 24px 40px;
+      box-shadow: -12px 0 36px rgba(0, 0, 0, 0.24);
+    }
+
+    .rule-item {
+      padding: 16px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .rule-item:last-child {
+      border-bottom: none;
+    }
+
+    .rule-title {
+      font-family: var(--font-display);
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--masters);
+      margin-bottom: 4px;
+    }
+
+    .rule-desc {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    /* ============================================================
+       TOAST & OFFLINE NOTICE
+    ============================================================ */
+    .toast-region {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 80;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .toast {
+      background: var(--masters-deep);
+      color: var(--cream);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      padding: 11px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      font-weight: 500;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+      pointer-events: auto;
+      max-width: 340px;
+    }
+
+    .toast.error {
+      background: #7F121F;
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+
+    .ceremony-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin: 24px 0;
+    }
+
+    .podium-card {
+      padding: 20px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--cream);
+      text-align: center;
+    }
+
+    .podium-card.first {
+      background: var(--gold-soft);
+      border-color: var(--gold-border);
+    }
+
+    .hidden { display: none !important; }
+
+    /* ============================================================
+       RESPONSIVE BREAKPOINTS
+    ============================================================ */
+    @media (max-width: 960px) {
+      .hero-grid,
+      .lobby-grid,
+      .play-grid,
+      .leaderboard-grid {
+        grid-template-columns: 1fr;
+      }
+      .ceremony-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .topbar-inner {
+        padding: 0 14px;
+        gap: 12px;
+        height: 54px;
+      }
+      .brand-link {
+        font-size: 1.02rem;
+      }
+      .topnav {
+        gap: 14px;
+      }
+      .nav-link {
+        font-size: 0.84rem;
+      }
+      .app-shell {
+        padding: 16px 14px 48px;
+      }
+      .hero-clubhouse,
+      .entry-panel,
+      .surface-pad {
+        padding: 18px;
+      }
+      .hero-facts {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+      .settings-grid {
+        grid-template-columns: 1fr;
+      }
+      .qr-wrap {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .guess-input-row {
+        flex-direction: column;
+      }
+      .unit-adorn {
+        min-height: 40px;
+      }
+      .btn-header, .btn-header-ghost {
+        padding: 7px 10px;
+        font-size: 0.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#home" class="brand-link" id="brandHomeBtn" aria-label="Kitschmas Closest to the Pin Home">
+        <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <circle cx="16" cy="16" r="14.5" stroke="#D4AF37" stroke-width="1.5" stroke-dasharray="3 2.5" opacity="0.85" />
+          <ellipse cx="16" cy="24.5" rx="8.5" ry="2.6" fill="#165B33" />
+          <rect x="15.25" y="6.5" width="1.7" height="18" rx="0.85" fill="#FAF7F0" />
+          <path d="M17 7 L26 10.6 L17 14.2 Z" fill="#C81E32" />
+          <circle cx="16.1" cy="6" r="1.4" fill="#D4AF37" />
+          <circle cx="10.8" cy="23.6" r="2.1" fill="#FAF7F0" />
+        </svg>
+        <span>Kitschmas</span>
+      </a>
+
+      <nav class="topnav" aria-label="Tournament Navigation">
+        <button type="button" class="nav-link active" data-nav="play" id="navPlay">Clubhouse</button>
+        <button type="button" class="nav-link" data-nav="scorecard" id="navScorecard">Scorecard</button>
+        <button type="button" class="nav-link" data-nav="rules" id="navRules">Rules</button>
+      </nav>
+
+      <div class="topbar-action" id="topbarAction">
+        <button type="button" class="btn-header" id="headerCtaBtn">Rules</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-shell" id="appRoot"></main>
+
+  <div class="drawer-backdrop hidden" id="rulesDrawer" role="dialog" aria-modal="true" aria-labelledby="rulesDrawerTitle">
+    <div class="drawer-panel">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;">
+        <h2 id="rulesDrawerTitle" style="font-size:1.5rem;color:var(--masters);">Tournament Rules</h2>
+        <button type="button" class="btn btn-outline btn-sm" id="closeRulesBtn">Close</button>
+      </div>
+      <p style="margin:0 0 14px;color:var(--muted);font-size:0.92rem;">
+        22 championship holes of Christmas movie numerical trivia. Play by classic <em>Closest to the Pin</em> and <em>The Price Is Right</em> rules.
+      </p>
+
+      <div class="rule-item">
+        <div class="rule-title">1. Closest Without Going Over Wins</div>
+        <p class="rule-desc">
+          The player with the lowest distance at or below the exact answer wins the hole and earns <strong>1 point</strong> (plus an optional White Elephant early pick).
+        </p>
+      </div>
+
+      <div class="rule-item">
+        <div class="rule-title">2. Out of Bounds (OB)</div>
+        <p class="rule-desc">
+          Going over the exact answer by even <span class="mono">0.01</span> lands your ball in the red Out of Bounds hazard. OB guesses cannot win a standard hole.
+        </p>
+      </div>
+
+      <div class="rule-item">
+        <div class="rule-title">3. Hole-in-One Bonus</div>
+        <p class="rule-desc">
+          Guessing the exact answer lands directly in the cup with a gold <strong>★ HIO</strong> ace badge and awards an optional <strong>+1 bonus point</strong> (configurable in Lobby settings). On Hole 22, both <span class="mono">552.9</span> and <span class="mono">553</span> count as a Hole-in-One.
+        </p>
+      </div>
+
+      <div class="rule-item">
+        <div class="rule-title">4. All-Over Rounds (Host's Call)</div>
+        <p class="rule-desc">
+          If every player goes Out of Bounds on a hole, the Host makes the call: either <strong>Nobody Wins This Hole</strong> or <strong>Closest Overall Takes It</strong>.
+        </p>
+      </div>
+
+      <div class="rule-item">
+        <div class="rule-title">5. Tiebreakers</div>
+        <p class="rule-desc">
+          When two or more players tie for closest, the Host decides between <strong>Share the Win</strong> (each tied winner gets 1 point) or launching a <strong>Sudden-Death Tiebreaker</strong> bonus hole exclusively for the tied players.
+        </p>
+      </div>
+
+      <div id="pwaInstallContainer" style="margin-top:22px;padding-top:18px;border-top:1px solid var(--border);" class="hidden">
+        <div style="font-weight:700;font-size:0.94rem;color:var(--masters);margin-bottom:6px;">Install as App</div>
+        <p id="pwaInstallDesc" style="margin:0 0 12px;font-size:0.86rem;color:var(--muted);">
+          Add Kitschmas to your home screen for quick full-screen party play.
+        </p>
+        <button type="button" class="btn btn-primary btn-sm" id="pwaInstallBtn">Install App</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+
+  <script src="./config.js"></script>
+  <script>
+  (() => {
+    'use strict';
+
+    /* ========================================================================
+       1. EXACT 22-HOLE QUESTION BANK + 8 VERIFIED SUDDEN-DEATH TIEBREAKERS
+    ======================================================================== */
+    const HOLES = [
+      {
+        num: 1,
+        question: "What year was It’s a Wonderful Life released?",
+        target: 1946,
+        display: "1946",
+        unit: "Year",
+        decimals: false,
+        prefix: "",
+        suffix: ""
+      },
+      {
+        num: 2,
+        question: "In Home Alone, what was the exact total bill for the McCallisters' 10 Little Nero's pizzas?",
+        target: 122.50,
+        display: "$122.50",
+        unit: "$",
+        decimals: true,
+        prefix: "$",
+        suffix: ""
+      },
+      {
+        num: 3,
+        question: "What year did the original animated How the Grinch Stole Christmas! TV special first air?",
+        target: 1966,
+        display: "1966",
+        unit: "Year",
+        decimals: false,
+        prefix: "",
+        suffix: ""
+      },
+      {
+        num: 4,
+        question: "How many \"imported Italian twinkle lights\" does Clark Griswold put on his house in National Lampoon's Christmas Vacation?",
+        target: 25000,
+        display: "25,000",
+        unit: "Lights",
+        decimals: false,
+        prefix: "",
+        suffix: " lights"
+      },
+      {
+        num: 5,
+        question: "What year was A Christmas Story released in theaters?",
+        target: 1983,
+        display: "1983",
+        unit: "Year",
+        decimals: false,
+        prefix: "",
+        suffix: ""
+      },
+      {
+        num: 6,
+        question: "In Die Hard, what floor of Nakatomi Plaza is the office Christmas party held on?",
+        target: 30,
+        display: "30th floor",
+        unit: "Floor",
+        decimals: false,
+        prefix: "",
+        suffix: ""
+      },
+      {
+        num: 7,
+        question: "What year was Elf released?",
+        target: 2003,
+        display: "2003",
+        unit: "Year",
+        decimals: false,
+        prefix: "",
+        suffix: ""
+      },
+      {
+        num: 8,
+        question: "How many minutes long is Elf?",
+        target: 97,
+        display: "97 minutes",
+        unit: "Minutes",
+        decimals: false,
+        prefix: "",
+        suffix: " min"
+      },
+      {
+        num: 9,
+        question: "What year was White Christmas (starring Bing Crosby) released?",
+        target: 1954,
+        display: "1954",
+        unit: "Year",
+        decimals: false,
+        prefix: "",
+        suffix: ""
+      },
+      {
+        num: 10,
+        question: "In Home Alone, how many family members were supposed to be on the trip to Paris (not counting the two van drivers)?",
+        target: 15,
+        display: "15",
+        unit: "People",
+        decimals: false,
+        prefix: "",
+        suffix: " people"
+      },
+      {
+        num: 11,
+        question: "What year was The Santa Clause (with Tim Allen) released?",
+        target: 1994,
+        display: "1994",
+        unit: "Year",
+        decimals: false,
+        prefix: "",
+        suffix: ""
+      },
+      {
+        num: 12,
+        question: "If you add up every single gift given across all 12 days in \"The Twelve Days of Christmas,\" how many total gifts do you get?",
+        target: 364,
+        display: "364",
+        unit: "Gifts",
+        decimals: false,
+        prefix: "",
+        suffix: " gifts"
+      },
+      {
+        num: 13,
+        question: "In Home Alone 2: Lost in New York, what is Kevin's exact room service bill at the Plaza Hotel?",
+        target: 967.43,
+        display: "$967.43",
+        unit: "$",
+        decimals: true,
+        prefix: "$",
+        suffix: ""
+      },
+      {
+        num: 14,
+        question: "What year did the original Rudolph the Red-Nosed Reindeer stop-motion TV special first air?",
+        target: 1964,
+        display: "1964",
+        unit: "Year",
+        decimals: false,
+        prefix: "",
+        suffix: ""
+      },
+      {
+        num: 15,
+        question: "In National Lampoon's Christmas Vacation, how much is the deposit check Clark writes for the swimming pool?",
+        target: 7500,
+        display: "$7,500",
+        unit: "$",
+        decimals: false,
+        prefix: "$",
+        suffix: ""
+      },
+      {
+        num: 16,
+        question: "What year was The Polar Express released in theaters?",
+        target: 2004,
+        display: "2004",
+        unit: "Year",
+        decimals: false,
+        prefix: "",
+        suffix: ""
+      },
+      {
+        num: 17,
+        question: "What year was Die Hard released?",
+        target: 1988,
+        display: "1988",
+        unit: "Year",
+        decimals: false,
+        prefix: "",
+        suffix: ""
+      },
+      {
+        num: 18,
+        question: "What year did the original animated Frosty the Snowman TV special first air?",
+        target: 1969,
+        display: "1969",
+        unit: "Year",
+        decimals: false,
+        prefix: "",
+        suffix: ""
+      },
+      {
+        num: 19,
+        question: "What year was The Holiday released?",
+        target: 2006,
+        display: "2006",
+        unit: "Year",
+        decimals: false,
+        prefix: "",
+        suffix: ""
+      },
+      {
+        num: 20,
+        question: "How many Academy Award-winning actors are in the cast of Four Christmases?",
+        target: 5,
+        display: "5 (Reese Witherspoon, Robert Duvall, Sissy Spacek, Mary Steenburgen, and Jon Voight)",
+        unit: "Actors",
+        decimals: false,
+        prefix: "",
+        suffix: ""
+      },
+      {
+        num: 21,
+        question: "In Gremlins, how much cash does Billy’s dad pay Mr. Wing’s grandson for Gizmo?",
+        target: 200,
+        display: "$200",
+        unit: "$",
+        decimals: false,
+        prefix: "$",
+        suffix: ""
+      },
+      {
+        num: 22,
+        question: "The highest-grossing Christmas movie of all time is the 2018 animated version of The Grinch. In millions of dollars, how much did it make at the worldwide box office?",
+        target: 552.9,
+        exactAliases: [552.9, 553],
+        display: "$553 million ($552.9 million)",
+        unit: "$ Millions",
+        decimals: true,
+        prefix: "$",
+        suffix: "M",
+        note: "Exact target is $552.9M (guessing 552.9 or 553 both count as a Hole-in-One)."
+      }
+    ];
+
+    const TIEBREAKERS = [
+      {
+        id: "tb1",
+        question: "Sudden-Death Tiebreaker: What year did A Charlie Brown Christmas first air on television?",
+        target: 1965,
+        display: "1965",
+        unit: "Year",
+        decimals: false,
+        prefix: "",
+        suffix: ""
+      },
+      {
+        id: "tb2",
+        question: "Sudden-Death Tiebreaker: What year was Love Actually released in theaters?",
+        target: 2003,
+        display: "2003",
+        unit: "Year",
+        decimals: false,
+        prefix: "",
+        suffix: ""
+      },
+      {
+        id: "tb3",
+        question: "Sudden-Death Tiebreaker: What year was the original Miracle on 34th Street released?",
+        target: 1947,
+        display: "1947",
+        unit: "Year",
+        decimals: false,
+        prefix: "",
+        suffix: ""
+      },
+      {
+        id: "tb4",
+        question: "Sudden-Death Tiebreaker: What year was Scrooged (starring Bill Murray) released?",
+        target: 1988,
+        display: "1988",
+        unit: "Year",
+        decimals: false,
+        prefix: "",
+        suffix: ""
+      },
+      {
+        id: "tb5",
+        question: "Sudden-Death Tiebreaker: What year was The Muppet Christmas Carol released?",
+        target: 1992,
+        display: "1992",
+        unit: "Year",
+        decimals: false,
+        prefix: "",
+        suffix: ""
+      },
+      {
+        id: "tb6",
+        question: "Sudden-Death Tiebreaker: In A Christmas Story, how many minutes long is the movie?",
+        target: 93,
+        display: "93 minutes",
+        unit: "Minutes",
+        decimals: false,
+        prefix: "",
+        suffix: " min"
+      },
+      {
+        id: "tb7",
+        question: "Sudden-Death Tiebreaker: What year was Tim Burton's The Nightmare Before Christmas released?",
+        target: 1993,
+        display: "1993",
+        unit: "Year",
+        decimals: false,
+        prefix: "",
+        suffix: ""
+      },
+      {
+        id: "tb8",
+        question: "Sudden-Death Tiebreaker: What year was Home Alone released in theaters?",
+        target: 1990,
+        display: "1990",
+        unit: "Year",
+        decimals: false,
+        prefix: "",
+        suffix: ""
+      }
+    ];
+
+    /* ========================================================================
+       2. WEB AUDIO SYNTHESIZER (No External Audio Files)
+    ======================================================================== */
+    const SoundFX = (() => {
+      let ctx = null;
+      let muted = localStorage.getItem('kitschmas_muted') === '1';
+
+      function ensureCtx() {
+        if (muted) return null;
+        if (!ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return null;
+          ctx = new AC();
+        }
+        if (ctx.state === 'suspended') {
+          ctx.resume().catch(() => {});
+        }
+        return ctx;
+      }
+
+      function tone(freq, startOffset, duration, type, gainPeak) {
+        const ac = ensureCtx();
+        if (!ac) return;
+        const now = ac.currentTime + startOffset;
+        const osc = ac.createOscillator();
+        const gain = ac.createGain();
+        osc.type = type || 'sine';
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(gainPeak || 0.14, now + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+        osc.connect(gain);
+        gain.connect(ac.destination);
+        osc.start(now);
+        osc.stop(now + duration + 0.02);
+      }
+
+      return {
+        isMuted: () => muted,
+        toggleMute() {
+          muted = !muted;
+          localStorage.setItem('kitschmas_muted', muted ? '1' : '0');
+          if (!muted) this.lockIn();
+          return muted;
+        },
+        lockIn() {
+          // Crisp tee strike + soft clubhouse click
+          tone(210, 0, 0.06, 'triangle', 0.18);
+          tone(784, 0.04, 0.14, 'sine', 0.12);
+          tone(1046.5, 0.09, 0.18, 'sine', 0.1);
+        },
+        tick() {
+          tone(880, 0, 0.05, 'triangle', 0.07);
+        },
+        reveal() {
+          // Warm ascending golf broadcast chime
+          const notes = [392.0, 493.88, 587.33, 783.99];
+          notes.forEach((n, i) => tone(n, i * 0.085, 0.36, 'triangle', 0.12));
+          tone(1174.66, 0.36, 0.55, 'sine', 0.09);
+        },
+        outOfBounds() {
+          // Low comedic double hazard buzzer
+          tone(164.81, 0, 0.24, 'sawtooth', 0.09);
+          tone(130.81, 0.22, 0.38, 'sawtooth', 0.1);
+        },
+        holeInOne() {
+          // Triumphant Masters fanfare + holiday shimmer
+          const fanfare = [
+            [523.25, 0.00, 0.18],
+            [659.25, 0.12, 0.18],
+            [783.99, 0.24, 0.22],
+            [1046.5, 0.38, 0.72],
+            [1318.5, 0.44, 0.65],
+            [1567.98, 0.50, 0.72]
+          ];
+          fanfare.forEach(([f, t, d]) => tone(f, t, d, 'triangle', 0.13));
+          // Sleigh bell sparkle overtones
+          [2093, 2637, 3136].forEach((f, idx) => tone(f, 0.52 + idx * 0.06, 0.32, 'sine', 0.05));
+        }
+      };
+    })();
+
+    /* ========================================================================
+       3. PURE JS / SVG QR CODE GENERATOR (ISO/IEC 18004 Byte Mode, ECC-L, V1-V8)
+    ======================================================================== */
+    const QRCodeSVG = (() => {
+      const EXP = new Uint8Array(512);
+      const LOG = new Uint8Array(256);
+      {
+        let x = 1;
+        for (let i = 0; i < 255; i++) {
+          EXP[i] = x;
+          LOG[x] = i;
+          x <<= 1;
+          if (x & 0x100) x ^= 0x11D;
+        }
+        for (let i = 255; i < 512; i++) EXP[i] = EXP[i - 255];
+      }
+
+      function gfMul(a, b) {
+        if (a === 0 || b === 0) return 0;
+        return EXP[LOG[a] + LOG[b]];
+      }
+
+      function rsGenPoly(ecLen) {
+        let poly = [1];
+        for (let i = 0; i < ecLen; i++) {
+          const next = new Array(poly.length + 1).fill(0);
+          const factor = EXP[i];
+          for (let j = 0; j < poly.length; j++) {
+            next[j] ^= poly[j];
+            next[j + 1] ^= gfMul(poly[j], factor);
+          }
+          poly = next;
+        }
+        return poly;
+      }
+
+      function rsEncode(data, ecLen) {
+        const gen = rsGenPoly(ecLen);
+        const res = new Uint8Array(ecLen);
+        for (let i = 0; i < data.length; i++) {
+          const factor = data[i] ^ res[0];
+          for (let j = 0; j < ecLen - 1; j++) {
+            res[j] = res[j + 1] ^ gfMul(gen[j + 1], factor);
+          }
+          res[ecLen - 1] = gfMul(gen[ecLen], factor);
+        }
+        return Array.from(res);
+      }
+
+      // Version specs for ECC-L (v1 to v8 covers up to 192 UTF-8 bytes)
+      const VERSIONS = [
+        null,
+        { size: 21, blocks: 1, dataPerBlock: 19, ecPerBlock: 7, align: [] },
+        { size: 25, blocks: 1, dataPerBlock: 34, ecPerBlock: 10, align: [6, 18] },
+        { size: 29, blocks: 1, dataPerBlock: 55, ecPerBlock: 15, align: [6, 22] },
+        { size: 33, blocks: 1, dataPerBlock: 80, ecPerBlock: 20, align: [6, 26] },
+        { size: 37, blocks: 1, dataPerBlock: 108, ecPerBlock: 26, align: [6, 30] },
+        { size: 41, blocks: 2, dataPerBlock: 68, ecPerBlock: 18, align: [6, 34] },
+        { size: 45, blocks: 2, dataPerBlock: 78, ecPerBlock: 20, align: [6, 22, 38], verBits: 0x07C94 },
+        { size: 49, blocks: 2, dataPerBlock: 97, ecPerBlock: 24, align: [6, 24, 42], verBits: 0x085BC }
+      ];
+
+      // ECC-L, Mask 0 format string (15 bits, MSB first)
+      const FORMAT_L_M0 = 0b111011111000100;
+
+      function encode(text) {
+        const bytes = Array.from(new TextEncoder().encode(text));
+        let ver = 1;
+        while (ver < VERSIONS.length) {
+          const v = VERSIONS[ver];
+          const maxBytes = v.blocks * v.dataPerBlock - 2;
+          if (bytes.length <= maxBytes) break;
+          ver++;
+        }
+        if (ver >= VERSIONS.length) return '';
+
+        const spec = VERSIONS[ver];
+        const totalDataCw = spec.blocks * spec.dataPerBlock;
+
+        // Build bitstream: mode 0100 (byte), 8-bit length, payload, terminator, pad bytes
+        const bits = [];
+        const pushBits = (val, len) => {
+          for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1);
+        };
+        pushBits(0b0100, 4);
+        pushBits(bytes.length, 8);
+        for (const b of bytes) pushBits(b, 8);
+        const maxBits = totalDataCw * 8;
+        pushBits(0, Math.min(4, maxBits - bits.length));
+        while (bits.length % 8 !== 0) bits.push(0);
+
+        const dataCw = [];
+        for (let i = 0; i < bits.length; i += 8) {
+          let byte = 0;
+          for (let j = 0; j < 8; j++) byte = (byte << 1) | bits[i + j];
+          dataCw.push(byte);
+        }
+        const pads = [0xEC, 0x11];
+        let pIdx = 0;
+        while (dataCw.length < totalDataCw) {
+          dataCw.push(pads[pIdx % 2]);
+          pIdx++;
+        }
+
+        // Split into blocks & compute EC, then interleave
+        const dataBlocks = [];
+        const ecBlocks = [];
+        for (let b = 0; b < spec.blocks; b++) {
+          const slice = dataCw.slice(b * spec.dataPerBlock, (b + 1) * spec.dataPerBlock);
+          dataBlocks.push(slice);
+          ecBlocks.push(rsEncode(slice, spec.ecPerBlock));
+        }
+
+        const finalCw = [];
+        for (let i = 0; i < spec.dataPerBlock; i++) {
+          for (let b = 0; b < spec.blocks; b++) finalCw.push(dataBlocks[b][i]);
+        }
+        for (let i = 0; i < spec.ecPerBlock; i++) {
+          for (let b = 0; b < spec.blocks; b++) finalCw.push(ecBlocks[b][i]);
+        }
+
+        const finalBits = [];
+        for (const cw of finalCw) {
+          for (let i = 7; i >= 0; i--) finalBits.push((cw >> i) & 1);
+        }
+
+        const n = spec.size;
+        const grid = Array.from({ length: n }, () => new Int8Array(n).fill(-1));
+        const func = Array.from({ length: n }, () => new Uint8Array(n));
+
+        const setMod = (r, c, val, isFunc) => {
+          if (r < 0 || r >= n || c < 0 || c >= n) return;
+          grid[r][c] = val ? 1 : 0;
+          if (isFunc) func[r][c] = 1;
+        };
+
+        // Finder patterns + separators
+        const drawFinder = (top, left) => {
+          for (let dr = -1; dr <= 7; dr++) {
+            for (let dc = -1; dc <= 7; dc++) {
+              const r = top + dr;
+              const c = left + dc;
+              if (r < 0 || r >= n || c < 0 || c >= n) continue;
+              const inOuter = dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6;
+              const dark = inOuter && (
+                dr === 0 || dr === 6 || dc === 0 || dc === 6 ||
+                (dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4)
+              );
+              setMod(r, c, dark ? 1 : 0, true);
+            }
+          }
+        };
+        drawFinder(0, 0);
+        drawFinder(0, n - 7);
+        drawFinder(n - 7, 0);
+
+        // Alignment patterns
+        for (const ar of spec.align) {
+          for (const ac of spec.align) {
+            if (func[ar][ac]) continue;
+            for (let dr = -2; dr <= 2; dr++) {
+              for (let dc = -2; dc <= 2; dc++) {
+                const dark = Math.max(Math.abs(dr), Math.abs(dc)) !== 1;
+                setMod(ar + dr, ac + dc, dark ? 1 : 0, true);
+              }
+            }
+          }
+        }
+
+        // Timing patterns
+        for (let i = 8; i < n - 8; i++) {
+          if (!func[6][i]) setMod(6, i, i % 2 === 0 ? 1 : 0, true);
+          if (!func[i][6]) setMod(i, 6, i % 2 === 0 ? 1 : 0, true);
+        }
+
+        // Dark module
+        setMod(4 * ver + 9, 8, 1, true);
+
+        // Format info areas
+        const writeFormat = () => {
+          for (let i = 0; i <= 5; i++) setMod(8, i, (FORMAT_L_M0 >> (14 - i)) & 1, true);
+          setMod(8, 7, (FORMAT_L_M0 >> 8) & 1, true);
+          setMod(8, 8, (FORMAT_L_M0 >> 7) & 1, true);
+          setMod(7, 8, (FORMAT_L_M0 >> 6) & 1, true);
+          for (let i = 9; i < 15; i++) setMod(14 - i, 8, (FORMAT_L_M0 >> (14 - i)) & 1, true);
+
+          for (let i = 0; i < 8; i++) setMod(8, n - 1 - i, (FORMAT_L_M0 >> i) & 1, true);
+          for (let i = 8; i < 15; i++) setMod(n - 15 + i, 8, (FORMAT_L_M0 >> i) & 1, true);
+        };
+        writeFormat();
+
+        // Version info for v7+
+        if (spec.verBits) {
+          for (let i = 0; i < 18; i++) {
+            const bit = (spec.verBits >> i) & 1;
+            const r = Math.floor(i / 3);
+            const c = n - 11 + (i % 3);
+            setMod(r, c, bit, true);
+            setMod(c, r, bit, true);
+          }
+        }
+
+        // Data placement (zig-zag upward/downward, Mask 0: (r + c) % 2 === 0)
+        let bitIdx = 0;
+        let upward = true;
+        for (let col = n - 1; col >= 1; col -= 2) {
+          if (col === 6) col--;
+          for (let step = 0; step < n; step++) {
+            const row = upward ? n - 1 - step : step;
+            for (let dx = 0; dx < 2; dx++) {
+              const c = col - dx;
+              if (func[row][c]) continue;
+              const rawBit = bitIdx < finalBits.length ? finalBits[bitIdx++] : 0;
+              const masked = ((row + c) % 2 === 0) ? (rawBit ^ 1) : rawBit;
+              grid[row][c] = masked;
+            }
+          }
+          upward = !upward;
+        }
+
+        const quiet = 2;
+        const dim = n + quiet * 2;
+        let path = '';
+        for (let r = 0; r < n; r++) {
+          for (let c = 0; c < n; c++) {
+            if (grid[r][c] === 1) {
+              path += `M${c + quiet},${r + quiet}h1v1h-1z`;
+            }
+          }
+        }
+        return `<svg viewBox="0 0 ${dim} ${dim}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Room join QR code"><rect width="${dim}" height="${dim}" fill="#FFFFFF"/><path d="${path}" fill="#0B3B24"/></svg>`;
+      }
+
+      return { encode };
+    })();
+
+    /* ========================================================================
+       4. HELPERS & FORMATTING
+    ======================================================================== */
+    function escapeHtml(str) {
+      return String(str == null ? '' : str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function randomRoomCode() {
+      const alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ';
+      let out = '';
+      for (let i = 0; i < 4; i++) {
+        out += alphabet[Math.floor(Math.random() * alphabet.length)];
+      }
+      return out;
+    }
+
+    function randomLocalUid() {
+      const key = 'kitschmas_local_uid';
+      let id = sessionStorage.getItem(key);
+      if (!id) {
+        id = 'u_' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
+        sessionStorage.setItem(key, id);
+      }
+      return id;
+    }
+
+    function formatValueForHole(val, hole) {
+      if (val === null || val === undefined || Number.isNaN(Number(val))) return '—';
+      const n = Number(val);
+      let numStr;
+      if (hole.unit === 'Year') {
+        numStr = String(Math.round(n));
+      } else if (hole.decimals) {
+        if (hole.prefix === '$' && hole.suffix === '') {
+          numStr = n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        } else {
+          numStr = Number(n.toFixed(2)).toLocaleString('en-US');
+        }
+      } else {
+        numStr = Math.round(n).toLocaleString('en-US');
+      }
+      return `${hole.prefix || ''}${numStr}${hole.suffix || ''}`;
+    }
+
+    function formatDiffForHole(diff, hole) {
+      if (Math.abs(diff) < 1e-6) return 'Exact';
+      const sign = diff > 0 ? '+' : '-';
+      const abs = Math.abs(diff);
+      let numStr;
+      if (hole.unit === 'Year') {
+        numStr = String(Math.round(abs));
+      } else if (hole.decimals) {
+        if (hole.prefix === '$' && hole.suffix === '') {
+          numStr = abs.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        } else {
+          numStr = Number(abs.toFixed(2)).toLocaleString('en-US');
+        }
+      } else {
+        numStr = Math.round(abs).toLocaleString('en-US');
+      }
+      return `${sign}${hole.prefix || ''}${numStr}${hole.suffix || ''}`;
+    }
+
+    function isExactMatch(guessVal, hole) {
+      if (Math.abs(guessVal - hole.target) < 1e-6) return true;
+      if (Array.isArray(hole.exactAliases)) {
+        return hole.exactAliases.some((a) => Math.abs(guessVal - a) < 1e-6);
+      }
+      return false;
+    }
+
+    function evaluateHoleGuesses(hole, guessesMap, playersMap, eligibleUids) {
+      const entries = [];
+      const uidList = eligibleUids
+        ? eligibleUids
+        : Object.keys(guessesMap || {});
+
+      for (const uid of uidList) {
+        const g = guessesMap && guessesMap[uid];
+        if (!g || typeof g.value !== 'number' || Number.isNaN(g.value)) continue;
+        const pName = (playersMap && playersMap[uid] && playersMap[uid].name) || g.name || 'Player';
+        const hio = isExactMatch(g.value, hole);
+        const ob = !hio && g.value > hole.target;
+        const diff = hio ? 0 : Number((g.value - hole.target).toFixed(4));
+        const absDiff = Math.abs(diff);
+        entries.push({
+          uid,
+          name: pName,
+          value: g.value,
+          hio,
+          ob,
+          diff,
+          absDiff
+        });
+      }
+
+      const valid = entries.filter((e) => !e.ob).sort((a, b) => a.absDiff - b.absDiff || a.name.localeCompare(b.name));
+      const over = entries.filter((e) => e.ob).sort((a, b) => a.absDiff - b.absDiff || a.name.localeCompare(b.name));
+      const ranked = [...valid, ...over];
+
+      if (entries.length === 0) {
+        return { entries, ranked, valid, over, status: 'empty', closestValid: [], closestOver: [], hioUids: [] };
+      }
+
+      const hioUids = valid.filter((e) => e.hio).map((e) => e.uid);
+
+      if (valid.length === 0) {
+        const minOver = over[0].absDiff;
+        const closestOver = over.filter((e) => Math.abs(e.absDiff - minOver) < 1e-6);
+        return { entries, ranked, valid, over, status: 'all_ob', closestValid: [], closestOver, hioUids };
+      }
+
+      const minValid = valid[0].absDiff;
+      const closestValid = valid.filter((e) => Math.abs(e.absDiff - minValid) < 1e-6);
+      const status = closestValid.length > 1 ? 'tie' : 'single_winner';
+      return { entries, ranked, valid, over, status, closestValid, closestOver: [], hioUids };
+    }
+
+    function showToast(msg, isError) {
+      const region = document.getElementById('toastRegion');
+      const el = document.createElement('div');
+      el.className = 'toast' + (isError ? ' error' : '');
+      el.textContent = msg;
+      region.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(6px)';
+        el.style.transition = 'opacity 180ms ease, transform 180ms ease';
+        setTimeout(() => el.remove(), 220);
+      }, 2800);
+    }
+
+    /* ========================================================================
+       5. TRANSPORT LAYER (Firebase RTDB v10.12.2 / Local Multi-Tab / Pass-and-Play)
+    ======================================================================== */
+    const urlParams = new URLSearchParams(window.location.search);
+    const forceLocalNet = urlParams.get('net') === 'local';
+    const hasFirebaseConfig = !!(
+      window.KITSCHMAS_FIREBASE &&
+      typeof window.KITSCHMAS_FIREBASE === 'object' &&
+      window.KITSCHMAS_FIREBASE.apiKey &&
+      window.KITSCHMAS_FIREBASE.databaseURL
+    );
+
+    const NET_MODE = forceLocalNet
+      ? 'local_tabs'
+      : hasFirebaseConfig
+        ? 'firebase'
+        : 'offline';
+
+    let firebaseReadyPromise = null;
+    function loadScript(src) {
+      return new Promise((resolve, reject) => {
+        const s = document.createElement('script');
+        s.src = src;
+        s.async = true;
+        s.onload = resolve;
+        s.onerror = () => reject(new Error('Failed to load ' + src));
+        document.head.appendChild(s);
+      });
+    }
+
+    async function ensureFirebase() {
+      if (firebaseReadyPromise) return firebaseReadyPromise;
+      firebaseReadyPromise = (async () => {
+        const base = 'https://www.gstatic.com/firebasejs/10.12.2/';
+        await loadScript(base + 'firebase-app-compat.js');
+        await loadScript(base + 'firebase-auth-compat.js');
+        await loadScript(base + 'firebase-database-compat.js');
+        if (!window.firebase.apps.length) {
+          window.firebase.initializeApp(window.KITSCHMAS_FIREBASE);
+        }
+        const auth = window.firebase.auth();
+        if (!auth.currentUser) {
+          await auth.signInAnonymously();
+        }
+        return {
+          auth,
+          db: window.firebase.database(),
+          uid: auth.currentUser.uid
+        };
+      })();
+      return firebaseReadyPromise;
+    }
+
+    const Transport = (() => {
+      let currentCode = null;
+      let listenerCb = null;
+      let bc = null;
+      let storageHandler = null;
+      let fbRef = null;
+      let fbHandler = null;
+      let localOverride = false;
+
+      function useFirebase() {
+        return NET_MODE === 'firebase' && !localOverride;
+      }
+
+      function localKey(code) {
+        return 'kitschmas_room_v1_' + code;
+      }
+
+      function readLocalRoom(code) {
+        try {
+          const raw = localStorage.getItem(localKey(code));
+          return raw ? JSON.parse(raw) : null;
+        } catch {
+          return null;
+        }
+      }
+
+      function writeLocalRoom(code, roomObj) {
+        localStorage.setItem(localKey(code), JSON.stringify(roomObj));
+        if (bc) {
+          try { bc.postMessage({ type: 'room_update', code, data: roomObj }); } catch {}
+        }
+      }
+
+      function setNested(obj, path, value) {
+        const parts = path.split('/').filter(Boolean);
+        let cur = obj;
+        for (let i = 0; i < parts.length - 1; i++) {
+          const k = parts[i];
+          if (!cur[k] || typeof cur[k] !== 'object') cur[k] = {};
+          cur = cur[k];
+        }
+        const last = parts[parts.length - 1];
+        if (value === null || value === undefined) {
+          delete cur[last];
+        } else {
+          cur[last] = value;
+        }
+      }
+
+      return {
+        mode: NET_MODE,
+
+        setLocalOverride(flag) {
+          localOverride = !!flag;
+        },
+
+        async getUid() {
+          if (useFirebase()) {
+            const fb = await ensureFirebase();
+            return fb.uid;
+          }
+          return randomLocalUid();
+        },
+
+        async roomExists(code) {
+          if (useFirebase()) {
+            const fb = await ensureFirebase();
+            const snap = await fb.db.ref('rooms/' + code + '/meta').once('value');
+            return snap.exists();
+          }
+          return !!readLocalRoom(code);
+        },
+
+        async createRoom(code, initialRoom) {
+          if (useFirebase()) {
+            const fb = await ensureFirebase();
+            await fb.db.ref('rooms/' + code).set(initialRoom);
+            return;
+          }
+          writeLocalRoom(code, initialRoom);
+        },
+
+        async subscribe(code, onData) {
+          this.unsubscribe();
+          currentCode = code;
+          listenerCb = onData;
+
+          if (useFirebase()) {
+            const fb = await ensureFirebase();
+            fbRef = fb.db.ref('rooms/' + code);
+            fbHandler = (snap) => {
+              onData(snap.val());
+            };
+            fbRef.on('value', fbHandler);
+            return;
+          }
+
+          if (typeof BroadcastChannel !== 'undefined') {
+            bc = new BroadcastChannel('kitschmas_room_' + code);
+            bc.onmessage = (ev) => {
+              if (ev.data && ev.data.code === code) {
+                onData(ev.data.data);
+              }
+            };
+          }
+
+          storageHandler = (ev) => {
+            if (ev.key === localKey(code)) {
+              onData(readLocalRoom(code));
+            }
+          };
+          window.addEventListener('storage', storageHandler);
+
+          onData(readLocalRoom(code));
+        },
+
+        unsubscribe() {
+          if (fbRef && fbHandler) {
+            fbRef.off('value', fbHandler);
+            fbRef = null;
+            fbHandler = null;
+          }
+          if (bc) {
+            try { bc.close(); } catch {}
+            bc = null;
+          }
+          if (storageHandler) {
+            window.removeEventListener('storage', storageHandler);
+            storageHandler = null;
+          }
+          currentCode = null;
+          listenerCb = null;
+        },
+
+        async writePath(relPath, value) {
+          if (!currentCode) return;
+          if (useFirebase()) {
+            const fb = await ensureFirebase();
+            const ref = fb.db.ref('rooms/' + currentCode + '/' + relPath);
+            if (value === null || value === undefined) {
+              await ref.remove();
+            } else {
+              await ref.set(value);
+            }
+            return;
+          }
+          const room = readLocalRoom(currentCode) || {};
+          setNested(room, relPath, value);
+          writeLocalRoom(currentCode, room);
+          if (listenerCb) listenerCb(room);
+        },
+
+        async updatePath(relPath, patchObj) {
+          if (!currentCode) return;
+          if (useFirebase()) {
+            const fb = await ensureFirebase();
+            await fb.db.ref('rooms/' + currentCode + '/' + relPath).update(patchObj);
+            return;
+          }
+          const room = readLocalRoom(currentCode) || {};
+          const parts = relPath.split('/').filter(Boolean);
+          let cur = room;
+          for (const k of parts) {
+            if (!cur[k] || typeof cur[k] !== 'object') cur[k] = {};
+            cur = cur[k];
+          }
+          for (const [k, v] of Object.entries(patchObj)) {
+            if (v === null || v === undefined) delete cur[k];
+            else cur[k] = v;
+          }
+          writeLocalRoom(currentCode, room);
+          if (listenerCb) listenerCb(room);
+        },
+
+        async registerPresence(code, uid) {
+          if (!useFirebase()) return;
+          try {
+            const fb = await ensureFirebase();
+            const connRef = fb.db.ref(`rooms/${code}/players/${uid}/connected`);
+            connRef.onDisconnect().set(false);
+            await connRef.set(true);
+          } catch {}
+        }
+      };
+    })();
+
+    /* ========================================================================
+       6. APPLICATION STATE
+    ======================================================================== */
+    const state = {
+      uid: null,
+      roomCode: null,
+      room: null,
+      isHost: false,
+      activeTab: 'play', // 'play' | 'scorecard'
+      entryMode: urlParams.get('room') ? 'join' : (NET_MODE === 'offline' ? 'passplay' : 'host'),
+      tvMode: false,
+      selectedBallUid: null,
+      passPlayActiveUid: null,
+      passPlayQuickMode: false,
+      draftGuess: '',
+      timerInterval: null,
+      lastRevealedKey: null,
+      lastTickSec: null,
+      savedName: localStorage.getItem('kitschmas_player_name') || '',
+      prefillRoom: (urlParams.get('room') || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 4),
+      passPlayRoster: (() => {
+        try {
+          const saved = JSON.parse(localStorage.getItem('kitschmas_passplay_roster') || 'null');
+          if (Array.isArray(saved) && saved.length >= 2) return saved;
+        } catch {}
+        return ['Holly', 'Clark', 'Kevin', 'Buddy'];
+      })()
+    };
+
+    function getHoleKey(holeIdx, activeTb) {
+      const base = 'h' + (holeIdx + 1);
+      if (activeTb && activeTb.round) {
+        return `${base}_tb${activeTb.round}`;
+      }
+      return base;
+    }
+
+    function getActiveQuestion(room) {
+      if (!room || !room.state) return HOLES[0];
+      const tb = room.state.activeTiebreaker;
+      if ((room.state.phase === 'tiebreaker' || room.state.phase === 'tiebreaker_revealed') && tb) {
+        return TIEBREAKERS[tb.tbIndex % TIEBREAKERS.length];
+      }
+      return HOLES[room.state.holeIndex || 0];
+    }
+
+    function getPlayingPlayers(room) {
+      if (!room || !room.players) return [];
+      const hostPlays = room.meta && room.meta.settings ? room.meta.settings.hostPlays : true;
+      return Object.values(room.players)
+        .filter((p) => p && p.uid && (hostPlays || !p.isHost))
+        .sort((a, b) => (a.joinedAt || 0) - (b.joinedAt || 0));
+    }
+
+    function computeStandings(room) {
+      const players = getPlayingPlayers(room);
+      const results = (room && room.results) || {};
+      const guesses = (room && room.guesses) || {};
+      const hioBonus = room && room.meta && room.meta.settings ? !!room.meta.settings.hioBonus : true;
+
+      const statsByUid = {};
+      for (const p of players) {
+        statsByUid[p.uid] = {
+          uid: p.uid,
+          name: p.name,
+          isHost: !!p.isHost,
+          points: 0,
+          wins: 0,
+          hios: 0,
+          obs: 0,
+          holesPlayed: 0,
+          cells: {} // h1..h22 -> { type: 'hio'|'win'|'ob'|'under'|'none', pts, guess }
+        };
+      }
+
+      for (let i = 0; i < HOLES.length; i++) {
+        const hole = HOLES[i];
+        const key = 'h' + (i + 1);
+        const res = results[key];
+        const holeGuesses = guesses[key] || {};
+
+        for (const p of players) {
+          const st = statsByUid[p.uid];
+          const g = holeGuesses[p.uid];
+          if (!res) {
+            st.cells[key] = { type: 'pending', pts: 0, guess: null };
+            continue;
+          }
+
+          const isWinner = Array.isArray(res.winnerUids) && res.winnerUids.includes(p.uid);
+          const isHio = Array.isArray(res.hioUids) && res.hioUids.includes(p.uid);
+          const isOb = Array.isArray(res.obUids) && res.obUids.includes(p.uid);
+
+          if (g && typeof g.value === 'number') {
+            st.holesPlayed++;
+          }
+          if (isOb) st.obs++;
+          if (isHio) st.hios++;
+
+          let pts = 0;
+          if (isWinner) {
+            pts = 1 + (isHio && hioBonus ? 1 : 0);
+            st.wins++;
+            st.points += pts;
+          } else if (isHio && hioBonus && res.outcomeType === 'tiebreaker') {
+            // If someone somehow hit HIO in main hole then lost TB, rare/impossible unless both HIO; handled cleanly
+          }
+
+          let type = 'none';
+          if (isHio && isWinner) type = 'hio';
+          else if (isWinner) type = 'win';
+          else if (isOb) type = 'ob';
+          else if (g && typeof g.value === 'number') type = 'under';
+
+          st.cells[key] = { type, pts, guess: g ? g.value : null };
+        }
+      }
+
+      return Object.values(statsByUid).sort((a, b) =>
+        b.points - a.points ||
+        b.hios - a.hios ||
+        a.obs - b.obs ||
+        a.name.localeCompare(b.name)
+      );
+    }
+
+    /* ========================================================================
+       7. INTERACTIVE SVG "CLOSEST TO THE PIN" PUTTING GREEN
+    ======================================================================== */
+    function renderPuttingGreenSVG(hole, phase, guessesMap, playersMap, eligibleUids, resultObj) {
+      const isRevealed = phase === 'revealed' || phase === 'tiebreaker_revealed';
+      const pinX = 612;
+      const pinY = 212;
+      const obLineX = 676;
+
+      // Build mowing stripes
+      let stripes = '';
+      for (let sx = 0; sx < 900; sx += 44) {
+        stripes += `<rect x="${sx}" y="0" width="22" height="420" fill="rgba(255,255,255,0.032)" />`;
+      }
+
+      // Build OB red & white boundary stakes along x = obLineX
+      let stakes = '';
+      for (let sy = 26; sy <= 394; sy += 46) {
+        stakes += `
+          <g transform="translate(${obLineX}, ${sy})">
+            <rect x="-3" y="-12" width="6" height="22" rx="2" fill="#FFFFFF" stroke="#072818" stroke-width="1"/>
+            <rect x="-3" y="-12" width="6" height="9" rx="1.5" fill="#C81E32"/>
+          </g>`;
+      }
+
+      let ballsMarkup = '';
+
+      if (!isRevealed) {
+        // Pre-reveal: show locked-in golfers at the tee box (values strictly hidden!)
+        const lockedUids = eligibleUids.filter((uid) => guessesMap && guessesMap[uid]);
+        const count = lockedUids.length;
+        lockedUids.forEach((uid, idx) => {
+          const name = (playersMap[uid] && playersMap[uid].name) || 'Player';
+          const shortName = name.length > 11 ? name.slice(0, 10) + '…' : name;
+          const col = Math.floor(idx / 6);
+          const row = idx % 6;
+          const rowsInCol = Math.min(6, count - col * 6);
+          const yStep = rowsInCol > 1 ? Math.min(48, 250 / (rowsInCol - 1)) : 0;
+          const yStart = 212 - ((rowsInCol - 1) * yStep) / 2;
+          const bx = 76 + col * 58;
+          const by = yStart + row * yStep;
+
+          ballsMarkup += `
+            <g class="golf-ball-group" transform="translate(${bx.toFixed(1)}, ${by.toFixed(1)})">
+              <ellipse cx="2" cy="8" rx="9" ry="4" fill="rgba(0,0,0,0.28)"/>
+              <circle cx="0" cy="0" r="9" fill="#FAF7F0" stroke="#0B3B24" stroke-width="1.5"/>
+              <circle cx="-2.5" cy="-2.5" r="2.2" fill="#FFFFFF" opacity="0.85"/>
+              <rect x="-36" y="13" width="72" height="19" rx="4" fill="rgba(7,40,24,0.88)"/>
+              <text x="0" y="26" text-anchor="middle" fill="#FAF7F0" font-size="10.5" font-weight="600" font-family="Plus Jakarta Sans, sans-serif">${escapeHtml(shortName)}</text>
+            </g>`;
+        });
+      } else {
+        // Revealed: plot every guess proportionally to distance from Pin!
+        const evalData = evaluateHoleGuesses(hole, guessesMap, playersMap, eligibleUids);
+        const winnerSet = new Set(
+          (resultObj && resultObj.winnerUids) ||
+          (evalData.status === 'single_winner' ? evalData.closestValid.map((e) => e.uid) : []) ||
+          (evalData.status === 'tie' ? evalData.closestValid.map((e) => e.uid) : [])
+        );
+
+        const maxUnder = Math.max(
+          1e-6,
+          ...evalData.valid.filter((e) => !e.hio).map((e) => e.absDiff)
+        );
+        const maxOver = Math.max(
+          1e-6,
+          ...evalData.over.map((e) => e.absDiff)
+        );
+
+        // Compute raw positions first
+        const plotted = evalData.ranked.map((entry, idx) => {
+          let x, y;
+          if (entry.hio) {
+            const hioList = evalData.valid.filter((e) => e.hio);
+            const hIdx = hioList.findIndex((e) => e.uid === entry.uid);
+            const angle = (hIdx / Math.max(1, hioList.length)) * Math.PI * 2;
+            const rad = hioList.length > 1 ? 12 : 0;
+            x = pinX + Math.cos(angle) * rad;
+            y = pinY + Math.sin(angle) * rad;
+          } else if (!entry.ob) {
+            const norm = Math.min(1, entry.absDiff / maxUnder);
+            // Non-linear scale keeps close shots cleanly spread on the putting green
+            const distPx = 34 + Math.pow(norm, 0.56) * 442;
+            x = pinX - distPx;
+            const underList = evalData.valid.filter((e) => !e.hio);
+            const uIdx = underList.findIndex((e) => e.uid === entry.uid);
+            const spread = [0, -56, 56, -108, 108, -32, 32, -84, 84, -132, 132];
+            y = pinY + (spread[uIdx % spread.length] || ((uIdx % 2 ? 1 : -1) * 70));
+          } else {
+            const norm = Math.min(1, entry.absDiff / maxOver);
+            const distPx = 42 + Math.pow(norm, 0.58) * 124;
+            x = obLineX + distPx;
+            const oIdx = evalData.over.findIndex((e) => e.uid === entry.uid);
+            const spread = [0, -64, 64, -118, 118, -34, 34, -92, 92];
+            y = pinY + (spread[oIdx % spread.length] || ((oIdx % 2 ? 1 : -1) * 75));
+          }
+          return { ...entry, x, y, rankIdx: idx, isWinner: winnerSet.has(entry.uid) };
+        });
+
+        // Simple vertical de-conflict pass so label boxes don't overlap
+        for (let pass = 0; pass < 4; pass++) {
+          for (let i = 0; i < plotted.length; i++) {
+            for (let j = i + 1; j < plotted.length; j++) {
+              const a = plotted[i];
+              const b = plotted[j];
+              if (a.hio && b.hio) continue;
+              const dx = Math.abs(a.x - b.x);
+              const dy = Math.abs(a.y - b.y);
+              if (dx < 92 && dy < 44) {
+                const push = (46 - dy) / 2;
+                if (a.y <= b.y) {
+                  a.y = Math.max(66, a.y - push);
+                  b.y = Math.min(346, b.y + push);
+                } else {
+                  a.y = Math.min(346, a.y + push);
+                  b.y = Math.max(66, b.y - push);
+                }
+              }
+            }
+          }
+        }
+
+        // Draw dotted sightline from winning ball(s) to the pin
+        plotted.filter((p) => p.isWinner && !p.hio).forEach((p) => {
+          const midX = (p.x + pinX) / 2;
+          const midY = (p.y + pinY) / 2 - 10;
+          ballsMarkup += `
+            <line x1="${p.x.toFixed(1)}" y1="${p.y.toFixed(1)}" x2="${pinX}" y2="${pinY}"
+              stroke="#D4AF37" stroke-width="2" stroke-dasharray="5 4" opacity="0.92"/>
+            <rect x="${(midX - 34).toFixed(1)}" y="${(midY - 12).toFixed(1)}" width="68" height="20" rx="4" fill="#072818" stroke="#D4AF37" stroke-width="1"/>
+            <text x="${midX.toFixed(1)}" y="${(midY + 2).toFixed(1)}" text-anchor="middle" fill="#D4AF37" font-size="10.5" font-weight="700" font-family="JetBrains Mono, monospace">${escapeHtml(formatDiffForHole(p.diff, hole))}</text>
+          `;
+        });
+
+        // Draw each golf ball + nameplate
+        plotted.forEach((p) => {
+          const selected = state.selectedBallUid === p.uid;
+          const shortName = p.name.length > 11 ? p.name.slice(0, 10) + '…' : p.name;
+          const valLabel = formatValueForHole(p.value, hole);
+          const pillW = Math.max(78, Math.min(132, Math.max(shortName.length, valLabel.length) * 7.2 + 22));
+          const labelY = p.y > 318 ? -46 : 14;
+          const strokeCol = p.hio ? '#D4AF37' : p.ob ? '#C81E32' : p.isWinner ? '#D4AF37' : '#0B3B24';
+          const tagBg = p.hio ? '#D4AF37' : p.ob ? '#9B1525' : p.isWinner ? '#072818' : 'rgba(7, 40, 24, 0.88)';
+          const tagInk = p.hio ? '#072818' : '#FAF7F0';
+          const tagBorder = p.isWinner || p.hio ? '#D4AF37' : p.ob ? '#FF8E9B' : 'rgba(250,247,240,0.22)';
+
+          ballsMarkup += `
+            <g class="golf-ball-group ${selected ? 'selected' : ''}" data-ball-uid="${escapeHtml(p.uid)}"
+               transform="translate(${p.x.toFixed(1)}, ${p.y.toFixed(1)})" role="button" tabindex="0"
+               aria-label="${escapeHtml(p.name)} guessed ${escapeHtml(valLabel)}${p.ob ? ' Out of Bounds' : p.hio ? ' Hole in One' : ''}">
+              ${p.hio ? `<circle cx="0" cy="0" r="18" fill="none" stroke="#D4AF37" stroke-width="2.5" class="hio-pulse"/>` : ''}
+              <circle class="ball-ring" cx="0" cy="0" r="14" fill="none" stroke="#D4AF37" stroke-width="${selected || p.isWinner ? '2.5' : '0'}" opacity="${selected || p.isWinner ? '1' : '0'}"/>
+              <ellipse cx="2" cy="8.5" rx="9" ry="4" fill="rgba(0,0,0,0.32)"/>
+              <circle cx="0" cy="0" r="9.5" fill="${p.hio ? '#FFF7D6' : '#FAF7F0'}" stroke="${strokeCol}" stroke-width="${p.isWinner || p.ob || p.hio ? '2.4' : '1.4'}"/>
+              <circle cx="-2.8" cy="-2.8" r="2.3" fill="#FFFFFF" opacity="0.9"/>
+              ${p.ob ? `<text x="0" y="3.5" text-anchor="middle" fill="#C81E32" font-size="7.5" font-weight="800" font-family="JetBrains Mono, monospace">OB</text>` : ''}
+              ${p.hio ? `<text x="0" y="3.5" text-anchor="middle" fill="#8C6D0B" font-size="9" font-weight="800">★</text>` : ''}
+              <g transform="translate(0, ${labelY})">
+                <rect x="${(-pillW / 2).toFixed(1)}" y="0" width="${pillW.toFixed(1)}" height="32" rx="5" fill="${tagBg}" stroke="${tagBorder}" stroke-width="1"/>
+                <text x="0" y="13" text-anchor="middle" fill="${tagInk}" font-size="10.5" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">${escapeHtml(shortName)}</text>
+                <text x="0" y="26" text-anchor="middle" fill="${p.hio ? '#072818' : p.ob ? '#FFD2D8' : '#D4AF37'}" font-size="10" font-weight="700" font-family="JetBrains Mono, monospace">${escapeHtml(valLabel)}${p.ob ? ' · OB' : ''}</text>
+              </g>
+            </g>`;
+        });
+      }
+
+      const flagLabel = isRevealed ? formatValueForHole(hole.target, hole) : '?';
+      const flagW = Math.max(54, Math.min(118, flagLabel.length * 8.6 + 24));
+
+      return `
+        <div class="green-stage">
+          <svg class="green-svg" viewBox="0 0 900 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Closest to the Pin Putting Green">
+            <defs>
+              <radialGradient id="greenGrad" cx="68%" cy="50%" r="48%">
+                <stop offset="0%" stop-color="#299457"/>
+                <stop offset="70%" stop-color="#1E7B46"/>
+                <stop offset="100%" stop-color="#176438"/>
+              </radialGradient>
+              <pattern id="obHatch" width="12" height="12" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+                <rect width="12" height="12" fill="#46131C"/>
+                <line x1="0" y1="0" x2="0" y2="12" stroke="#C81E32" stroke-width="3.2" opacity="0.42"/>
+              </pattern>
+            </defs>
+
+            <!-- Fairway base & mowing stripes -->
+            <rect width="900" height="420" fill="#13522E"/>
+            ${stripes}
+
+            <!-- Left Tee Box apron -->
+            <rect x="20" y="68" width="84" height="284" rx="14" fill="#18663A" stroke="rgba(250,247,240,0.16)" stroke-width="1.2"/>
+            <text x="62" y="54" text-anchor="middle" fill="rgba(250,247,240,0.72)" font-size="10.5" font-weight="600" font-family="Plus Jakarta Sans, sans-serif">TEE BOX</text>
+
+            <!-- Contoured Augusta Putting Green -->
+            <path d="M 270,126 C 325,52 500,32 612,56 C 670,69 676,120 676,212 C 676,304 666,356 602,370 C 488,394 316,372 268,298 C 234,246 236,172 270,126 Z"
+                  fill="#18683A" opacity="0.85"/>
+            <path d="M 294,136 C 344,70 496,52 604,74 C 654,85 662,130 662,212 C 662,294 652,338 596,352 C 492,374 338,354 292,286 C 262,240 264,176 294,136 Z"
+                  fill="url(#greenGrad)" stroke="rgba(250,247,240,0.2)" stroke-width="1.5"/>
+
+            <!-- Subtle distance rings centered on the Pin -->
+            <circle cx="${pinX}" cy="${pinY}" r="54" fill="none" stroke="rgba(250,247,240,0.16)" stroke-width="1" stroke-dasharray="4 4"/>
+            <circle cx="${pinX}" cy="${pinY}" r="118" fill="none" stroke="rgba(250,247,240,0.12)" stroke-width="1" stroke-dasharray="4 5"/>
+            <circle cx="${pinX}" cy="${pinY}" r="196" fill="none" stroke="rgba(250,247,240,0.09)" stroke-width="1" stroke-dasharray="4 6"/>
+            <circle cx="${pinX}" cy="${pinY}" r="286" fill="none" stroke="rgba(250,247,240,0.07)" stroke-width="1" stroke-dasharray="4 7"/>
+
+            <!-- Zone labels -->
+            <text x="192" y="396" text-anchor="middle" fill="rgba(250,247,240,0.68)" font-size="11" font-weight="600" font-family="Plus Jakarta Sans, sans-serif">FAIRWAY · SHORT</text>
+            <text x="488" y="396" text-anchor="middle" fill="rgba(250,247,240,0.78)" font-size="11" font-weight="600" font-family="Plus Jakarta Sans, sans-serif">PUTTING GREEN · UNDER OR EXACT</text>
+
+            <!-- Red Out-of-Bounds (OB) Hazard Zone -->
+            <rect x="${obLineX}" y="0" width="${900 - obLineX}" height="420" fill="url(#obHatch)"/>
+            <line x1="${obLineX}" y1="0" x2="${obLineX}" y2="420" stroke="#C81E32" stroke-width="3.5" stroke-dasharray="10 6"/>
+            ${stakes}
+            <rect x="${obLineX + 24}" y="18" width="176" height="28" rx="5" fill="#C81E32"/>
+            <text x="${obLineX + 112}" y="36" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">OUT OF BOUNDS (OVER)</text>
+
+            <!-- Cup & Flagstick (The Pin) -->
+            <ellipse cx="${pinX}" cy="${pinY}" rx="12" ry="6.5" fill="#061D11" stroke="#D4AF37" stroke-width="1.6"/>
+            <ellipse cx="${pinX}" cy="${pinY + 1}" rx="8.5" ry="4" fill="#020B06"/>
+            <rect x="${pinX - 1.8}" y="${pinY - 122}" width="3.6" height="123" rx="1.8" fill="#FAF7F0"/>
+            <circle cx="${pinX}" cy="${pinY - 125}" r="4.5" fill="#D4AF37"/>
+
+            <!-- Flag Pennant -->
+            <path d="M ${pinX + 1.8},${pinY - 120} L ${pinX + 1.8 + flagW},${pinY - 101} L ${pinX + 1.8},${pinY - 82} Z"
+                  fill="${isRevealed ? '#D4AF37' : '#C81E32'}" stroke="#072818" stroke-width="1"/>
+            <rect x="${pinX - flagW / 2}" y="${pinY - 154}" width="${flagW}" height="24" rx="5"
+                  fill="${isRevealed ? '#D4AF37' : '#072818'}" stroke="${isRevealed ? '#072818' : '#D4AF37'}" stroke-width="1.2"/>
+            <text x="${pinX}" y="${pinY - 138}" text-anchor="middle"
+                  fill="${isRevealed ? '#072818' : '#FAF7F0'}" font-size="12" font-weight="700" font-family="JetBrains Mono, monospace">${escapeHtml(flagLabel)}</text>
+
+            <!-- Plotted Golf Balls -->
+            ${ballsMarkup}
+          </svg>
+        </div>
+      `;
+    }
+
+    /* ========================================================================
+       8. GAME ACTIONS (Host & Player Commands)
+    ======================================================================== */
+    async function createHostedRoom(hostName, isPassAndPlay) {
+      Transport.setLocalOverride(!!isPassAndPlay);
+      const cleanName = (hostName || '').trim().slice(0, 28) || 'Host';
+      localStorage.setItem('kitschmas_player_name', cleanName);
+      state.savedName = cleanName;
+
+      const uid = await Transport.getUid();
+      state.uid = uid;
+
+      let code = randomRoomCode();
+      for (let tries = 0; tries < 6; tries++) {
+        if (!(await Transport.roomExists(code))) break;
+        code = randomRoomCode();
+      }
+
+      const players = {};
+      if (isPassAndPlay) {
+        const names = state.passPlayRoster.map((n) => n.trim()).filter(Boolean);
+        const roster = names.length ? names : ['Player 1', 'Player 2'];
+        roster.forEach((n, idx) => {
+          const puid = 'pp_' + (idx + 1) + '_' + Math.random().toString(36).slice(2, 6);
+          players[puid] = {
+            uid: puid,
+            name: n.slice(0, 28),
+            isHost: idx === 0,
+            connected: true,
+            joinedAt: Date.now() + idx
+          };
+        });
+      } else {
+        players[uid] = {
+          uid,
+          name: cleanName,
+          isHost: true,
+          connected: true,
+          joinedAt: Date.now()
+        };
+      }
+
+      const initialRoom = {
+        meta: {
+          code,
+          hostUid: uid,
+          hostName: cleanName,
+          status: 'lobby',
+          isPassAndPlay: !!isPassAndPlay,
+          createdAt: Date.now(),
+          settings: {
+            timerSec: 0,
+            hioBonus: true,
+            hostPlays: true,
+            whiteElephant: true
+          }
+        },
+        state: {
+          holeIndex: 0,
+          phase: 'guessing',
+          timerEndsAt: null,
+          activeTiebreaker: null
+        },
+        players,
+        guesses: {},
+        results: {},
+        whiteElephant: {}
+      };
+
+      await Transport.createRoom(code, initialRoom);
+      state.roomCode = code;
+      state.isHost = true;
+      state.activeTab = 'play';
+      await Transport.subscribe(code, onRoomSnapshot);
+      if (!isPassAndPlay) {
+        await Transport.registerPresence(code, uid);
+      }
+      SoundFX.lockIn();
+      showToast(isPassAndPlay ? `Pass-and-Play tournament ready (${code})` : `Room ${code} opened`);
+    }
+
+    async function joinExistingRoom(codeInput, playerName) {
+      Transport.setLocalOverride(false);
+      const code = (codeInput || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 4);
+      const cleanName = (playerName || '').trim().slice(0, 28);
+      if (code.length !== 4) {
+        showToast('Enter a 4-letter room code.', true);
+        return;
+      }
+      if (!cleanName) {
+        showToast('Enter your name to join the tournament.', true);
+        return;
+      }
+
+      localStorage.setItem('kitschmas_player_name', cleanName);
+      state.savedName = cleanName;
+
+      const exists = await Transport.roomExists(code);
+      if (!exists) {
+        showToast(`Room ${code} not found. Check the code or mode.`, true);
+        return;
+      }
+
+      const uid = await Transport.getUid();
+      state.uid = uid;
+      state.roomCode = code;
+      state.activeTab = 'play';
+
+      await Transport.subscribe(code, onRoomSnapshot);
+      await Transport.writePath('players/' + uid, {
+        uid,
+        name: cleanName,
+        isHost: false,
+        connected: true,
+        joinedAt: Date.now()
+      });
+      await Transport.registerPresence(code, uid);
+      SoundFX.lockIn();
+      showToast(`Joined room ${code}`);
+    }
+
+    function leaveRoom() {
+      Transport.unsubscribe();
+      Transport.setLocalOverride(false);
+      clearTimerLoop();
+      state.roomCode = null;
+      state.room = null;
+      state.isHost = false;
+      state.selectedBallUid = null;
+      state.passPlayActiveUid = null;
+      state.draftGuess = '';
+      state.tvMode = false;
+      document.body.classList.remove('tv-mode');
+      state.activeTab = 'play';
+      render();
+    }
+
+    function onRoomSnapshot(room) {
+      if (!room) {
+        showToast('Room was closed.', true);
+        leaveRoom();
+        return;
+      }
+      const prevPhase = state.room && state.room.state ? state.room.state.phase : null;
+      const prevHole = state.room && state.room.state ? state.room.state.holeIndex : null;
+      state.room = room;
+      state.isHost = !!(room.meta && (room.meta.hostUid === state.uid || room.meta.isPassAndPlay));
+
+      const curPhase = room.state ? room.state.phase : 'guessing';
+      const curHole = room.state ? room.state.holeIndex : 0;
+
+      if (curHole !== prevHole || curPhase !== prevPhase) {
+        state.selectedBallUid = null;
+        if (curPhase === 'guessing' || curPhase === 'tiebreaker') {
+          state.draftGuess = '';
+          state.passPlayActiveUid = null;
+        }
+      }
+
+      // Play reveal sound once per revealed hole/tiebreaker
+      if (curPhase === 'revealed' || curPhase === 'tiebreaker_revealed') {
+        const key = getHoleKey(curHole, room.state.activeTiebreaker);
+        if (state.lastRevealedKey !== key) {
+          state.lastRevealedKey = key;
+          const activeQ = getActiveQuestion(room);
+          const guesses = (room.guesses && room.guesses[key]) || {};
+          const eligible = curPhase === 'tiebreaker_revealed' && room.state.activeTiebreaker
+            ? room.state.activeTiebreaker.tiedUids
+            : getPlayingPlayers(room).map((p) => p.uid);
+          const evalData = evaluateHoleGuesses(activeQ, guesses, room.players || {}, eligible);
+          if (evalData.hioUids.length > 0) {
+            SoundFX.holeInOne();
+          } else if (evalData.status === 'all_ob') {
+            SoundFX.outOfBounds();
+          } else {
+            SoundFX.reveal();
+          }
+        }
+      }
+
+      syncTimerLoop();
+      render();
+    }
+
+    function clearTimerLoop() {
+      if (state.timerInterval) {
+        clearInterval(state.timerInterval);
+        state.timerInterval = null;
+      }
+    }
+
+    function syncTimerLoop() {
+      clearTimerLoop();
+      const room = state.room;
+      if (!room || !room.state || !room.state.timerEndsAt) return;
+      if (room.state.phase !== 'guessing' && room.state.phase !== 'tiebreaker') return;
+
+      state.timerInterval = setInterval(() => {
+        const el = document.getElementById('liveTimerReadout');
+        if (!el || !state.room || !state.room.state || !state.room.state.timerEndsAt) {
+          clearTimerLoop();
+          return;
+        }
+        const remMs = Math.max(0, state.room.state.timerEndsAt - Date.now());
+        const remSec = Math.ceil(remMs / 1000);
+        el.textContent = remSec > 0 ? `0:${String(remSec).padStart(2, '0')}` : 'Time Up';
+        el.classList.toggle('urgent', remSec <= 5);
+        if (remSec > 0 && remSec <= 5 && state.lastTickSec !== remSec) {
+          state.lastTickSec = remSec;
+          SoundFX.tick();
+        }
+        if (remMs <= 0) {
+          clearTimerLoop();
+        }
+      }, 250);
+    }
+
+    async function updateSetting(key, value) {
+      if (!state.isHost) return;
+      await Transport.writePath('meta/settings/' + key, value);
+    }
+
+    async function addPassPlayPlayer(name) {
+      const clean = (name || '').trim().slice(0, 28);
+      if (!clean) return;
+      const puid = 'pp_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 5);
+      await Transport.writePath('players/' + puid, {
+        uid: puid,
+        name: clean,
+        isHost: false,
+        connected: true,
+        joinedAt: Date.now()
+      });
+      SoundFX.lockIn();
+    }
+
+    async function removePlayer(uid) {
+      if (!state.isHost) return;
+      await Transport.writePath('players/' + uid, null);
+    }
+
+    async function startTournament() {
+      if (!state.isHost || !state.room) return;
+      const playing = getPlayingPlayers(state.room);
+      if (playing.length === 0) {
+        showToast('Add at least one player before teeing off.', true);
+        return;
+      }
+      const timerSec = (state.room.meta.settings && state.room.meta.settings.timerSec) || 0;
+      await Transport.updatePath('meta', { status: 'playing' });
+      await Transport.writePath('state', {
+        holeIndex: 0,
+        phase: 'guessing',
+        timerEndsAt: timerSec > 0 ? Date.now() + timerSec * 1000 : null,
+        activeTiebreaker: null
+      });
+      SoundFX.reveal();
+    }
+
+    async function submitGuess(targetUid, rawValue) {
+      if (!state.room || !state.room.state) return;
+      const cleaned = String(rawValue == null ? '' : rawValue).replace(/[$,\s]/g, '');
+      const num = Number(cleaned);
+      if (cleaned === '' || Number.isNaN(num) || !Number.isFinite(num)) {
+        showToast('Enter a valid number before locking in.', true);
+        return;
+      }
+
+      const holeIdx = state.room.state.holeIndex || 0;
+      const activeTb = state.room.state.activeTiebreaker;
+      const holeKey = getHoleKey(holeIdx, activeTb);
+      const p = (state.room.players && state.room.players[targetUid]) || { name: 'Player' };
+
+      await Transport.writePath(`guesses/${holeKey}/${targetUid}`, {
+        value: num,
+        lockedAt: Date.now(),
+        name: p.name
+      });
+
+      SoundFX.lockIn();
+      state.draftGuess = '';
+      if (state.room.meta && state.room.meta.isPassAndPlay) {
+        state.passPlayActiveUid = null;
+        showToast(`${p.name} locked in!`);
+      } else {
+        showToast('Guess locked in — hidden until reveal.');
+      }
+    }
+
+    async function hostReveal() {
+      if (!state.isHost || !state.room || !state.room.state) return;
+      const holeIdx = state.room.state.holeIndex || 0;
+      const isTb = state.room.state.phase === 'tiebreaker';
+      const activeTb = isTb ? state.room.state.activeTiebreaker : null;
+      const holeKey = getHoleKey(holeIdx, activeTb);
+      const activeQ = getActiveQuestion(state.room);
+      const guesses = (state.room.guesses && state.room.guesses[holeKey]) || {};
+      const eligible = isTb && activeTb
+        ? activeTb.tiedUids
+        : getPlayingPlayers(state.room).map((p) => p.uid);
+
+      const evalData = evaluateHoleGuesses(activeQ, guesses, state.room.players || {}, eligible);
+
+      await Transport.updatePath('state', {
+        phase: isTb ? 'tiebreaker_revealed' : 'revealed',
+        timerEndsAt: null
+      });
+
+      const mainHoleKey = 'h' + (holeIdx + 1);
+      const mainGuesses = (state.room.guesses && state.room.guesses[mainHoleKey]) || {};
+      const mainEval = evaluateHoleGuesses(HOLES[holeIdx], mainGuesses, state.room.players || {}, getPlayingPlayers(state.room).map((p) => p.uid));
+
+      // Auto-record clean single winner
+      if (evalData.status === 'single_winner') {
+        const winner = evalData.closestValid[0];
+        const hioUids = isTb
+          ? Array.from(new Set([...mainEval.hioUids, ...evalData.hioUids]))
+          : evalData.hioUids;
+        await Transport.writePath('results/' + mainHoleKey, {
+          winnerUids: [winner.uid],
+          hioUids,
+          obUids: mainEval.over.map((e) => e.uid),
+          outcomeType: isTb ? 'tiebreaker' : 'standard',
+          resolvedAt: Date.now()
+        });
+      }
+    }
+
+    async function hostReopenGuessing() {
+      if (!state.isHost || !state.room || !state.room.state) return;
+      const holeIdx = state.room.state.holeIndex || 0;
+      const isTb = state.room.state.phase === 'tiebreaker_revealed';
+      const mainHoleKey = 'h' + (holeIdx + 1);
+      await Transport.writePath('results/' + mainHoleKey, null);
+      state.lastRevealedKey = null;
+      await Transport.updatePath('state', {
+        phase: isTb ? 'tiebreaker' : 'guessing',
+        timerEndsAt: null
+      });
+    }
+
+    async function hostResolveNobodyWins() {
+      if (!state.isHost || !state.room) return;
+      const holeIdx = state.room.state.holeIndex || 0;
+      const mainHoleKey = 'h' + (holeIdx + 1);
+      const mainGuesses = (state.room.guesses && state.room.guesses[mainHoleKey]) || {};
+      const mainEval = evaluateHoleGuesses(HOLES[holeIdx], mainGuesses, state.room.players || {}, getPlayingPlayers(state.room).map((p) => p.uid));
+
+      await Transport.writePath('results/' + mainHoleKey, {
+        winnerUids: [],
+        hioUids: mainEval.hioUids,
+        obUids: mainEval.over.map((e) => e.uid),
+        outcomeType: 'all_ob_none',
+        resolvedAt: Date.now()
+      });
+      showToast('Hole recorded: Nobody wins this hole.');
+    }
+
+    async function hostResolveClosestOverall() {
+      if (!state.isHost || !state.room) return;
+      const holeIdx = state.room.state.holeIndex || 0;
+      const isTb = state.room.state.phase === 'tiebreaker_revealed';
+      const activeTb = isTb ? state.room.state.activeTiebreaker : null;
+      const holeKey = getHoleKey(holeIdx, activeTb);
+      const activeQ = getActiveQuestion(state.room);
+      const guesses = (state.room.guesses && state.room.guesses[holeKey]) || {};
+      const eligible = isTb && activeTb
+        ? activeTb.tiedUids
+        : getPlayingPlayers(state.room).map((p) => p.uid);
+
+      const evalData = evaluateHoleGuesses(activeQ, guesses, state.room.players || {}, eligible);
+      if (evalData.closestOver.length === 0) return;
+
+      const mainHoleKey = 'h' + (holeIdx + 1);
+      const mainGuesses = (state.room.guesses && state.room.guesses[mainHoleKey]) || {};
+      const mainEval = evaluateHoleGuesses(HOLES[holeIdx], mainGuesses, state.room.players || {}, getPlayingPlayers(state.room).map((p) => p.uid));
+
+      const winners = evalData.closestOver.map((e) => e.uid);
+      await Transport.writePath('results/' + mainHoleKey, {
+        winnerUids: winners,
+        hioUids: mainEval.hioUids,
+        obUids: mainEval.over.map((e) => e.uid),
+        outcomeType: 'all_ob_closest',
+        resolvedAt: Date.now()
+      });
+      SoundFX.reveal();
+      showToast(winners.length === 1 ? 'Closest overall takes the hole!' : 'Tied closest overall share the hole!');
+    }
+
+    async function hostResolveShareWin(tiedUids) {
+      if (!state.isHost || !state.room) return;
+      const holeIdx = state.room.state.holeIndex || 0;
+      const mainHoleKey = 'h' + (holeIdx + 1);
+      const mainGuesses = (state.room.guesses && state.room.guesses[mainHoleKey]) || {};
+      const mainEval = evaluateHoleGuesses(HOLES[holeIdx], mainGuesses, state.room.players || {}, getPlayingPlayers(state.room).map((p) => p.uid));
+
+      await Transport.writePath('results/' + mainHoleKey, {
+        winnerUids: tiedUids,
+        hioUids: mainEval.hioUids,
+        obUids: mainEval.over.map((e) => e.uid),
+        outcomeType: 'shared_tie',
+        resolvedAt: Date.now()
+      });
+      SoundFX.reveal();
+      showToast('Win shared among tied players!');
+    }
+
+    async function hostStartTiebreaker(tiedUids) {
+      if (!state.isHost || !state.room) return;
+      const curTb = state.room.state.activeTiebreaker;
+      const nextRound = curTb ? (curTb.round + 1) : 1;
+      // Pick an unused tiebreaker index deterministically from hole + round
+      const usedCount = Object.keys(state.room.guesses || {}).filter((k) => k.includes('_tb')).length;
+      const tbIndex = usedCount % TIEBREAKERS.length;
+      const timerSec = (state.room.meta.settings && state.room.meta.settings.timerSec) || 0;
+
+      state.lastRevealedKey = null;
+      await Transport.updatePath('state', {
+        phase: 'tiebreaker',
+        timerEndsAt: timerSec > 0 ? Date.now() + timerSec * 1000 : null,
+        activeTiebreaker: {
+          tbIndex,
+          round: nextRound,
+          tiedUids
+        }
+      });
+      SoundFX.reveal();
+      showToast('Sudden-Death Tiebreaker started!');
+    }
+
+    async function hostGoToHole(targetIdx) {
+      if (!state.isHost || !state.room) return;
+      if (targetIdx >= HOLES.length) {
+        await Transport.updatePath('meta', { status: 'finished' });
+        SoundFX.holeInOne();
+        return;
+      }
+      const safeIdx = Math.max(0, Math.min(HOLES.length - 1, targetIdx));
+      const existingRes = state.room.results && state.room.results['h' + (safeIdx + 1)];
+      const timerSec = (state.room.meta.settings && state.room.meta.settings.timerSec) || 0;
+
+      state.lastRevealedKey = existingRes ? ('h' + (safeIdx + 1)) : null;
+      await Transport.updatePath('meta', { status: 'playing' });
+      await Transport.writePath('state', {
+        holeIndex: safeIdx,
+        phase: existingRes ? 'revealed' : 'guessing',
+        timerEndsAt: (!existingRes && timerSec > 0) ? Date.now() + timerSec * 1000 : null,
+        activeTiebreaker: null
+      });
+      state.activeTab = 'play';
+    }
+
+    async function hostToggleTimer() {
+      if (!state.isHost || !state.room || !state.room.state) return;
+      const timerSec = (state.room.meta.settings && state.room.meta.settings.timerSec) || 30;
+      if (state.room.state.timerEndsAt && state.room.state.timerEndsAt > Date.now()) {
+        await Transport.writePath('state/timerEndsAt', null);
+      } else {
+        await Transport.writePath('state/timerEndsAt', Date.now() + timerSec * 1000);
+      }
+    }
+
+    async function toggleWhiteElephantPick(holeKey) {
+      if (!state.isHost || !state.room) return;
+      const cur = !!(state.room.whiteElephant && state.room.whiteElephant[holeKey]);
+      await Transport.writePath('whiteElephant/' + holeKey, !cur);
+    }
+
+    async function hostRestartTournament() {
+      if (!state.isHost || !state.room) return;
+      state.lastRevealedKey = null;
+      await Transport.updatePath('meta', { status: 'lobby' });
+      await Transport.writePath('state', {
+        holeIndex: 0,
+        phase: 'guessing',
+        timerEndsAt: null,
+        activeTiebreaker: null
+      });
+      await Transport.writePath('guesses', null);
+      await Transport.writePath('results', null);
+      await Transport.writePath('whiteElephant', null);
+      showToast('Scorecard cleared — back in the Clubhouse Lobby.');
+    }
+
+    /* ========================================================================
+       9. VIEW RENDERERS
+    ======================================================================== */
+    function buildJoinUrl(code) {
+      const url = new URL(window.location.href);
+      url.search = '';
+      url.hash = '';
+      url.searchParams.set('room', code);
+      if (NET_MODE === 'local_tabs') {
+        url.searchParams.set('net', 'local');
+      }
+      return url.toString();
+    }
+
+    function renderLanding() {
+      const modeLabel = NET_MODE === 'firebase'
+        ? 'Firebase Live Cloud'
+        : NET_MODE === 'local_tabs'
+          ? 'Local Multi-Tab Sync (?net=local)'
+          : 'Offline / Pass-and-Play';
+
+      let formBody = '';
+      if (state.entryMode === 'host') {
+        formBody = `
+          <div class="form-stack">
+            <div>
+              <label class="field-label" for="hostNameInput">Host Name</label>
+              <input id="hostNameInput" class="input" type="text" maxlength="28" placeholder="e.g., Clark" value="${escapeHtml(state.savedName)}" autocomplete="name"/>
+            </div>
+            <button type="button" class="btn btn-primary btn-lg" id="btnCreateRoom" style="width:100%;">
+              Create Clubhouse Room
+            </button>
+            <p style="margin:0;font-size:0.84rem;color:var(--muted);">
+              Opens a 4-letter room code with a scannable QR code and TV / Projector display toggle.
+            </p>
+          </div>
+        `;
+      } else if (state.entryMode === 'join') {
+        formBody = `
+          <div class="form-stack">
+            <div>
+              <label class="field-label" for="joinCodeInput">4-Letter Room Code</label>
+              <input id="joinCodeInput" class="input input-code" type="text" maxlength="4" placeholder="NOEL" value="${escapeHtml(state.prefillRoom)}" autocomplete="off" spellcheck="false"/>
+            </div>
+            <div>
+              <label class="field-label" for="joinNameInput">Your Name</label>
+              <input id="joinNameInput" class="input" type="text" maxlength="28" placeholder="e.g., Cousin Eddie" value="${escapeHtml(state.savedName)}" autocomplete="name"/>
+            </div>
+            <button type="button" class="btn btn-primary btn-lg" id="btnJoinRoom" style="width:100%;">
+              Join Tournament
+            </button>
+          </div>
+        `;
+      } else {
+        const chips = state.passPlayRoster.map((name, idx) => `
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 10px;border:1px solid var(--border);border-radius:8px;background:var(--cream);">
+            <span style="font-weight:600;font-size:0.88rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(name)}</span>
+            <button type="button" class="btn-subtle" data-remove-pp="${idx}" aria-label="Remove ${escapeHtml(name)}" style="width:26px;height:26px;border-radius:6px;font-weight:700;color:var(--muted);">×</button>
+          </div>
+        `).join('');
+
+        formBody = `
+          <div class="form-stack">
+            <div>
+              <label class="field-label" for="ppNewPlayerInput">Players on This Device (${state.passPlayRoster.length})</label>
+              <div style="display:flex;gap:8px;">
+                <input id="ppNewPlayerInput" class="input" type="text" maxlength="28" placeholder="Add player name..." />
+                <button type="button" class="btn btn-outline" id="btnAddPPPlayer">Add</button>
+              </div>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">
+              ${chips}
+            </div>
+            <button type="button" class="btn btn-primary btn-lg" id="btnStartPassPlay" style="width:100%;">
+              Launch Pass-and-Play Clubhouse
+            </button>
+          </div>
+        `;
+      }
+
+      const netSwitchHtml = NET_MODE === 'offline'
+        ? `Firebase is not configured in <span class="mono">config.js</span>, so Offline / Pass-and-Play is ready out of the box. Want to test phone + TV multiplayer across browser tabs? <a href="?net=local">Switch to Local Multi-Tab Mode</a>.`
+        : NET_MODE === 'local_tabs'
+          ? `Running in <strong>Local Multi-Tab Simulation</strong> (<span class="mono">?net=local</span>). Host in one tab and join in another tab on this browser to test live sync. <a href="${escapeHtml(window.location.pathname)}">Return to default mode</a>.`
+          : `Connected to <strong>Firebase Realtime Database</strong> with Anonymous Auth. Guests can join from any phone using the 4-letter room code.`;
+
+      return `
+        <section class="hero-grid">
+          <div class="surface-clubhouse hero-clubhouse">
+            <div>
+              <div class="hero-kicker">
+                <span>Annual Holiday Invitational</span>
+                <span aria-hidden="true">·</span>
+                <span>22 Championship Holes</span>
+                <span aria-hidden="true">·</span>
+                <span>${escapeHtml(modeLabel)}</span>
+              </div>
+              <h1 class="hero-title">Kitschmas:<br/><em>Closest to the Pin</em></h1>
+              <p class="hero-desc">
+                Christmas movie trivia played like Sunday afternoon at Augusta. Lock in your number without going over, watch every shot land on the putting green, and chase Hole-in-One glory for White Elephant bragging rights.
+              </p>
+            </div>
+            <div class="hero-facts">
+              <div>
+                <div class="hero-fact-num">22 Holes</div>
+                <div class="hero-fact-label">Classic holiday films plus 8 sudden-death tiebreakers</div>
+              </div>
+              <div>
+                <div class="hero-fact-num">0.01 Over</div>
+                <div class="hero-fact-label">Instant Out of Bounds hazard — Price Is Right rules</div>
+              </div>
+              <div>
+                <div class="hero-fact-num">★ Exact Pin</div>
+                <div class="hero-fact-label">Hole-in-One celebration and bonus scoring</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="surface entry-panel">
+            <div>
+              <h2 style="font-size:1.45rem;color:var(--masters);margin-bottom:14px;">Step onto the First Tee</h2>
+              <div class="segmented" role="tablist" aria-label="Entry mode">
+                <button type="button" role="tab" aria-selected="${state.entryMode === 'passplay'}" class="${state.entryMode === 'passplay' ? 'active' : ''}" data-entry="passplay">Pass &amp; Play</button>
+                <button type="button" role="tab" aria-selected="${state.entryMode === 'host'}" class="${state.entryMode === 'host' ? 'active' : ''}" data-entry="host">Host Room</button>
+                <button type="button" role="tab" aria-selected="${state.entryMode === 'join'}" class="${state.entryMode === 'join' ? 'active' : ''}" data-entry="join">Join Code</button>
+              </div>
+              ${formBody}
+            </div>
+            <div class="mode-note">
+              ${netSwitchHtml}
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderWorkspaceToolbar() {
+      const room = state.room;
+      const code = room.meta.code;
+      const players = getPlayingPlayers(room);
+      const statusText = room.meta.status === 'lobby'
+        ? 'Clubhouse Lobby'
+        : room.meta.status === 'finished'
+          ? 'Tournament Complete'
+          : `Hole ${(room.state.holeIndex || 0) + 1} of ${HOLES.length}`;
+
+      return `
+        <div class="workspace-toolbar">
+          <div class="meta-strip">
+            <span>Room <strong class="mono">${escapeHtml(code)}</strong></span>
+            <span class="meta-sep" aria-hidden="true">·</span>
+            <span>${escapeHtml(statusText)}</span>
+            <span class="meta-sep" aria-hidden="true">·</span>
+            <span>${players.length} ${players.length === 1 ? 'Golfer' : 'Golfers'}</span>
+            ${room.meta.isPassAndPlay ? '<span class="meta-sep" aria-hidden="true">·</span><span>Pass-and-Play</span>' : ''}
+          </div>
+          <div class="toolbar-controls">
+            <button type="button" class="btn btn-outline btn-sm" id="btnToggleSound">
+              ${SoundFX.isMuted() ? 'Sound Off' : 'Sound On'}
+            </button>
+            ${state.isHost ? `
+              <button type="button" class="btn btn-outline btn-sm" id="btnToggleTv">
+                ${state.tvMode ? 'Exit TV View' : 'TV / Projector View'}
+              </button>
+            ` : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderLobby() {
+      const room = state.room;
+      const code = room.meta.code;
+      const settings = room.meta.settings || { timerSec: 0, hioBonus: true, hostPlays: true, whiteElephant: true };
+      const joinUrl = buildJoinUrl(code);
+      const qrSvg = QRCodeSVG.encode(joinUrl);
+      const players = Object.values(room.players || {}).sort((a, b) => (a.joinedAt || 0) - (b.joinedAt || 0));
+      const playingCount = getPlayingPlayers(room).length;
+
+      return `
+        ${renderWorkspaceToolbar()}
+        <section class="lobby-grid">
+          <div class="surface-clubhouse surface-pad">
+            <div style="font-size:0.84rem;color:rgba(250,247,240,0.75);">Clubhouse Room Code</div>
+            <div class="room-code-display">${escapeHtml(code)}</div>
+            <p style="margin:0;color:rgba(250,247,240,0.84);font-size:0.92rem;">
+              ${room.meta.isPassAndPlay
+                ? 'Pass-and-Play mode is active on this device. Add everyone below and start Hole 1 when ready.'
+                : 'Guests can open the join link or scan the QR code on their phones—no login or download required.'}
+            </p>
+
+            ${!room.meta.isPassAndPlay ? `
+              <div class="qr-wrap">
+                <div class="qr-box">${qrSvg}</div>
+                <div style="min-width:0;flex:1;">
+                  <div style="font-size:0.82rem;color:rgba(250,247,240,0.72);margin-bottom:6px;">Shareable Join Link</div>
+                  <div class="mono" style="font-size:0.78rem;color:var(--cream);word-break:break-all;margin-bottom:12px;opacity:0.9;">
+                    ${escapeHtml(joinUrl)}
+                  </div>
+                  <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                    <button type="button" class="btn btn-gold btn-sm" id="btnCopyJoinLink">Copy Join Link</button>
+                    ${NET_MODE === 'local_tabs' ? `<button type="button" class="btn btn-header-ghost btn-sm" id="btnCopyLocalHint">Open Second Tab &amp; Paste Link</button>` : ''}
+                  </div>
+                </div>
+              </div>
+            ` : ''}
+
+            ${state.isHost ? `
+              <div style="margin-top:22px;padding-top:18px;border-top:1px solid rgba(250,247,240,0.18);display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;">
+                <span style="font-size:0.86rem;color:rgba(250,247,240,0.8);">${playingCount} ${playingCount === 1 ? 'player' : 'players'} ready to tee off</span>
+                <button type="button" class="btn btn-gold btn-lg" id="btnStartTournament" ${playingCount === 0 ? 'disabled' : ''}>
+                  Start Hole 1
+                </button>
+              </div>
+            ` : `
+              <div style="margin-top:22px;padding-top:18px;border-top:1px solid rgba(250,247,240,0.18);font-size:0.92rem;color:var(--gold);">
+                Waiting for ${escapeHtml(room.meta.hostName || 'the Host')} to start Hole 1…
+              </div>
+            `}
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:20px;">
+            <div class="surface surface-pad">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;">
+                <h2 style="font-size:1.3rem;color:var(--masters);">Tournament Roster</h2>
+                <span style="font-size:0.84rem;color:var(--muted);">${players.length} in clubhouse</span>
+              </div>
+
+              ${state.isHost && room.meta.isPassAndPlay ? `
+                <div style="display:flex;gap:8px;margin-bottom:14px;">
+                  <input id="lobbyAddPlayerInput" class="input" type="text" maxlength="28" placeholder="Add another golfer..." />
+                  <button type="button" class="btn btn-primary" id="btnLobbyAddPlayer">Add</button>
+                </div>
+              ` : ''}
+
+              <ul class="roster-list">
+                ${players.map((p) => `
+                  <li class="roster-item">
+                    <div class="roster-name">
+                      <span>${escapeHtml(p.name)}</span>
+                      ${p.isHost && !room.meta.isPassAndPlay ? `<span style="font-size:0.78rem;color:var(--muted);font-weight:500;">· Host${settings.hostPlays ? '' : ' (Not Playing)'}</span>` : ''}
+                      ${p.uid === state.uid && !room.meta.isPassAndPlay ? `<span style="font-size:0.78rem;color:var(--fairway);font-weight:600;">· You</span>` : ''}
+                    </div>
+                    <div style="display:flex;align-items:center;gap:10px;">
+                      <span class="roster-status ${p.connected !== false ? 'locked' : ''}">${p.connected !== false ? 'Ready' : 'Reconnecting'}</span>
+                      ${state.isHost && (room.meta.isPassAndPlay || !p.isHost) ? `
+                        <button type="button" class="btn btn-outline btn-sm" data-kick-uid="${escapeHtml(p.uid)}" style="min-height:32px;padding:4px 10px;">Remove</button>
+                      ` : ''}
+                    </div>
+                  </li>
+                `).join('')}
+              </ul>
+            </div>
+
+            ${state.isHost ? `
+              <div class="surface surface-pad">
+                <h2 style="font-size:1.25rem;color:var(--masters);margin-bottom:8px;">House Rules &amp; Settings</h2>
+                <div class="setting-row">
+                  <div>
+                    <div class="setting-title">Shot Clock Timer</div>
+                    <div class="setting-sub">Optional countdown once a hole opens</div>
+                  </div>
+                  <select id="settingTimerSelect" class="input" style="width:auto;min-width:110px;min-height:38px;padding:6px 10px;font-size:0.86rem;">
+                    <option value="0" ${settings.timerSec === 0 ? 'selected' : ''}>Off</option>
+                    <option value="30" ${settings.timerSec === 30 ? 'selected' : ''}>30 sec</option>
+                    <option value="45" ${settings.timerSec === 45 ? 'selected' : ''}>45 sec</option>
+                    <option value="60" ${settings.timerSec === 60 ? 'selected' : ''}>60 sec</option>
+                  </select>
+                </div>
+
+                <div class="setting-row">
+                  <div>
+                    <div class="setting-title">Hole-in-One Bonus Point</div>
+                    <div class="setting-sub">Exact answer awards +1 bonus (2 pts total)</div>
+                  </div>
+                  <button type="button" class="toggle-btn ${settings.hioBonus ? 'on' : ''}" data-toggle-setting="hioBonus">
+                    ${settings.hioBonus ? '+1 Bonus' : 'Badge Only'}
+                  </button>
+                </div>
+
+                ${!room.meta.isPassAndPlay ? `
+                  <div class="setting-row">
+                    <div>
+                      <div class="setting-title">Host Plays in Tournament</div>
+                      <div class="setting-sub">Turn off if hosting strictly as MC on TV</div>
+                    </div>
+                    <button type="button" class="toggle-btn ${settings.hostPlays ? 'on' : ''}" data-toggle-setting="hostPlays">
+                      ${settings.hostPlays ? 'Playing' : 'MC Only'}
+                    </button>
+                  </div>
+                ` : ''}
+
+                <div class="setting-row">
+                  <div>
+                    <div class="setting-title">White Elephant Pick Prompts</div>
+                    <div class="setting-sub">Show gift-pick reminders for each hole winner</div>
+                  </div>
+                  <button type="button" class="toggle-btn ${settings.whiteElephant ? 'on' : ''}" data-toggle-setting="whiteElephant">
+                    ${settings.whiteElephant ? 'Enabled' : 'Off'}
+                  </button>
+                </div>
+              </div>
+            ` : ''}
+          </div>
+        </section>
+      `;
+    }
+
+    function renderActivePlay() {
+      const room = state.room;
+      const holeIdx = room.state.holeIndex || 0;
+      const phase = room.state.phase || 'guessing';
+      const isTbPhase = phase === 'tiebreaker' || phase === 'tiebreaker_revealed';
+      const isRevealed = phase === 'revealed' || phase === 'tiebreaker_revealed';
+      const activeTb = isTbPhase ? room.state.activeTiebreaker : null;
+      const hole = getActiveQuestion(room);
+      const holeKey = getHoleKey(holeIdx, activeTb);
+      const mainHoleKey = 'h' + (holeIdx + 1);
+      const guessesMap = (room.guesses && room.guesses[holeKey]) || {};
+      const playersMap = room.players || {};
+      const playingPlayers = getPlayingPlayers(room);
+      const eligiblePlayers = isTbPhase && activeTb
+        ? playingPlayers.filter((p) => activeTb.tiedUids.includes(p.uid))
+        : playingPlayers;
+      const eligibleUids = eligiblePlayers.map((p) => p.uid);
+      const lockedCount = eligibleUids.filter((u) => !!guessesMap[u]).length;
+      const resultObj = room.results && room.results[mainHoleKey];
+      const evalData = isRevealed ? evaluateHoleGuesses(hole, guessesMap, playersMap, eligibleUids) : null;
+      const settings = room.meta.settings || {};
+
+      // Timer display
+      let timerHtml = '';
+      if (!isRevealed && room.state.timerEndsAt) {
+        const remSec = Math.max(0, Math.ceil((room.state.timerEndsAt - Date.now()) / 1000));
+        timerHtml = `<div id="liveTimerReadout" class="timer-readout ${remSec <= 5 ? 'urgent' : ''}">${remSec > 0 ? `0:${String(remSec).padStart(2, '0')}` : 'Time Up'}</div>`;
+      }
+
+      // Putting green SVG
+      const greenHtml = renderPuttingGreenSVG(hole, phase, guessesMap, playersMap, eligibleUids, resultObj);
+
+      // Guess Input Area (when guessing) OR Reveal Breakdown (when revealed)
+      let interactionHtml = '';
+
+      if (!isRevealed) {
+        const isPassAndPlay = !!room.meta.isPassAndPlay;
+        const unitHint = hole.decimals
+          ? `${hole.unit} · Decimals allowed`
+          : `${hole.unit} · Whole number`;
+
+        if (isPassAndPlay) {
+          // Secret pass-the-phone selector or quick host entry
+          if (!state.passPlayActiveUid) {
+            const firstUnlocked = eligiblePlayers.find((p) => !guessesMap[p.uid]);
+            state.passPlayActiveUid = firstUnlocked ? firstUnlocked.uid : (eligiblePlayers[0] ? eligiblePlayers[0].uid : null);
+          } else if (!eligibleUids.includes(state.passPlayActiveUid)) {
+            state.passPlayActiveUid = eligiblePlayers[0] ? eligiblePlayers[0].uid : null;
+          }
+
+          const activeP = eligiblePlayers.find((p) => p.uid === state.passPlayActiveUid);
+          const alreadyLocked = activeP && !!guessesMap[activeP.uid];
+
+          interactionHtml = `
+            <div class="guess-box">
+              <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;">
+                <div style="font-weight:700;font-size:0.95rem;color:var(--masters);">Select Golfer to Lock In Secret Guess</div>
+                <span style="font-size:0.82rem;color:var(--muted);">${lockedCount} of ${eligiblePlayers.length} locked in</span>
+              </div>
+
+              <div class="pass-player-grid">
+                ${eligiblePlayers.map((p) => {
+                  const locked = !!guessesMap[p.uid];
+                  const sel = state.passPlayActiveUid === p.uid;
+                  return `
+                    <button type="button" class="pass-player-btn ${sel ? 'selected' : ''} ${locked ? 'locked' : ''}" data-pp-select="${escapeHtml(p.uid)}">
+                      <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(p.name)}</span>
+                      <span style="font-size:0.8rem;flex-shrink:0;">${locked ? '✓' : 'Tee'}</span>
+                    </button>`;
+                }).join('')}
+              </div>
+
+              ${activeP ? `
+                <div style="padding-top:12px;border-top:1px solid var(--border);">
+                  <label class="field-label" for="guessInput">
+                    ${escapeHtml(activeP.name)}'s Guess (${escapeHtml(unitHint)})${alreadyLocked ? ' — Already locked (enter new value to replace)' : ''}
+                  </label>
+                  <div class="guess-input-row">
+                    ${hole.prefix ? `<span class="unit-adorn">${escapeHtml(hole.prefix)}</span>` : ''}
+                    <input id="guessInput" class="input input-guess" type="number" step="${hole.decimals ? '0.01' : '1'}" inputmode="${hole.decimals ? 'decimal' : 'numeric'}" placeholder="${hole.decimals ? '0.00' : '0'}" value="${escapeHtml(state.draftGuess)}" />
+                    ${hole.suffix ? `<span class="unit-adorn">${escapeHtml(hole.suffix.trim())}</span>` : ''}
+                    <button type="button" class="btn btn-primary btn-lg" id="btnLockGuess">Lock In Guess</button>
+                  </div>
+                </div>
+              ` : ''}
+            </div>
+          `;
+        } else {
+          // Live multiplayer phone/browser view
+          const canPlay = eligibleUids.includes(state.uid);
+          const myGuess = guessesMap[state.uid];
+          if (!canPlay) {
+            interactionHtml = `
+              <div class="guess-box">
+                <div style="font-weight:700;color:var(--masters);margin-bottom:4px;">
+                  ${isTbPhase ? 'Spectating Sudden-Death Tiebreaker' : 'Hosting as Tournament MC'}
+                </div>
+                <p style="margin:0;font-size:0.9rem;color:var(--muted);">
+                  ${isTbPhase
+                    ? `Only the tied contenders (${eligiblePlayers.map((p) => p.name).join(', ')}) are teeing off on this bonus hole.`
+                    : 'Watch players lock in their guesses on the right, then click Reveal Answers when ready.'}
+                </p>
+              </div>
+            `;
+          } else {
+            interactionHtml = `
+              <div class="guess-box">
+                <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
+                  <label class="field-label" for="guessInput" style="margin:0;">
+                    Your Guess · ${escapeHtml(unitHint)}
+                  </label>
+                  ${myGuess ? `<span style="font-size:0.84rem;font-weight:700;color:var(--fairway);">Locked In ✓ · Hidden until reveal</span>` : `<span style="font-size:0.84rem;color:var(--muted);">Stay at or under the pin</span>`}
+                </div>
+                <div class="guess-input-row">
+                  ${hole.prefix ? `<span class="unit-adorn">${escapeHtml(hole.prefix)}</span>` : ''}
+                  <input id="guessInput" class="input input-guess" type="number" step="${hole.decimals ? '0.01' : '1'}" inputmode="${hole.decimals ? 'decimal' : 'numeric'}" placeholder="${myGuess ? 'Update guess...' : (hole.decimals ? '0.00' : '0')}" value="${escapeHtml(state.draftGuess)}" />
+                  ${hole.suffix ? `<span class="unit-adorn">${escapeHtml(hole.suffix.trim())}</span>` : ''}
+                  <button type="button" class="btn btn-primary btn-lg" id="btnLockGuess">
+                    ${myGuess ? 'Update Guess' : 'Lock In Guess'}
+                  </button>
+                </div>
+              </div>
+            `;
+          }
+        }
+      } else {
+        // REVEALED STATE: Exact Answer Banner + Host Calls + Ranked Breakdown
+        const answerBanner = `
+          <div class="answer-banner">
+            <div>
+              <div class="answer-banner-sub">${isTbPhase ? 'Tiebreaker Pin Target' : `Hole ${hole.num} Exact Answer`}</div>
+              <div class="answer-banner-value">${escapeHtml(hole.display)}</div>
+              ${hole.note ? `<div class="answer-banner-sub" style="margin-top:4px;">${escapeHtml(hole.note)}</div>` : ''}
+            </div>
+            <div style="text-align:right;">
+              ${resultObj ? renderOutcomeSummary(resultObj, playersMap, settings, mainHoleKey) : `<div class="answer-banner-sub">Awaiting Host's Call</div>`}
+            </div>
+          </div>
+        `;
+
+        // Host Call Panel for All-Over or Ties (when resultObj not yet finalized)
+        let hostCallHtml = '';
+        if (!resultObj && evalData) {
+          if (evalData.status === 'all_ob') {
+            const closestNames = evalData.closestOver.map((e) => `${e.name} (${formatValueForHole(e.value, hole)})`).join(', ');
+            hostCallHtml = `
+              <div class="call-panel ob-call">
+                <h3>All-Over Round — Every Shot Landed Out of Bounds</h3>
+                <p>Everyone went over ${escapeHtml(hole.display)}. Closest over was <strong>${escapeHtml(closestNames)}</strong>. ${state.isHost ? 'Make the Host’s Call:' : 'Waiting for Host’s Call…'}</p>
+                ${state.isHost ? `
+                  <div class="call-actions">
+                    <button type="button" class="btn btn-outline" id="btnAllObNone">Nobody Wins This Hole</button>
+                    <button type="button" class="btn btn-crimson" id="btnAllObClosest">Closest Overall Takes It</button>
+                  </div>
+                ` : ''}
+              </div>
+            `;
+          } else if (evalData.status === 'tie') {
+            const tiedNames = evalData.closestValid.map((e) => e.name).join(' & ');
+            hostCallHtml = `
+              <div class="call-panel">
+                <h3>Dead Heat Tie — ${escapeHtml(tiedNames)}</h3>
+                <p>Tied at <strong>${escapeHtml(formatValueForHole(evalData.closestValid[0].value, hole))}</strong> (${escapeHtml(formatDiffForHole(evalData.closestValid[0].diff, hole))}). ${state.isHost ? 'Choose how to settle this hole:' : 'Waiting for Host’s Call…'}</p>
+                ${state.isHost ? `
+                  <div class="call-actions">
+                    <button type="button" class="btn btn-outline" id="btnTieShare">Share the Win</button>
+                    <button type="button" class="btn btn-masters" id="btnTieSuddenDeath">Sudden-Death Tiebreaker</button>
+                  </div>
+                ` : ''}
+              </div>
+            `;
+          } else if (evalData.status === 'empty') {
+            hostCallHtml = `
+              <div class="call-panel">
+                <h3>No Guesses Locked In</h3>
+                <p>Nobody locked in a shot on this hole.</p>
+                ${state.isHost ? `
+                  <div class="call-actions">
+                    <button type="button" class="btn btn-outline" id="btnReopenGuessing">Re-open Guessing</button>
+                    <button type="button" class="btn btn-masters" id="btnAllObNone">Record No Winner</button>
+                  </div>
+                ` : ''}
+              </div>
+            `;
+          }
+        }
+
+        // White Elephant pick prompt when a hole has winners
+        let wePromptHtml = '';
+        if (resultObj && resultObj.winnerUids && resultObj.winnerUids.length > 0 && settings.whiteElephant) {
+          const picked = !!(room.whiteElephant && room.whiteElephant[mainHoleKey]);
+          const wNames = resultObj.winnerUids.map((u) => (playersMap[u] && playersMap[u].name) || 'Player').join(' & ');
+          wePromptHtml = `
+            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-radius:10px;border:1px solid var(--gold-border);background:var(--gold-soft);margin-bottom:16px;">
+              <div style="font-size:0.9rem;color:var(--ink);">
+                <strong>White Elephant Early Pick:</strong> ${escapeHtml(wNames)} earned a gift pick on Hole ${holeIdx + 1}.
+              </div>
+              ${state.isHost ? `
+                <button type="button" class="btn ${picked ? 'btn-primary' : 'btn-outline'} btn-sm" data-we-toggle="${mainHoleKey}">
+                  ${picked ? 'Gift Picked ✓' : 'Mark Gift Picked'}
+                </button>
+              ` : `<span style="font-size:0.84rem;font-weight:600;color:var(--gold-ink);">${picked ? 'Gift Picked ✓' : 'Pending Pick'}</span>`}
+            </div>
+          `;
+        }
+
+        const winnerSet = new Set((resultObj && resultObj.winnerUids) || []);
+        const rowsHtml = evalData.ranked.map((e, i) => {
+          const isWin = winnerSet.has(e.uid);
+          const sel = state.selectedBallUid === e.uid;
+          let statusLabel = 'Short';
+          let statusClass = '';
+          if (e.hio) {
+            statusLabel = isWin ? '★ HOLE-IN-ONE (+' + (settings.hioBonus ? '2' : '1') + ' pt)' : '★ HOLE-IN-ONE';
+            statusClass = 'outcome-text-hio';
+          } else if (e.ob) {
+            statusLabel = isWin ? 'OB · Closest Overall (+1 pt)' : 'OUT OF BOUNDS';
+            statusClass = isWin ? 'outcome-text-win' : 'outcome-text-ob';
+          } else if (isWin) {
+            statusLabel = 'Closest to Pin (+1 pt)';
+            statusClass = 'outcome-text-win';
+          }
+
+          return `
+            <tr class="is-row-clickable ${isWin ? 'is-winner' : ''} ${e.ob ? 'is-ob' : ''} ${sel ? 'is-selected' : ''}" data-row-uid="${escapeHtml(e.uid)}">
+              <td class="mono" style="width:42px;">${i + 1}</td>
+              <td style="font-weight:600;">${escapeHtml(e.name)}</td>
+              <td class="mono" style="font-weight:700;">${escapeHtml(formatValueForHole(e.value, hole))}</td>
+              <td class="mono">${escapeHtml(formatDiffForHole(e.diff, hole))}</td>
+              <td class="${statusClass}">${escapeHtml(statusLabel)}</td>
+            </tr>
+          `;
+        }).join('');
+
+        interactionHtml = `
+          ${answerBanner}
+          ${hostCallHtml}
+          ${wePromptHtml}
+          ${evalData.ranked.length > 0 ? `
+            <table class="reveal-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Golfer</th>
+                  <th>Guess</th>
+                  <th>From Pin</th>
+                  <th>Result</th>
+                </tr>
+              </thead>
+              <tbody>${rowsHtml}</tbody>
+            </table>
+          ` : ''}
+        `;
+      }
+
+      // Host Controls Footer
+      let hostControlsHtml = '';
+      if (state.isHost) {
+        const isLastHole = holeIdx >= HOLES.length - 1;
+        hostControlsHtml = `
+          <div class="host-bar">
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              ${!isRevealed ? `
+                <button type="button" class="btn btn-outline btn-sm" id="btnToggleTimer">
+                  ${room.state.timerEndsAt && room.state.timerEndsAt > Date.now() ? 'Pause Timer' : 'Start Timer'}
+                </button>
+              ` : `
+                <button type="button" class="btn btn-outline btn-sm" id="btnReopenGuessing">Re-open Guessing</button>
+              `}
+              ${holeIdx > 0 && !isTbPhase ? `<button type="button" class="btn btn-outline btn-sm" id="btnPrevHole">Prev Hole</button>` : ''}
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;">
+              ${!isRevealed ? `
+                <button type="button" class="btn btn-gold btn-lg" id="btnRevealAnswers">
+                  Reveal Answers (${lockedCount}/${eligiblePlayers.length})
+                </button>
+              ` : resultObj ? `
+                <button type="button" class="btn btn-primary btn-lg" id="btnNextHole">
+                  ${isLastHole ? 'Finish &amp; Trophy Ceremony' : `Tee Off Hole ${holeIdx + 2}`}
+                </button>
+              ` : ''}
+            </div>
+          </div>
+        `;
+      }
+
+      // Right-hand side rail: Live Roster & Mini Leaderboard
+      const standings = computeStandings(room);
+      const joinUrl = buildJoinUrl(room.meta.code);
+
+      return `
+        ${renderWorkspaceToolbar()}
+        <section class="play-grid">
+          <div class="surface surface-pad">
+            <div class="hole-header">
+              <div class="hole-kicker">
+                ${isTbPhase
+                  ? `<span class="tiebreaker-label">Sudden-Death Tiebreaker · Hole ${holeIdx + 1}</span>`
+                  : `<strong>Hole ${hole.num} of ${HOLES.length}</strong>`}
+                <span aria-hidden="true">·</span>
+                <span>Unit: ${escapeHtml(hole.unit)}</span>
+                <span aria-hidden="true">·</span>
+                <span>${isRevealed ? 'Revealed' : 'Closest Without Going Over'}</span>
+              </div>
+              ${timerHtml}
+            </div>
+
+            <h1 class="hole-question">${escapeHtml(hole.question)}</h1>
+
+            ${greenHtml}
+            ${interactionHtml}
+            ${hostControlsHtml}
+          </div>
+
+          <aside style="display:flex;flex-direction:column;gap:20px;">
+            <div class="surface surface-pad">
+              <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:8px;">
+                <h2 style="font-size:1.18rem;">${isRevealed ? 'Current Standings' : 'Locked-In Roster'}</h2>
+                <span class="mono" style="font-size:0.84rem;color:var(--muted);">${lockedCount}/${eligiblePlayers.length}</span>
+              </div>
+
+              ${!isRevealed ? `
+                <ul class="roster-list">
+                  ${eligiblePlayers.map((p) => {
+                    const locked = !!guessesMap[p.uid];
+                    return `
+                      <li class="roster-item">
+                        <span class="roster-name">${escapeHtml(p.name)}</span>
+                        <span class="roster-status ${locked ? 'locked' : ''}">${locked ? 'Locked In ✓' : 'On the Tee…'}</span>
+                      </li>
+                    `;
+                  }).join('')}
+                </ul>
+              ` : `
+                <ul class="roster-list">
+                  ${standings.map((s, idx) => `
+                    <li class="roster-item">
+                      <span class="roster-name">
+                        <span class="mono" style="color:var(--muted);width:22px;">${idx + 1}.</span>
+                        <span>${escapeHtml(s.name)}</span>
+                      </span>
+                      <span class="mono" style="font-weight:700;white-space:nowrap;">
+                        ${s.points} pt${s.points === 1 ? '' : 's'}${s.hios ? ` · ★${s.hios}` : ''}
+                      </span>
+                    </li>
+                  `).join('')}
+                </ul>
+              `}
+
+              <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border);">
+                <button type="button" class="btn btn-outline btn-sm" id="btnOpenScorecardQuick" style="width:100%;">
+                  View Full 22-Hole Scorecard
+                </button>
+              </div>
+            </div>
+
+            ${state.tvMode && !room.meta.isPassAndPlay ? `
+              <div class="surface surface-pad" style="text-align:center;">
+                <div style="font-size:0.82rem;opacity:0.78;">Join on Your Phone</div>
+                <div class="mono" style="font-size:2rem;font-weight:700;letter-spacing:0.2em;color:var(--gold);margin:4px 0 12px;">
+                  ${escapeHtml(room.meta.code)}
+                </div>
+                <div class="qr-box" style="margin:0 auto;">${QRCodeSVG.encode(joinUrl)}</div>
+              </div>
+            ` : ''}
+          </aside>
+        </section>
+      `;
+    }
+
+    function renderOutcomeSummary(resultObj, playersMap, settings) {
+      if (!resultObj) return '';
+      if (!resultObj.winnerUids || resultObj.winnerUids.length === 0) {
+        return `<div style="font-weight:700;color:#FF8E9B;">Nobody Wins This Hole</div>`;
+      }
+      const names = resultObj.winnerUids.map((u) => (playersMap[u] && playersMap[u].name) || 'Player').join(' & ');
+      const anyHio = Array.isArray(resultObj.hioUids) && resultObj.hioUids.some((u) => resultObj.winnerUids.includes(u));
+      if (anyHio) {
+        return `
+          <div style="font-weight:700;color:var(--gold);font-size:1.05rem;">★ HOLE-IN-ONE!</div>
+          <div class="answer-banner-sub">${escapeHtml(names)} (+${settings.hioBonus ? '2' : '1'} pts)</div>
+        `;
+      }
+      return `
+        <div style="font-weight:700;color:#85F4B0;">Hole Winner${resultObj.winnerUids.length > 1 ? 's' : ''}</div>
+        <div class="answer-banner-sub">${escapeHtml(names)} (+1 pt)</div>
+      `;
+    }
+
+    function renderScorecardView() {
+      const room = state.room;
+      const standings = computeStandings(room);
+      const curIdx = room.state ? (room.state.holeIndex || 0) : 0;
+      const results = room.results || {};
+      const playersMap = room.players || {};
+      const weMap = room.whiteElephant || {};
+
+      const holeHeaders = HOLES.map((h, idx) => `
+        <th class="${idx === curIdx && room.meta.status === 'playing' ? 'current-hole-col' : ''}">
+          ${state.isHost
+            ? `<button type="button" class="hole-jump-btn" data-jump-hole="${idx}" title="Jump to Hole ${h.num}">${h.num}</button>`
+            : `<span class="mono">${h.num}</span>`}
+        </th>
+      `).join('');
+
+      const rowsHtml = standings.map((s) => {
+        const holeCells = HOLES.map((h) => {
+          const key = 'h' + h.num;
+          const cell = s.cells[key] || { type: 'pending' };
+          if (cell.type === 'hio') return `<td class="cell-hio mono" title="Hole-in-One">★${cell.pts}</td>`;
+          if (cell.type === 'win') return `<td class="cell-win mono" title="Hole Winner">${cell.pts}</td>`;
+          if (cell.type === 'ob') return `<td class="cell-ob mono" title="Out of Bounds">OB</td>`;
+          if (cell.type === 'under') return `<td class="mono" style="color:var(--muted);" title="Under target">·</td>`;
+          return `<td class="mono" style="color:var(--border-strong);">—</td>`;
+        }).join('');
+
+        return `
+          <tr>
+            <td class="sticky-col">${escapeHtml(s.name)}</td>
+            ${holeCells}
+            <td class="cell-total mono">${s.points}</td>
+            <td class="mono" style="color:var(--gold-ink);font-weight:700;">${s.hios}</td>
+            <td class="mono" style="color:var(--crimson);">${s.obs}</td>
+          </tr>
+        `;
+      }).join('');
+
+      // White Elephant Log of Hole Winners
+      const wonHoles = HOLES.map((h) => {
+        const key = 'h' + h.num;
+        const r = results[key];
+        if (!r || !r.winnerUids || r.winnerUids.length === 0) return null;
+        return {
+          num: h.num,
+          key,
+          winners: r.winnerUids.map((u) => (playersMap[u] && playersMap[u].name) || 'Player').join(' & '),
+          hio: Array.isArray(r.hioUids) && r.hioUids.some((u) => r.winnerUids.includes(u)),
+          picked: !!weMap[key]
+        };
+      }).filter(Boolean);
+
+      return `
+        ${renderWorkspaceToolbar()}
+        <section>
+          <div style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:14px;">
+            <div>
+              <h1 style="font-size:1.75rem;color:${state.tvMode ? '#FFFFFF' : 'var(--masters)'};">Championship Scorecard</h1>
+              <div style="font-size:0.86rem;color:${state.tvMode ? 'rgba(250,247,240,0.75)' : 'var(--muted)'};margin-top:2px;">
+                ★ = Hole-in-One · 1 = Hole Win · OB = Over Target · ${state.isHost ? 'Click any hole number to jump directly to that hole.' : 'Live tournament standings across 22 holes.'}
+              </div>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" id="btnBackToGreen">Back to Putting Green</button>
+          </div>
+
+          <div class="scorecard-wrap">
+            <table class="scorecard-table">
+              <thead>
+                <tr>
+                  <th class="sticky-col">Golfer</th>
+                  ${holeHeaders}
+                  <th>Pts</th>
+                  <th>★ HIO</th>
+                  <th>OB</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${rowsHtml || `<tr><td colspan="26" style="padding:24px;color:var(--muted);">No golfers in the tournament yet.</td></tr>`}
+              </tbody>
+            </table>
+          </div>
+
+          <div class="leaderboard-grid">
+            <div class="surface surface-pad">
+              <h2 style="font-size:1.25rem;margin-bottom:10px;">Leaderboard &amp; White Elephant Draft Order</h2>
+              <table class="reveal-table">
+                <thead>
+                  <tr>
+                    <th>Pick</th>
+                    <th>Golfer</th>
+                    <th>Points</th>
+                    <th>★ HIO</th>
+                    <th>OB</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${standings.map((s, idx) => `
+                    <tr>
+                      <td class="mono" style="font-weight:700;">#${idx + 1}</td>
+                      <td style="font-weight:600;">${escapeHtml(s.name)}</td>
+                      <td class="mono" style="font-weight:700;">${s.points}</td>
+                      <td class="mono">${s.hios}</td>
+                      <td class="mono">${s.obs}</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+
+            <div class="surface surface-pad">
+              <h2 style="font-size:1.25rem;margin-bottom:10px;">Hole-by-Hole White Elephant Tracker</h2>
+              ${wonHoles.length === 0 ? `
+                <p style="margin:0;font-size:0.9rem;color:var(--muted);">
+                  Completed hole winners will appear here so the host can track early White Elephant picks.
+                </p>
+              ` : `
+                <ul class="roster-list">
+                  ${wonHoles.map((w) => `
+                    <li class="roster-item">
+                      <div>
+                        <span class="mono" style="font-weight:700;margin-right:8px;">H${w.num}</span>
+                        <span style="font-weight:600;">${escapeHtml(w.winners)}</span>
+                        ${w.hio ? `<span style="color:var(--gold-ink);font-weight:700;margin-left:6px;">★ HIO</span>` : ''}
+                      </div>
+                      ${state.isHost ? `
+                        <button type="button" class="btn ${w.picked ? 'btn-primary' : 'btn-outline'} btn-sm" data-we-toggle="${w.key}" style="min-height:34px;padding:5px 12px;">
+                          ${w.picked ? 'Picked ✓' : 'Mark Picked'}
+                        </button>
+                      ` : `<span style="font-size:0.84rem;color:var(--muted);">${w.picked ? 'Picked ✓' : 'Pending'}</span>`}
+                    </li>
+                  `).join('')}
+                </ul>
+              `}
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderCeremony() {
+      const room = state.room;
+      const standings = computeStandings(room);
+      const topScore = standings[0] ? standings[0].points : 0;
+      const champions = standings.filter((s) => s.points === topScore && topScore > 0);
+      const totalHios = standings.reduce((sum, s) => sum + s.hios, 0);
+      const mostOb = [...standings].sort((a, b) => b.obs - a.obs)[0];
+
+      return `
+        ${renderWorkspaceToolbar()}
+        <section class="surface-clubhouse surface-pad" style="text-align:center;padding:38px 24px;">
+          <div style="font-size:0.88rem;color:var(--gold);font-weight:600;margin-bottom:8px;">22-Hole Kitschmas Invitational Complete</div>
+          <h1 style="font-size:clamp(2rem, 4.2vw, 3.2rem);color:#FFFFFF;margin-bottom:10px;">
+            ${champions.length > 0
+              ? `Green Jacket Champion${champions.length > 1 ? 's' : ''}: ${escapeHtml(champions.map((c) => c.name).join(' & '))}`
+              : 'Tournament Finished'}
+          </h1>
+          <p style="margin:0 auto 24px;max-width:52ch;color:rgba(250,247,240,0.84);">
+            ${topScore} championship point${topScore === 1 ? '' : 's'} · ${totalHios} total Hole-in-One ace${totalHios === 1 ? '' : 's'}${mostOb && mostOb.obs > 0 ? ` · Hazard Magnet: ${escapeHtml(mostOb.name)} (${mostOb.obs} OB)` : ''}
+          </p>
+
+          <div class="ceremony-grid" style="text-align:left;">
+            ${standings.slice(0, 3).map((s, idx) => `
+              <div class="podium-card ${idx === 0 ? 'first' : ''}" style="color:var(--ink);">
+                <div class="mono" style="font-size:0.84rem;font-weight:700;color:${idx === 0 ? 'var(--gold-ink)' : 'var(--muted)'};">
+                  ${idx === 0 ? '1st Place · First White Elephant Pick' : idx === 1 ? '2nd Place' : '3rd Place'}
+                </div>
+                <div class="font-display" style="font-size:1.55rem;font-weight:700;color:var(--masters);margin:6px 0;">
+                  ${escapeHtml(s.name)}
+                </div>
+                <div class="mono" style="font-size:0.95rem;font-weight:700;">
+                  ${s.points} pts · ★ ${s.hios} HIO · ${s.obs} OB
+                </div>
+              </div>
+            `).join('')}
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:22px;">
+            <button type="button" class="btn btn-gold btn-lg" id="btnOpenFinalScorecard">View Full Scorecard</button>
+            ${state.isHost ? `<button type="button" class="btn btn-header-ghost btn-lg" id="btnNewTournament">Play Again (Reset Holes)</button>` : ''}
+          </div>
+        </section>
+      `;
+    }
+
+    function updateHeader() {
+      const navPlay = document.getElementById('navPlay');
+      const navScorecard = document.getElementById('navScorecard');
+      const topbarAction = document.getElementById('topbarAction');
+
+      navPlay.textContent = state.room ? (state.room.meta.status === 'lobby' ? 'Lobby' : 'Putting Green') : 'Clubhouse';
+      navPlay.classList.toggle('active', state.activeTab === 'play');
+      navScorecard.classList.toggle('active', state.activeTab === 'scorecard');
+      navScorecard.classList.toggle('hidden', !state.room);
+
+      if (state.room) {
+        topbarAction.innerHTML = `<button type="button" class="btn-header-ghost" id="btnLeaveRoom">Leave Room</button>`;
+        document.getElementById('btnLeaveRoom').addEventListener('click', leaveRoom);
+      } else {
+        topbarAction.innerHTML = `<button type="button" class="btn-header" id="headerCtaBtn">How to Play</button>`;
+        document.getElementById('headerCtaBtn').addEventListener('click', openRules);
+      }
+    }
+
+    function render() {
+      updateHeader();
+      const root = document.getElementById('appRoot');
+      if (!state.room) {
+        root.innerHTML = renderLanding();
+        bindLandingEvents();
+        return;
+      }
+
+      if (state.activeTab === 'scorecard') {
+        root.innerHTML = renderScorecardView();
+        bindSharedEvents();
+        bindScorecardEvents();
+        return;
+      }
+
+      if (state.room.meta.status === 'lobby') {
+        root.innerHTML = renderLobby();
+        bindSharedEvents();
+        bindLobbyEvents();
+      } else if (state.room.meta.status === 'finished') {
+        root.innerHTML = renderCeremony();
+        bindSharedEvents();
+        bindCeremonyEvents();
+      } else {
+        root.innerHTML = renderActivePlay();
+        bindSharedEvents();
+        bindPlayEvents();
+      }
+    }
+
+    /* ========================================================================
+       10. EVENT WIRING
+    ======================================================================== */
+    function bindSharedEvents() {
+      const btnSound = document.getElementById('btnToggleSound');
+      if (btnSound) {
+        btnSound.addEventListener('click', () => {
+          SoundFX.toggleMute();
+          render();
+        });
+      }
+      const btnTv = document.getElementById('btnToggleTv');
+      if (btnTv) {
+        btnTv.addEventListener('click', () => {
+          state.tvMode = !state.tvMode;
+          document.body.classList.toggle('tv-mode', state.tvMode);
+          render();
+        });
+      }
+    }
+
+    function bindLandingEvents() {
+      document.querySelectorAll('[data-entry]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.entryMode = btn.getAttribute('data-entry');
+          render();
+        });
+      });
+
+      const btnCreate = document.getElementById('btnCreateRoom');
+      if (btnCreate) {
+        btnCreate.addEventListener('click', async () => {
+          const name = document.getElementById('hostNameInput').value;
+          btnCreate.disabled = true;
+          try {
+            await createHostedRoom(name, false);
+          } catch (err) {
+            showToast(err.message || 'Could not create room.', true);
+            btnCreate.disabled = false;
+          }
+        });
+      }
+
+      const btnJoin = document.getElementById('btnJoinRoom');
+      if (btnJoin) {
+        const doJoin = async () => {
+          const code = document.getElementById('joinCodeInput').value;
+          const name = document.getElementById('joinNameInput').value;
+          btnJoin.disabled = true;
+          try {
+            await joinExistingRoom(code, name);
+          } catch (err) {
+            showToast(err.message || 'Could not join room.', true);
+            btnJoin.disabled = false;
+          }
+        };
+        btnJoin.addEventListener('click', doJoin);
+        const nameIn = document.getElementById('joinNameInput');
+        if (nameIn) nameIn.addEventListener('keydown', (e) => { if (e.key === 'Enter') doJoin(); });
+      }
+
+      const btnAddPP = document.getElementById('btnAddPPPlayer');
+      const ppInput = document.getElementById('ppNewPlayerInput');
+      if (btnAddPP && ppInput) {
+        const add = () => {
+          const v = ppInput.value.trim().slice(0, 28);
+          if (!v) return;
+          state.passPlayRoster.push(v);
+          localStorage.setItem('kitschmas_passplay_roster', JSON.stringify(state.passPlayRoster));
+          render();
+          const nextIn = document.getElementById('ppNewPlayerInput');
+          if (nextIn) nextIn.focus();
+        };
+        btnAddPP.addEventListener('click', add);
+        ppInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') add(); });
+      }
+
+      document.querySelectorAll('[data-remove-pp]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.getAttribute('data-remove-pp'));
+          state.passPlayRoster.splice(idx, 1);
+          localStorage.setItem('kitschmas_passplay_roster', JSON.stringify(state.passPlayRoster));
+          render();
+        });
+      });
+
+      const btnStartPP = document.getElementById('btnStartPassPlay');
+      if (btnStartPP) {
+        btnStartPP.addEventListener('click', () => {
+          if (state.passPlayRoster.length === 0) {
+            showToast('Add at least one player first.', true);
+            return;
+          }
+          createHostedRoom(state.passPlayRoster[0], true);
+        });
+      }
+    }
+
+    function bindLobbyEvents() {
+      const btnCopy = document.getElementById('btnCopyJoinLink');
+      if (btnCopy) {
+        btnCopy.addEventListener('click', async () => {
+          const url = buildJoinUrl(state.room.meta.code);
+          try {
+            await navigator.clipboard.writeText(url);
+            showToast('Join link copied to clipboard!');
+          } catch {
+            showToast('Copy link: ' + url);
+          }
+        });
+      }
+
+      const btnLocalHint = document.getElementById('btnCopyLocalHint');
+      if (btnLocalHint) {
+        btnLocalHint.addEventListener('click', async () => {
+          const url = buildJoinUrl(state.room.meta.code);
+          try { await navigator.clipboard.writeText(url); } catch {}
+          showToast('Link copied! Open a new browser tab and paste it to join as a guest.');
+        });
+      }
+
+      const btnStart = document.getElementById('btnStartTournament');
+      if (btnStart) btnStart.addEventListener('click', startTournament);
+
+      const btnAdd = document.getElementById('btnLobbyAddPlayer');
+      const addIn = document.getElementById('lobbyAddPlayerInput');
+      if (btnAdd && addIn) {
+        const doAdd = () => {
+          if (!addIn.value.trim()) return;
+          addPassPlayPlayer(addIn.value);
+          addIn.value = '';
+        };
+        btnAdd.addEventListener('click', doAdd);
+        addIn.addEventListener('keydown', (e) => { if (e.key === 'Enter') doAdd(); });
+      }
+
+      document.querySelectorAll('[data-kick-uid]').forEach((btn) => {
+        btn.addEventListener('click', () => removePlayer(btn.getAttribute('data-kick-uid')));
+      });
+
+      const timerSel = document.getElementById('settingTimerSelect');
+      if (timerSel) {
+        timerSel.addEventListener('change', () => updateSetting('timerSec', Number(timerSel.value)));
+      }
+
+      document.querySelectorAll('[data-toggle-setting]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const key = btn.getAttribute('data-toggle-setting');
+          const cur = !!(state.room.meta.settings && state.room.meta.settings[key]);
+          updateSetting(key, !cur);
+        });
+      });
+    }
+
+    function bindPlayEvents() {
+      const guessIn = document.getElementById('guessInput');
+      const btnLock = document.getElementById('btnLockGuess');
+
+      if (guessIn) {
+        guessIn.addEventListener('input', () => {
+          state.draftGuess = guessIn.value;
+        });
+        guessIn.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' && btnLock) btnLock.click();
+        });
+      }
+
+      if (btnLock && guessIn) {
+        btnLock.addEventListener('click', () => {
+          const targetUid = state.room.meta.isPassAndPlay ? state.passPlayActiveUid : state.uid;
+          if (!targetUid) return;
+          submitGuess(targetUid, guessIn.value);
+        });
+      }
+
+      document.querySelectorAll('[data-pp-select]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.passPlayActiveUid = btn.getAttribute('data-pp-select');
+          state.draftGuess = '';
+          render();
+          const input = document.getElementById('guessInput');
+          if (input) input.focus();
+        });
+      });
+
+      // Putting green ball & table row cross-highlighting
+      document.querySelectorAll('[data-ball-uid], [data-row-uid]').forEach((el) => {
+        const handler = () => {
+          const uid = el.getAttribute('data-ball-uid') || el.getAttribute('data-row-uid');
+          state.selectedBallUid = state.selectedBallUid === uid ? null : uid;
+          render();
+        };
+        el.addEventListener('click', handler);
+        if (el.hasAttribute('data-ball-uid')) {
+          el.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              handler();
+            }
+          });
+        }
+      });
+
+      const btnReveal = document.getElementById('btnRevealAnswers');
+      if (btnReveal) btnReveal.addEventListener('click', hostReveal);
+
+      const btnReopen = document.getElementById('btnReopenGuessing');
+      if (btnReopen) btnReopen.addEventListener('click', hostReopenGuessing);
+
+      const btnTimer = document.getElementById('btnToggleTimer');
+      if (btnTimer) btnTimer.addEventListener('click', hostToggleTimer);
+
+      const btnPrev = document.getElementById('btnPrevHole');
+      if (btnPrev) btnPrev.addEventListener('click', () => hostGoToHole((state.room.state.holeIndex || 0) - 1));
+
+      const btnNext = document.getElementById('btnNextHole');
+      if (btnNext) btnNext.addEventListener('click', () => hostGoToHole((state.room.state.holeIndex || 0) + 1));
+
+      const btnAllObNone = document.getElementById('btnAllObNone');
+      if (btnAllObNone) btnAllObNone.addEventListener('click', hostResolveNobodyWins);
+
+      const btnAllObClosest = document.getElementById('btnAllObClosest');
+      if (btnAllObClosest) btnAllObClosest.addEventListener('click', hostResolveClosestOverall);
+
+      const btnTieShare = document.getElementById('btnTieShare');
+      const btnTieSudden = document.getElementById('btnTieSuddenDeath');
+      if (btnTieShare || btnTieSudden) {
+        const holeIdx = state.room.state.holeIndex || 0;
+        const isTb = state.room.state.phase === 'tiebreaker_revealed';
+        const activeTb = isTb ? state.room.state.activeTiebreaker : null;
+        const holeKey = getHoleKey(holeIdx, activeTb);
+        const hole = getActiveQuestion(state.room);
+        const guesses = (state.room.guesses && state.room.guesses[holeKey]) || {};
+        const eligible = isTb && activeTb ? activeTb.tiedUids : getPlayingPlayers(state.room).map((p) => p.uid);
+        const evalData = evaluateHoleGuesses(hole, guesses, state.room.players || {}, eligible);
+        const tiedUids = evalData.closestValid.map((e) => e.uid);
+
+        if (btnTieShare) btnTieShare.addEventListener('click', () => hostResolveShareWin(tiedUids));
+        if (btnTieSudden) btnTieSudden.addEventListener('click', () => hostStartTiebreaker(tiedUids));
+      }
+
+      document.querySelectorAll('[data-we-toggle]').forEach((btn) => {
+        btn.addEventListener('click', () => toggleWhiteElephantPick(btn.getAttribute('data-we-toggle')));
+      });
+
+      const btnQuickSc = document.getElementById('btnOpenScorecardQuick');
+      if (btnQuickSc) {
+        btnQuickSc.addEventListener('click', () => {
+          state.activeTab = 'scorecard';
+          render();
+        });
+      }
+    }
+
+    function bindScorecardEvents() {
+      const btnBack = document.getElementById('btnBackToGreen');
+      if (btnBack) {
+        btnBack.addEventListener('click', () => {
+          state.activeTab = 'play';
+          render();
+        });
+      }
+      document.querySelectorAll('[data-jump-hole]').forEach((btn) => {
+        btn.addEventListener('click', () => hostGoToHole(Number(btn.getAttribute('data-jump-hole'))));
+      });
+      document.querySelectorAll('[data-we-toggle]').forEach((btn) => {
+        btn.addEventListener('click', () => toggleWhiteElephantPick(btn.getAttribute('data-we-toggle')));
+      });
+    }
+
+    function bindCeremonyEvents() {
+      const btnSc = document.getElementById('btnOpenFinalScorecard');
+      if (btnSc) {
+        btnSc.addEventListener('click', () => {
+          state.activeTab = 'scorecard';
+          render();
+        });
+      }
+      const btnReset = document.getElementById('btnNewTournament');
+      if (btnReset) btnReset.addEventListener('click', hostRestartTournament);
+    }
+
+    /* ========================================================================
+       11. RULES DRAWER, TOP NAV & PWA INSTALL PROMPT
+    ======================================================================== */
+    const rulesDrawer = document.getElementById('rulesDrawer');
+    function openRules() {
+      rulesDrawer.classList.remove('hidden');
+      document.getElementById('closeRulesBtn').focus();
+    }
+    function closeRules() {
+      rulesDrawer.classList.add('hidden');
+    }
+
+    document.getElementById('navPlay').addEventListener('click', () => {
+      state.activeTab = 'play';
+      render();
+    });
+    document.getElementById('navScorecard').addEventListener('click', () => {
+      if (!state.room) return;
+      state.activeTab = 'scorecard';
+      render();
+    });
+    document.getElementById('navRules').addEventListener('click', openRules);
+    document.getElementById('closeRulesBtn').addEventListener('click', closeRules);
+    rulesDrawer.addEventListener('click', (e) => {
+      if (e.target === rulesDrawer) closeRules();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !rulesDrawer.classList.contains('hidden')) closeRules();
+    });
+    document.getElementById('brandHomeBtn').addEventListener('click', (e) => {
+      e.preventDefault();
+      state.activeTab = 'play';
+      render();
+    });
+
+    // Generate crisp 180x180 PNG apple-touch-icon for iOS Safari dynamically
+    (function injectAppleTouchIcon() {
+      try {
+        const c = document.createElement('canvas');
+        c.width = 180;
+        c.height = 180;
+        const g = c.getContext('2d');
+        if (!g) return;
+        g.fillStyle = '#0B3B24';
+        g.fillRect(0, 0, 180, 180);
+        g.strokeStyle = '#D4AF37';
+        g.lineWidth = 4;
+        g.beginPath();
+        g.arc(90, 90, 68, 0, Math.PI * 2);
+        g.stroke();
+        g.fillStyle = '#165B33';
+        g.beginPath();
+        g.ellipse(90, 134, 48, 14, 0, 0, Math.PI * 2);
+        g.fill();
+        g.fillStyle = '#FAF7F0';
+        g.fillRect(88, 38, 4, 96);
+        g.fillStyle = '#C81E32';
+        g.beginPath();
+        g.moveTo(92, 40);
+        g.lineTo(142, 57);
+        g.lineTo(92, 74);
+        g.closePath();
+        g.fill();
+        g.fillStyle = '#D4AF37';
+        g.beginPath();
+        g.arc(90, 36, 5, 0, Math.PI * 2);
+        g.fill();
+        const link = document.createElement('link');
+        link.rel = 'apple-touch-icon';
+        link.href = c.toDataURL('image/png');
+        document.head.appendChild(link);
+      } catch {}
+    })();
+
+    // In-App PWA Install Prompt (Chromium + iOS Safari fallback)
+    let deferredPwaPrompt = null;
+    const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+    const isIOS = /iphone|ipad|ipod/i.test(window.navigator.userAgent);
+    const pwaBox = document.getElementById('pwaInstallContainer');
+    const pwaBtn = document.getElementById('pwaInstallBtn');
+    const pwaDesc = document.getElementById('pwaInstallDesc');
+
+    if (!isStandalone && isIOS) {
+      pwaBox.classList.remove('hidden');
+      pwaDesc.textContent = 'On iPhone/iPad: tap the Safari Share icon, then choose "Add to Home Screen".';
+      pwaBtn.classList.add('hidden');
+    }
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPwaPrompt = e;
+      if (!isStandalone) {
+        pwaBox.classList.remove('hidden');
+        pwaBtn.classList.remove('hidden');
+      }
+    });
+
+    pwaBtn.addEventListener('click', async () => {
+      if (!deferredPwaPrompt) return;
+      deferredPwaPrompt.prompt();
+      const choice = await deferredPwaPrompt.userChoice;
+      if (choice.outcome === 'accepted') {
+        pwaBox.classList.add('hidden');
+        deferredPwaPrompt = null;
+        showToast('Kitschmas installed!');
+      }
+    });
+
+    window.addEventListener('appinstalled', () => {
+      pwaBox.classList.add('hidden');
+      deferredPwaPrompt = null;
+    });
+
+    window.addEventListener('offline', () => {
+      showToast('Offline detected — Pass-and-Play continues working locally.');
+    });
+
+    // Initial Boot Render
+    render();
+  })();
+  </script>
+</body>
+</html>

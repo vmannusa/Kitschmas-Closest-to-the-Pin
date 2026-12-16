@@ -1,0 +1,136 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "rooms": {
+      "$code": {
+        ".read": "auth != null",
+        ".write": "auth != null && !data.exists() && newData.child('meta/hostUid').val() === auth.uid",
+        ".validate": "$code.matches(/^[A-Z0-9]{4}$/)",
+
+        "meta": {
+          ".write": "auth != null && ((!data.exists() && newData.child('hostUid').val() === auth.uid) || data.child('hostUid').val() === auth.uid)",
+          ".validate": "newData.hasChildren(['code', 'hostUid', 'status']) && newData.child('code').val() === $code",
+          "code": {
+            ".validate": "newData.isString() && newData.val() === $code"
+          },
+          "hostUid": {
+            ".validate": "newData.isString() && (!data.exists() || data.val() === newData.val())"
+          },
+          "hostName": {
+            ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 28"
+          },
+          "status": {
+            ".validate": "newData.isString() && (newData.val() === 'lobby' || newData.val() === 'playing' || newData.val() === 'finished')"
+          },
+          "createdAt": {
+            ".validate": "newData.isNumber()"
+          },
+          "settings": {
+            "timerSec": {
+              ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 180"
+            },
+            "hioBonus": {
+              ".validate": "newData.isBoolean()"
+            },
+            "hostPlays": {
+              ".validate": "newData.isBoolean()"
+            },
+            "whiteElephant": {
+              ".validate": "newData.isBoolean()"
+            }
+          }
+        },
+
+        "state": {
+          ".write": "auth != null && root.child('rooms/' + $code + '/meta/hostUid').val() === auth.uid",
+          ".validate": "newData.hasChildren(['holeIndex', 'phase'])",
+          "holeIndex": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 21"
+          },
+          "phase": {
+            ".validate": "newData.isString() && (newData.val() === 'guessing' || newData.val() === 'revealed' || newData.val() === 'tiebreaker' || newData.val() === 'tiebreaker_revealed')"
+          },
+          "timerEndsAt": {
+            ".validate": "newData.isNumber() || !newData.exists()"
+          },
+          "activeTiebreaker": {
+            "tbIndex": {
+              ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 20"
+            },
+            "round": {
+              ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 10"
+            },
+            "tiedUids": {
+              "$idx": {
+                ".validate": "newData.isString()"
+              }
+            }
+          }
+        },
+
+        "players": {
+          "$uid": {
+            ".write": "auth != null && (auth.uid === $uid || root.child('rooms/' + $code + '/meta/hostUid').val() === auth.uid)",
+            ".validate": "newData.hasChildren(['uid', 'name']) && newData.child('uid').val() === $uid",
+            "uid": {
+              ".validate": "newData.isString() && newData.val() === $uid"
+            },
+            "name": {
+              ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 28"
+            },
+            "isHost": {
+              ".validate": "newData.isBoolean()"
+            },
+            "connected": {
+              ".validate": "newData.isBoolean()"
+            },
+            "joinedAt": {
+              ".validate": "newData.isNumber()"
+            }
+          }
+        },
+
+        "guesses": {
+          ".write": "auth != null && root.child('rooms/' + $code + '/meta/hostUid').val() === auth.uid && !newData.exists()",
+          "$holeKey": {
+            ".write": "auth != null && root.child('rooms/' + $code + '/meta/hostUid').val() === auth.uid && !newData.exists()",
+            "$uid": {
+              ".write": "auth != null && auth.uid === $uid && root.child('rooms/' + $code + '/players/' + $uid).exists() && (root.child('rooms/' + $code + '/state/phase').val() === 'guessing' || root.child('rooms/' + $code + '/state/phase').val() === 'tiebreaker')",
+              ".validate": "newData.hasChildren(['value', 'lockedAt']) && newData.child('value').isNumber() && newData.child('value').val() >= -100000000 && newData.child('value').val() <= 1000000000",
+              "value": {
+                ".validate": "newData.isNumber()"
+              },
+              "lockedAt": {
+                ".validate": "newData.isNumber()"
+              },
+              "name": {
+                ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 28"
+              }
+            }
+          }
+        },
+
+        "results": {
+          ".write": "auth != null && root.child('rooms/' + $code + '/meta/hostUid').val() === auth.uid",
+          "$holeKey": {
+            ".validate": "newData.hasChildren(['outcomeType', 'resolvedAt'])",
+            "outcomeType": {
+              ".validate": "newData.isString() && (newData.val() === 'standard' || newData.val() === 'shared_tie' || newData.val() === 'tiebreaker' || newData.val() === 'all_ob_none' || newData.val() === 'all_ob_closest')"
+            },
+            "resolvedAt": {
+              ".validate": "newData.isNumber()"
+            }
+          }
+        },
+
+        "whiteElephant": {
+          ".write": "auth != null && root.child('rooms/' + $code + '/meta/hostUid').val() === auth.uid",
+          "$holeKey": {
+            ".validate": "newData.isBoolean()"
+          }
+        }
+      }
+    }
+  }
+}

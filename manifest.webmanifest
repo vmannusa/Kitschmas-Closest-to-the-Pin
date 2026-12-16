@@ -1,0 +1,33 @@
+{
+  "id": "./",
+  "name": "KITSCHMAS: Closest to the Pin",
+  "short_name": "Kitschmas",
+  "description": "Live multiplayer Christmas movie trivia golf tournament party game with Closest-to-the-Pin scoring and an interactive putting green.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "theme_color": "#0B3B24",
+  "background_color": "#FAF7F0",
+  "categories": ["games", "entertainment", "party"],
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='36' fill='%230B3B24'/%3E%3Ccircle cx='96' cy='96' r='74' fill='none' stroke='%23D4AF37' stroke-width='4' stroke-dasharray='6 4' opacity='0.75'/%3E%3Cellipse cx='96' cy='144' rx='52' ry='15' fill='%23165B33'/%3E%3Cellipse cx='96' cy='144' rx='10' ry='3.5' fill='%23062014'/%3E%3Crect x='94' y='40' width='4.5' height='104' rx='2' fill='%23FAF7F0'/%3E%3Cpath d='M98.5 42 L152 60 L98.5 78 Z' fill='%23C81E32'/%3E%3Ccircle cx='96.25' cy='38' r='5' fill='%23D4AF37'/%3E%3Ccircle cx='66' cy='139' r='8' fill='%23FAF7F0' stroke='%230B3B24' stroke-width='1.5'/%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='96' fill='%230B3B24'/%3E%3Ccircle cx='256' cy='256' r='198' fill='none' stroke='%23D4AF37' stroke-width='10' stroke-dasharray='16 10' opacity='0.8'/%3E%3Cellipse cx='256' cy='384' rx='140' ry='40' fill='%23165B33'/%3E%3Cellipse cx='256' cy='384' rx='26' ry='9' fill='%23062014'/%3E%3Crect x='250' y='108' width='12' height='276' rx='6' fill='%23FAF7F0'/%3E%3Cpath d='M262 114 L404 162 L262 210 Z' fill='%23C81E32'/%3E%3Ccircle cx='256' cy='102' r='13' fill='%23D4AF37'/%3E%3Ccircle cx='178' cy='370' r='21' fill='%23FAF7F0' stroke='%230B3B24' stroke-width='4'/%3E%3C/svg%3E",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' fill='%230B3B24'/%3E%3Ccircle cx='256' cy='256' r='164' fill='none' stroke='%23D4AF37' stroke-width='9' opacity='0.8'/%3E%3Cellipse cx='256' cy='352' rx='112' ry='32' fill='%23165B33'/%3E%3Cellipse cx='256' cy='352' rx='22' ry='8' fill='%23062014'/%3E%3Crect x='251' y='132' width='10' height='220' rx='5' fill='%23FAF7F0'/%3E%3Cpath d='M261 138 L374 176 L261 214 Z' fill='%23C81E32'/%3E%3Ccircle cx='256' cy='128' r='11' fill='%23D4AF37'/%3E%3Ccircle cx='192' cy='342' r='17' fill='%23FAF7F0'/%3E%3C/svg%3E",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}
