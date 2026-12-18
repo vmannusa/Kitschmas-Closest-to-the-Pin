@@ -835,10 +835,19 @@
       font-weight: 700;
       color: var(--masters);
       white-space: nowrap;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: rgba(11, 59, 36, 0.08);
+    }
+
+    .timer-readout.paused {
+      color: var(--muted);
+      background: rgba(82, 99, 89, 0.12);
     }
 
     .timer-readout.urgent {
-      color: var(--crimson);
+      color: #FFFFFF;
+      background: var(--crimson);
     }
 
     .hole-question {
@@ -1188,6 +1197,28 @@
       color: var(--ink);
     }
 
+    .scorecard-table tfoot td {
+      background: #F4EFE4;
+      color: var(--muted);
+      font-size: 0.72rem;
+      font-weight: 700;
+      border-top: 2px solid var(--border-strong);
+      padding: 7px 6px;
+    }
+
+    .scorecard-table tfoot td.sticky-col {
+      background: #ECE5D5;
+      color: var(--masters);
+    }
+
+    .scorecard-table tfoot td.call-nobody {
+      color: var(--crimson);
+    }
+
+    .scorecard-table tfoot td.call-closest {
+      color: var(--gold-ink);
+    }
+
     .scorecard-table tbody td.sticky-col {
       background: var(--paper);
       font-weight: 600;
@@ -1391,7 +1422,18 @@
 
     body.tv-mode .timer-readout {
       color: var(--gold);
-      font-size: 1.55rem;
+      background: rgba(212, 175, 55, 0.16);
+      font-size: 1.45rem;
+    }
+
+    body.tv-mode .timer-readout.paused {
+      color: rgba(250, 247, 240, 0.8);
+      background: rgba(250, 247, 240, 0.12);
+    }
+
+    body.tv-mode .timer-readout.urgent {
+      color: #FFFFFF;
+      background: var(--crimson);
     }
 
     body.tv-mode .scorecard-wrap {
@@ -1468,6 +1510,25 @@
 
     body.tv-mode .rank-outside {
       color: rgba(250, 247, 240, 0.78);
+    }
+
+    body.tv-mode .scorecard-table tfoot td {
+      background: #062113;
+      color: rgba(250, 247, 240, 0.82);
+      border-top-color: rgba(212, 175, 55, 0.35);
+    }
+
+    body.tv-mode .scorecard-table tfoot td.sticky-col {
+      background: #051A0F;
+      color: var(--gold);
+    }
+
+    body.tv-mode .scorecard-table tfoot td.call-nobody {
+      color: #FFB3BC;
+    }
+
+    body.tv-mode .scorecard-table tfoot td.call-closest {
+      color: #FFE07D;
     }
 
     /* ============================================================
@@ -1966,9 +2027,9 @@
       </div>
 
       <div class="rule-item">
-        <div class="rule-title">5. All-Over Rounds (Host's Call)</div>
+        <div class="rule-title">5. All-Over Rounds &amp; Shot Clock (Host's Call)</div>
         <p class="rule-desc">
-          If every eligible golfer goes OB on a hole, the Host chooses <strong>Nobody Wins</strong> or <strong>Closest Overall</strong>. Because OB guesses can never score points or take podium spots, both calls award <strong>0 pts</strong> to every OB golfer—<strong>Closest Overall</strong> simply notes who came closest over the answer for bragging rights.
+          If every eligible golfer goes OB on a hole, the Host chooses <strong>Nobody Wins</strong> or <strong>Closest Overall</strong>. Because OB guesses can never score points or take podium spots, both calls award <strong>0 pts</strong> to every OB golfer—<strong>Closest Overall</strong> simply notes who came closest over the answer for bragging rights. If two or more OB golfers tie at the same distance over the answer under <strong>Closest Overall</strong>, all tied OB golfers still receive <strong>0 pts</strong> and no podium spots (and are noted together as tied closest over). If the optional <strong>Shot Clock</strong> hits <span class="mono">0:00</span>, any golfer who has not locked in a guess is locked as <strong>No Guess (OB, 0 pts)</strong>.
         </p>
       </div>
 
@@ -2366,7 +2427,11 @@
         toggleMute() {
           muted = !muted;
           localStorage.setItem('kitschmas_muted', muted ? '1' : '0');
-          if (!muted) this.lockIn();
+          if (muted && ctx && ctx.state === 'running') {
+            ctx.suspend().catch(() => {});
+          } else if (!muted) {
+            this.lockIn();
+          }
           return muted;
         },
         lockIn() {
@@ -2718,16 +2783,31 @@
       return false;
     }
 
-    function evaluateHoleGuesses(hole, guessesMap, playersMap, eligibleUids) {
+    function evaluateHoleGuesses(hole, guessesMap, playersMap, eligibleUids, timedOutUids) {
       const entries = [];
+      const timedOutSet = new Set(Array.isArray(timedOutUids) ? timedOutUids : []);
       const uidList = eligibleUids
         ? eligibleUids
-        : Object.keys(guessesMap || {});
+        : Array.from(new Set([...Object.keys(guessesMap || {}), ...Array.from(timedOutSet)]));
 
       for (const uid of uidList) {
         const g = guessesMap && guessesMap[uid];
-        if (!g || typeof g.value !== 'number' || Number.isNaN(g.value)) continue;
-        const pName = (playersMap && playersMap[uid] && playersMap[uid].name) || g.name || 'Player';
+        const pName = (playersMap && playersMap[uid] && playersMap[uid].name) || (g && g.name) || 'Player';
+        if (!g || typeof g.value !== 'number' || Number.isNaN(g.value)) {
+          if (timedOutSet.has(uid)) {
+            entries.push({
+              uid,
+              name: pName,
+              value: null,
+              noGuess: true,
+              hio: false,
+              ob: true,
+              diff: Infinity,
+              absDiff: Infinity
+            });
+          }
+          continue;
+        }
         const hio = isExactMatch(g.value, hole);
         const ob = !hio && g.value > hole.target;
         const diff = hio ? 0 : Number((g.value - hole.target).toFixed(4));
@@ -2736,6 +2816,7 @@
           uid,
           name: pName,
           value: g.value,
+          noGuess: false,
           hio,
           ob,
           diff,
@@ -2744,7 +2825,10 @@
       }
 
       const valid = entries.filter((e) => !e.ob).sort((a, b) => a.absDiff - b.absDiff || a.name.localeCompare(b.name));
-      const over = entries.filter((e) => e.ob).sort((a, b) => a.absDiff - b.absDiff || a.name.localeCompare(b.name));
+      const over = entries.filter((e) => e.ob).sort((a, b) => {
+        if (a.noGuess !== b.noGuess) return a.noGuess ? 1 : -1;
+        return (a.absDiff - b.absDiff) || a.name.localeCompare(b.name);
+      });
       const ranked = [...valid, ...over];
 
       if (entries.length === 0) {
@@ -2754,8 +2838,10 @@
       const hioUids = valid.filter((e) => e.hio).map((e) => e.uid);
 
       if (valid.length === 0) {
-        const minOver = over[0].absDiff;
-        const closestOver = over.filter((e) => Math.abs(e.absDiff - minOver) < 1e-6);
+        const numericOver = over.filter((e) => !e.noGuess);
+        const closestOver = numericOver.length > 0
+          ? numericOver.filter((e) => Math.abs(e.absDiff - numericOver[0].absDiff) < 1e-6)
+          : [];
         return { entries, ranked, valid, over, status: 'all_ob', closestValid: [], closestOver, hioUids };
       }
 
@@ -3299,6 +3385,14 @@
           } catch {
             if (onConnChange) onConnChange(false);
           }
+        },
+
+        async cancelPresence(code, uid) {
+          if (!useFirebase() || !code || !uid) return;
+          try {
+            const fb = await ensureFirebase();
+            await fb.db.ref(`rooms/${code}/players/${uid}/connected`).onDisconnect().cancel();
+          } catch {}
         }
       };
     })();
@@ -3495,6 +3589,27 @@
         .sort((a, b) => (a.joinedAt || 0) - (b.joinedAt || 0));
     }
 
+    function formatTimerSec(sec) {
+      const s = Math.max(0, Math.ceil(sec));
+      const mins = Math.floor(s / 60);
+      const rem = s % 60;
+      return `${mins}:${String(rem).padStart(2, '0')}`;
+    }
+
+    function isTimerExpiredNow(room) {
+      if (!room || !room.state) return false;
+      const ph = room.state.phase;
+      if (ph !== 'guessing' && ph !== 'tiebreaker') return false;
+      if (room.state.timerExpired) return true;
+      return !!(room.state.timerEndsAt && room.state.timerEndsAt <= Date.now());
+    }
+
+    function getActiveTimedOutUids(room, resultObj) {
+      if (resultObj && Array.isArray(resultObj.timedOutUids)) return resultObj.timedOutUids;
+      if (room && room.state && Array.isArray(room.state.timedOutUids)) return room.state.timedOutUids;
+      return [];
+    }
+
     function isHolePendingHostCall(room) {
       if (!room || !room.state) return false;
       const ph = room.state.phase;
@@ -3543,8 +3658,9 @@
           }
 
           const rawOb = Array.isArray(res.obUids) && res.obUids.includes(p.uid);
+          const isTimedOut = Array.isArray(res.timedOutUids) && res.timedOutUids.includes(p.uid);
           const guessOverMain = !!(g && typeof g.value === 'number' && !isExactMatch(g.value, hole) && g.value > hole.target);
-          const isOb = rawOb || guessOverMain;
+          const isOb = rawOb || isTimedOut || guessOverMain;
 
           // OB shots NEVER earn points, podium spots, or HIO bonuses
           const isWinner = !isOb && Array.isArray(res.winnerUids) && res.winnerUids.includes(p.uid);
@@ -3556,6 +3672,9 @@
             st.holesPlayed++;
             const holeHio = !isOb && isExactMatch(g.value, hole);
             st.accuracySum += computeHoleAccuracy(g.value, hole, isOb, holeHio);
+          } else if (isTimedOut) {
+            st.holesPlayed++;
+            st.accuracySum += 0;
           }
           if (isOb) st.obs++;
           if (isHio) st.hios++;
@@ -3586,7 +3705,13 @@
           else if (isThird) type = 'third';
           else if (g && typeof g.value === 'number') type = 'under';
 
-          st.cells[key] = { type, pts, guess: g ? g.value : null };
+          st.cells[key] = {
+            type,
+            pts,
+            guess: g ? g.value : null,
+            noGuess: !g && isTimedOut,
+            outcomeType: res.outcomeType || 'standard'
+          };
         }
       }
 
@@ -3608,7 +3733,7 @@
     /* ========================================================================
        7. INTERACTIVE SVG "CLOSEST TO THE PIN" PUTTING GREEN
     ======================================================================== */
-    function renderPuttingGreenSVG(hole, phase, guessesMap, playersMap, eligibleUids, resultObj) {
+    function renderPuttingGreenSVG(hole, phase, guessesMap, playersMap, eligibleUids, resultObj, timedOutUids) {
       const isRevealed = phase === 'revealed' || phase === 'tiebreaker_revealed';
       const pinX = 612;
       const pinY = 186;
@@ -3670,7 +3795,7 @@
         });
       } else {
         // Revealed: plot every guess proportionally to distance from Pin!
-        const evalData = evaluateHoleGuesses(hole, guessesMap, playersMap, eligibleUids);
+        const evalData = evaluateHoleGuesses(hole, guessesMap, playersMap, eligibleUids, timedOutUids);
         const winnerSet = new Set(
           (resultObj && resultObj.winnerUids) ||
           (evalData.status === 'single_winner' ? evalData.closestValid.map((e) => e.uid) : [])
@@ -3766,7 +3891,7 @@
           const selected = state.selectedBallUid === p.uid;
           const maxNameLen = p.ob && obCount >= 3 ? 8 : 10;
           const shortName = p.name.length > maxNameLen ? p.name.slice(0, maxNameLen - 1) + '…' : p.name;
-          const valLabel = formatValueForHole(p.value, hole);
+          const valLabel = p.noGuess ? 'No Guess' : formatValueForHole(p.value, hole);
           const maxPillW = p.ob && obCount >= 3 ? 102 : 148;
           const minPillW = p.ob && obCount >= 3 ? 82 : 92;
           const pillW = Math.max(minPillW, Math.min(maxPillW, Math.max(shortName.length, valLabel.length + (p.ob ? 4 : 0)) * 7.8 + 20));
@@ -4135,13 +4260,32 @@
       }
     }
 
-    function leaveRoom() {
-      Transport.unsubscribe();
-      Transport.setLocalOverride(false);
+    async function leaveRoom() {
+      const code = state.roomCode;
+      const uid = state.uid;
+      const shouldRemoveGuest = Boolean(
+        !state.isHost &&
+        state.room &&
+        state.room.meta &&
+        !state.room.meta.isPassAndPlay &&
+        code &&
+        uid
+      );
+
       clearTimerLoop();
       clearReconnectWatchdog();
       stopTabHeartbeatLoop();
       clearTabSession();
+
+      if (shouldRemoveGuest) {
+        try {
+          await Transport.cancelPresence(code, uid);
+          await Transport.writePath('players/' + uid, null);
+        } catch {}
+      }
+
+      Transport.unsubscribe();
+      Transport.setLocalOverride(false);
       state.roomCode = null;
       state.room = null;
       state.isHost = false;
@@ -4153,6 +4297,7 @@
       state.passPlayActiveUid = null;
       state.draftGuess = '';
       state.tvMode = false;
+      state.timerExpiring = false;
       document.body.classList.remove('tv-mode');
       state.activeTab = 'play';
       render();
@@ -4206,7 +4351,8 @@
           const eligible = curPhase === 'tiebreaker_revealed' && room.state.activeTiebreaker
             ? room.state.activeTiebreaker.tiedUids
             : getPlayingPlayers(room).map((p) => p.uid);
-          const evalData = evaluateHoleGuesses(activeQ, guesses, room.players || {}, eligible);
+          const snapTimedOut = getActiveTimedOutUids(room, room.results && room.results['h' + (curHole + 1)]);
+          const evalData = evaluateHoleGuesses(activeQ, guesses, room.players || {}, eligible, snapTimedOut);
           if (evalData.hioUids.length > 0) {
             SoundFX.holeInOne();
           } else if (evalData.status === 'all_ob') {
@@ -4231,27 +4377,73 @@
     function syncTimerLoop() {
       clearTimerLoop();
       const room = state.room;
-      if (!room || !room.state || !room.state.timerEndsAt) return;
+      if (!room || !room.state || !room.state.timerEndsAt || room.state.timerExpired) return;
       if (room.state.phase !== 'guessing' && room.state.phase !== 'tiebreaker') return;
 
-      state.timerInterval = setInterval(() => {
-        const el = document.getElementById('liveTimerReadout');
-        if (!el || !state.room || !state.room.state || !state.room.state.timerEndsAt) {
+      const tickOnce = () => {
+        if (!state.room || !state.room.state || !state.room.state.timerEndsAt || state.room.state.timerExpired) {
           clearTimerLoop();
           return;
         }
         const remMs = Math.max(0, state.room.state.timerEndsAt - Date.now());
         const remSec = Math.ceil(remMs / 1000);
-        el.textContent = remSec > 0 ? `0:${String(remSec).padStart(2, '0')}` : 'Time Up';
-        el.classList.toggle('urgent', remSec <= 5);
+        const el = document.getElementById('liveTimerReadout');
+        if (el) {
+          el.textContent = remSec > 0 ? formatTimerSec(remSec) : 'Time expired';
+          el.classList.toggle('urgent', remSec < 10);
+          el.classList.remove('paused');
+        }
         if (remSec > 0 && remSec <= 5 && state.lastTickSec !== remSec) {
           state.lastTickSec = remSec;
           SoundFX.tick();
         }
         if (remMs <= 0) {
           clearTimerLoop();
+          if (state.isHost) {
+            hostExpireTimer();
+          } else {
+            render();
+          }
         }
-      }, 250);
+      };
+
+      tickOnce();
+      if (state.room && state.room.state && state.room.state.timerEndsAt && state.room.state.timerEndsAt > Date.now()) {
+        state.timerInterval = setInterval(tickOnce, 200);
+      }
+    }
+
+    async function hostExpireTimer() {
+      if (!state.isHost || !state.room || !state.room.state || state.timerExpiring) return;
+      const ph = state.room.state.phase;
+      if (ph !== 'guessing' && ph !== 'tiebreaker') return;
+      if (state.room.state.timerExpired) return;
+
+      state.timerExpiring = true;
+      try {
+        const holeIdx = state.room.state.holeIndex || 0;
+        const isTb = ph === 'tiebreaker';
+        const activeTb = isTb ? state.room.state.activeTiebreaker : null;
+        const holeKey = getHoleKey(holeIdx, activeTb);
+        const guesses = (state.room.guesses && state.room.guesses[holeKey]) || {};
+        const eligibleUids = isTb && activeTb
+          ? activeTb.tiedUids
+          : getPlayingPlayers(state.room).map((p) => p.uid);
+        const missingUids = eligibleUids.filter((u) => !guesses[u]);
+
+        await Transport.updatePath('state', {
+          timerEndsAt: null,
+          timerPausedRemMs: null,
+          timerExpired: true,
+          timedOutUids: missingUids
+        });
+        SoundFX.outOfBounds();
+        showToast(missingUids.length > 0
+          ? 'Time expired — unsubmitted golfers locked as OB (0 pts).'
+          : 'Time expired — all golfers locked in!');
+      } finally {
+        state.timerExpiring = false;
+      }
     }
 
     async function updateSetting(key, value) {
@@ -4291,6 +4483,9 @@
         holeIndex: 0,
         phase: 'guessing',
         timerEndsAt: timerSec > 0 ? Date.now() + timerSec * 1000 : null,
+        timerPausedRemMs: null,
+        timerExpired: false,
+        timedOutUids: null,
         activeTiebreaker: null
       });
       SoundFX.reveal();
@@ -4298,6 +4493,11 @@
 
     async function submitGuess(targetUid, rawValue) {
       if (!state.room || !state.room.state) return;
+      if (isTimerExpiredNow(state.room)) {
+        showToast('Time expired — guesses are locked for this hole.', true);
+        render();
+        return;
+      }
       const cleaned = String(rawValue == null ? '' : rawValue).replace(/[$,\s]/g, '');
       const num = Number(cleaned);
       if (cleaned === '' || Number.isNaN(num) || !Number.isFinite(num)) {
@@ -4338,16 +4538,23 @@
         ? activeTb.tiedUids
         : getPlayingPlayers(state.room).map((p) => p.uid);
 
-      const evalData = evaluateHoleGuesses(activeQ, guesses, state.room.players || {}, eligible);
+      const timedOutUids = Array.isArray(state.room.state.timedOutUids)
+        ? state.room.state.timedOutUids.filter((u) => !guesses[u])
+        : (isTimerExpiredNow(state.room) ? eligible.filter((u) => !guesses[u]) : []);
+
+      const evalData = evaluateHoleGuesses(activeQ, guesses, state.room.players || {}, eligible, timedOutUids);
 
       await Transport.updatePath('state', {
         phase: isTb ? 'tiebreaker_revealed' : 'revealed',
-        timerEndsAt: null
+        timerEndsAt: null,
+        timerPausedRemMs: null,
+        timedOutUids: timedOutUids.length > 0 ? timedOutUids : null
       });
 
       const mainHoleKey = 'h' + (holeIdx + 1);
       const mainGuesses = (state.room.guesses && state.room.guesses[mainHoleKey]) || {};
-      const mainEval = evaluateHoleGuesses(HOLES[holeIdx], mainGuesses, state.room.players || {}, getPlayingPlayers(state.room).map((p) => p.uid));
+      const mainTimedOut = isTb ? [] : timedOutUids;
+      const mainEval = evaluateHoleGuesses(HOLES[holeIdx], mainGuesses, state.room.players || {}, getPlayingPlayers(state.room).map((p) => p.uid), mainTimedOut);
       const hioBonus = state.room.meta && state.room.meta.settings ? !!state.room.meta.settings.hioBonus : true;
 
       // Auto-record clean single winner (+ 2nd & 3rd place podium)
@@ -4369,6 +4576,7 @@
           pointsByUid: podium.pointsByUid,
           hioUids: podium.hioUids,
           obUids: Array.from(new Set([...mainEval.over.map((e) => e.uid), ...tbObUids])),
+          timedOutUids,
           closestOverUids: podium.closestOverUids,
           carriedOverUids: podium.carriedOverUids,
           outcomeType: isTb ? 'tiebreaker' : 'standard',
@@ -4386,7 +4594,10 @@
       state.lastRevealedKey = null;
       await Transport.updatePath('state', {
         phase: isTb ? 'tiebreaker' : 'guessing',
-        timerEndsAt: null
+        timerEndsAt: null,
+        timerPausedRemMs: null,
+        timerExpired: false,
+        timedOutUids: null
       });
     }
 
@@ -4397,12 +4608,13 @@
       const activeTb = isTb ? state.room.state.activeTiebreaker : null;
       const mainHoleKey = 'h' + (holeIdx + 1);
       const mainGuesses = (state.room.guesses && state.room.guesses[mainHoleKey]) || {};
-      const mainEval = evaluateHoleGuesses(HOLES[holeIdx], mainGuesses, state.room.players || {}, getPlayingPlayers(state.room).map((p) => p.uid));
+      const stateTimedOut = Array.isArray(state.room.state.timedOutUids) ? state.room.state.timedOutUids : [];
+      const mainEval = evaluateHoleGuesses(HOLES[holeIdx], mainGuesses, state.room.players || {}, getPlayingPlayers(state.room).map((p) => p.uid), isTb ? [] : stateTimedOut);
       let tbObUids = [];
       if (isTb && activeTb) {
         const tbKey = getHoleKey(holeIdx, activeTb);
         const tbGuesses = (state.room.guesses && state.room.guesses[tbKey]) || {};
-        const tbEval = evaluateHoleGuesses(getActiveQuestion(state.room), tbGuesses, state.room.players || {}, activeTb.tiedUids);
+        const tbEval = evaluateHoleGuesses(getActiveQuestion(state.room), tbGuesses, state.room.players || {}, activeTb.tiedUids, stateTimedOut);
         tbObUids = tbEval.over.map((e) => e.uid);
       }
 
@@ -4413,6 +4625,7 @@
         pointsByUid: {},
         hioUids: [],
         obUids: Array.from(new Set([...mainEval.over.map((e) => e.uid), ...tbObUids])),
+        timedOutUids: stateTimedOut,
         closestOverUids: [],
         carriedOverUids: [],
         outcomeType: 'all_ob_none',
@@ -4432,13 +4645,13 @@
       const eligible = isTb && activeTb
         ? activeTb.tiedUids
         : getPlayingPlayers(state.room).map((p) => p.uid);
+      const stateTimedOut = Array.isArray(state.room.state.timedOutUids) ? state.room.state.timedOutUids : [];
 
-      const evalData = evaluateHoleGuesses(activeQ, guesses, state.room.players || {}, eligible);
-      if (evalData.closestOver.length === 0) return;
+      const evalData = evaluateHoleGuesses(activeQ, guesses, state.room.players || {}, eligible, stateTimedOut);
 
       const mainHoleKey = 'h' + (holeIdx + 1);
       const mainGuesses = (state.room.guesses && state.room.guesses[mainHoleKey]) || {};
-      const mainEval = evaluateHoleGuesses(HOLES[holeIdx], mainGuesses, state.room.players || {}, getPlayingPlayers(state.room).map((p) => p.uid));
+      const mainEval = evaluateHoleGuesses(HOLES[holeIdx], mainGuesses, state.room.players || {}, getPlayingPlayers(state.room).map((p) => p.uid), isTb ? [] : stateTimedOut);
       const hioBonus = state.room.meta && state.room.meta.settings ? !!state.room.meta.settings.hioBonus : true;
       const tbObUids = isTb ? evalData.over.map((e) => e.uid) : [];
 
@@ -4459,6 +4672,7 @@
         pointsByUid: podium.pointsByUid,
         hioUids: podium.hioUids,
         obUids: Array.from(new Set([...mainEval.over.map((e) => e.uid), ...tbObUids])),
+        timedOutUids: stateTimedOut,
         closestOverUids: podium.closestOverUids,
         carriedOverUids: podium.carriedOverUids,
         outcomeType: isTb ? 'tiebreaker' : 'all_ob_closest',
@@ -4473,9 +4687,10 @@
       const holeIdx = state.room.state.holeIndex || 0;
       const mainHoleKey = 'h' + (holeIdx + 1);
       const mainGuesses = (state.room.guesses && state.room.guesses[mainHoleKey]) || {};
-      const mainEval = evaluateHoleGuesses(HOLES[holeIdx], mainGuesses, state.room.players || {}, getPlayingPlayers(state.room).map((p) => p.uid));
-      const hioBonus = state.room.meta && state.room.meta.settings ? !!state.room.meta.settings.hioBonus : true;
+      const stateTimedOut = Array.isArray(state.room.state.timedOutUids) ? state.room.state.timedOutUids : [];
       const isTb = state.room.state.phase === 'tiebreaker_revealed';
+      const mainEval = evaluateHoleGuesses(HOLES[holeIdx], mainGuesses, state.room.players || {}, getPlayingPlayers(state.room).map((p) => p.uid), isTb ? [] : stateTimedOut);
+      const hioBonus = state.room.meta && state.room.meta.settings ? !!state.room.meta.settings.hioBonus : true;
       const activeTb = isTb ? state.room.state.activeTiebreaker : null;
 
       let tbEval = null;
@@ -4483,7 +4698,7 @@
       if (isTb && activeTb) {
         const tbKey = getHoleKey(holeIdx, activeTb);
         const tbGuesses = (state.room.guesses && state.room.guesses[tbKey]) || {};
-        tbEval = evaluateHoleGuesses(getActiveQuestion(state.room), tbGuesses, state.room.players || {}, activeTb.tiedUids);
+        tbEval = evaluateHoleGuesses(getActiveQuestion(state.room), tbGuesses, state.room.players || {}, activeTb.tiedUids, stateTimedOut);
         tbObUids = tbEval.over.map((e) => e.uid);
       }
 
@@ -4505,6 +4720,7 @@
         pointsByUid: podium.pointsByUid,
         hioUids: podium.hioUids,
         obUids: Array.from(new Set([...mainEval.over.map((e) => e.uid), ...tbObUids])),
+        timedOutUids: stateTimedOut,
         closestOverUids: podium.closestOverUids,
         carriedOverUids: podium.carriedOverUids,
         outcomeType: isTb ? 'tiebreaker' : 'shared_tie',
@@ -4527,6 +4743,9 @@
       await Transport.updatePath('state', {
         phase: 'tiebreaker',
         timerEndsAt: timerSec > 0 ? Date.now() + timerSec * 1000 : null,
+        timerPausedRemMs: null,
+        timerExpired: false,
+        timedOutUids: null,
         activeTiebreaker: {
           tbIndex,
           round: nextRound,
@@ -4555,17 +4774,42 @@
         holeIndex: safeIdx,
         phase: existingRes ? 'revealed' : 'guessing',
         timerEndsAt: (!existingRes && timerSec > 0) ? Date.now() + timerSec * 1000 : null,
+        timerPausedRemMs: null,
+        timerExpired: false,
+        timedOutUids: (existingRes && Array.isArray(existingRes.timedOutUids) && existingRes.timedOutUids.length > 0)
+          ? existingRes.timedOutUids
+          : null,
         activeTiebreaker: null
       });
     }
 
     async function hostToggleTimer() {
       if (!state.isHost || !state.room || !state.room.state) return;
+      const st = state.room.state;
       const timerSec = (state.room.meta.settings && state.room.meta.settings.timerSec) || 30;
-      if (state.room.state.timerEndsAt && state.room.state.timerEndsAt > Date.now()) {
-        await Transport.writePath('state/timerEndsAt', null);
+      if (st.timerEndsAt && st.timerEndsAt > Date.now() && !st.timerExpired) {
+        // Running -> Pause and save remaining ms
+        const remMs = Math.max(1000, st.timerEndsAt - Date.now());
+        await Transport.updatePath('state', {
+          timerEndsAt: null,
+          timerPausedRemMs: remMs,
+          timerExpired: false
+        });
+      } else if (st.timerPausedRemMs && st.timerPausedRemMs > 0 && !st.timerExpired) {
+        // Paused -> Resume from remaining ms
+        await Transport.updatePath('state', {
+          timerEndsAt: Date.now() + st.timerPausedRemMs,
+          timerPausedRemMs: null,
+          timerExpired: false
+        });
       } else {
-        await Transport.writePath('state/timerEndsAt', Date.now() + timerSec * 1000);
+        // Off or Expired -> Start fresh countdown
+        await Transport.updatePath('state', {
+          timerEndsAt: Date.now() + timerSec * 1000,
+          timerPausedRemMs: null,
+          timerExpired: false,
+          timedOutUids: null
+        });
       }
     }
 
@@ -4583,6 +4827,9 @@
         holeIndex: 0,
         phase: 'guessing',
         timerEndsAt: null,
+        timerPausedRemMs: null,
+        timerExpired: false,
+        timedOutUids: null,
         activeTiebreaker: null
       });
       await Transport.writePath('guesses', null);
@@ -5000,23 +5247,35 @@
         ? playingPlayers.filter((p) => activeTb.tiedUids.includes(p.uid))
         : playingPlayers;
       const eligibleUids = eligiblePlayers.map((p) => p.uid);
-      const lockedCount = eligibleUids.filter((u) => !!guessesMap[u]).length;
       const resultObj = room.results && room.results[mainHoleKey];
-      const evalData = isRevealed ? evaluateHoleGuesses(hole, guessesMap, playersMap, eligibleUids) : null;
+      const timedOutUids = getActiveTimedOutUids(room, isRevealed ? resultObj : null);
+      const timedOutSet = new Set(timedOutUids);
+      const isExpired = !isRevealed && isTimerExpiredNow(room);
+      const lockedCount = eligibleUids.filter((u) => !!guessesMap[u] || (isExpired && timedOutSet.has(u))).length;
+      const evalData = isRevealed ? evaluateHoleGuesses(hole, guessesMap, playersMap, eligibleUids, timedOutUids) : null;
       const settings = room.meta.settings || {};
       const pendingCall = isHolePendingHostCall(room);
       const scoredHoleCount = Object.keys(room.results || {}).length;
       const hideRanks = pendingCall || scoredHoleCount === 0;
 
-      // Timer display
+      // Timer display (visible countdown, warning under 10s, paused state, and Time expired)
+      const isTimerRunning = !isRevealed && !isExpired && !!(room.state.timerEndsAt && room.state.timerEndsAt > Date.now());
+      const isTimerPaused = !isRevealed && !isExpired && !isTimerRunning && !!(room.state.timerPausedRemMs && room.state.timerPausedRemMs > 0);
       let timerHtml = '';
-      if (!isRevealed && room.state.timerEndsAt) {
-        const remSec = Math.max(0, Math.ceil((room.state.timerEndsAt - Date.now()) / 1000));
-        timerHtml = `<div id="liveTimerReadout" class="timer-readout ${remSec <= 5 ? 'urgent' : ''}">${remSec > 0 ? `0:${String(remSec).padStart(2, '0')}` : 'Time Up'}</div>`;
+      if (!isRevealed) {
+        if (isExpired) {
+          timerHtml = `<div id="liveTimerReadout" class="timer-readout urgent">Time expired</div>`;
+        } else if (isTimerRunning) {
+          const remSec = Math.max(0, Math.ceil((room.state.timerEndsAt - Date.now()) / 1000));
+          timerHtml = `<div id="liveTimerReadout" class="timer-readout ${remSec < 10 ? 'urgent' : ''}">${remSec > 0 ? formatTimerSec(remSec) : 'Time expired'}</div>`;
+        } else if (isTimerPaused) {
+          const remSec = Math.max(1, Math.ceil(room.state.timerPausedRemMs / 1000));
+          timerHtml = `<div id="liveTimerReadout" class="timer-readout paused ${remSec < 10 ? 'urgent' : ''}">${formatTimerSec(remSec)} · Paused</div>`;
+        }
       }
 
       // Putting green SVG
-      const greenHtml = renderPuttingGreenSVG(hole, phase, guessesMap, playersMap, eligibleUids, resultObj);
+      const greenHtml = renderPuttingGreenSVG(hole, phase, guessesMap, playersMap, eligibleUids, resultObj, timedOutUids);
 
       // Guess Input Area (when guessing) OR Reveal Breakdown (when revealed)
       let interactionHtml = '';
@@ -5026,6 +5285,11 @@
         const unitHint = hole.decimals
           ? `${hole.unit} · Decimals allowed`
           : `${hole.unit} · Whole number`;
+        const expiredNoticeHtml = isExpired ? `
+          <div class="form-feedback" style="margin-top:0;margin-bottom:8px;">
+            <strong>Time expired</strong> — golfers who did not lock in are marked <strong>No Guess (OB · 0 pts)</strong>. ${state.isHost ? 'Tap Reveal Answers below or Start Timer to re-open the clock.' : 'Waiting for Host to reveal answers.'}
+          </div>
+        ` : '';
 
         if (isPassAndPlay) {
           // Secret pass-the-phone selector or quick host entry
@@ -5041,24 +5305,26 @@
 
           interactionHtml = `
             <div class="guess-box">
+              ${expiredNoticeHtml}
               <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
-                <div style="font-weight:700;font-size:0.86rem;color:var(--masters);">Tap Golfer &amp; Lock In</div>
+                <div style="font-weight:700;font-size:0.86rem;color:var(--masters);">${isExpired ? 'Guesses Locked — Time Expired' : 'Tap Golfer &amp; Lock In'}</div>
                 <span class="mono" style="font-size:0.78rem;color:var(--muted);">${lockedCount}/${eligiblePlayers.length}</span>
               </div>
 
               <div class="pass-player-grid">
                 ${eligiblePlayers.map((p) => {
                   const locked = !!guessesMap[p.uid];
-                  const sel = state.passPlayActiveUid === p.uid;
+                  const timedOut = isExpired && !locked;
+                  const sel = !isExpired && state.passPlayActiveUid === p.uid;
                   return `
-                    <button type="button" class="pass-player-btn ${sel ? 'selected' : ''} ${locked ? 'locked' : ''}" data-pp-select="${escapeHtml(p.uid)}">
+                    <button type="button" class="pass-player-btn ${sel ? 'selected' : ''} ${locked ? 'locked' : ''}" data-pp-select="${escapeHtml(p.uid)}" ${isExpired ? 'disabled' : ''}>
                       <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(p.name)}</span>
-                      <span style="font-size:0.78rem;flex-shrink:0;">${locked ? '✓' : 'Tee'}</span>
+                      <span style="font-size:0.78rem;flex-shrink:0;${timedOut ? 'color:var(--crimson);font-weight:700;' : ''}">${locked ? '✓' : timedOut ? 'OB' : 'Tee'}</span>
                     </button>`;
                 }).join('')}
               </div>
 
-              ${activeP ? `
+              ${activeP && !isExpired ? `
                 <div style="padding-top:8px;border-top:1px solid var(--border);">
                   <label class="field-label" for="guessInput" style="margin-bottom:4px;font-size:0.8rem;">
                     ${escapeHtml(activeP.name)} · ${escapeHtml(unitHint)}${alreadyLocked ? ' (Locked ✓)' : ''}
@@ -5080,6 +5346,7 @@
           if (!canPlay) {
             interactionHtml = `
               <div class="guess-box">
+                ${expiredNoticeHtml}
                 <div style="font-weight:700;color:var(--masters);margin-bottom:4px;">
                   ${isTbPhase ? 'Spectating Sudden-Death Tiebreaker' : 'Hosting as Room MC'}
                 </div>
@@ -5093,18 +5360,23 @@
           } else {
             interactionHtml = `
               <div class="guess-box">
+                ${expiredNoticeHtml}
                 <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;">
                   <label class="field-label" for="guessInput" style="margin:0;font-size:0.8rem;">
                     ${escapeHtml(unitHint)}
                   </label>
-                  ${myGuess ? `<span style="font-size:0.8rem;font-weight:700;color:var(--fairway);">Locked In ✓</span>` : `<span style="font-size:0.8rem;color:var(--muted);">At or below pin</span>`}
+                  ${myGuess
+                    ? `<span style="font-size:0.8rem;font-weight:700;color:var(--fairway);">Locked In ✓</span>`
+                    : isExpired
+                      ? `<span style="font-size:0.8rem;font-weight:700;color:var(--crimson);">No Guess (OB · 0 pts)</span>`
+                      : `<span style="font-size:0.8rem;color:var(--muted);">At or below pin</span>`}
                 </div>
                 <div class="guess-input-row">
                   ${hole.prefix ? `<span class="unit-adorn">${escapeHtml(hole.prefix)}</span>` : ''}
-                  <input id="guessInput" class="input input-guess" type="number" step="${hole.decimals ? '0.01' : '1'}" inputmode="${hole.decimals ? 'decimal' : 'numeric'}" placeholder="${myGuess ? 'Update...' : (hole.decimals ? '0.00' : '0')}" value="${escapeHtml(state.draftGuess)}" />
+                  <input id="guessInput" class="input input-guess" type="number" step="${hole.decimals ? '0.01' : '1'}" inputmode="${hole.decimals ? 'decimal' : 'numeric'}" placeholder="${isExpired ? 'Time expired' : (myGuess ? 'Update...' : (hole.decimals ? '0.00' : '0'))}" value="${escapeHtml(state.draftGuess)}" ${isExpired ? 'disabled' : ''} />
                   ${hole.suffix ? `<span class="unit-adorn">${escapeHtml(hole.suffix.trim())}</span>` : ''}
-                  <button type="button" class="btn btn-primary btn-lg" id="btnLockGuess">
-                    ${myGuess ? 'Update' : 'Lock In'}
+                  <button type="button" class="btn btn-primary btn-lg" id="btnLockGuess" ${isExpired ? 'disabled' : ''}>
+                    ${isExpired ? 'Locked' : (myGuess ? 'Update' : 'Lock In')}
                   </button>
                 </div>
               </div>
@@ -5132,15 +5404,18 @@
         let hostCallHtml = '';
         if (!resultObj && evalData) {
           if (evalData.status === 'all_ob') {
+            const hasClosestOver = evalData.closestOver.length > 0;
             const closestNames = evalData.closestOver.map((e) => `${e.name} (${formatValueForHole(e.value, hole)})`).join(', ');
             hostCallHtml = `
               <div class="call-panel ob-call">
                 <h3>All-Over Round — Every Shot Went OB</h3>
-                <p>Everyone went over ${escapeHtml(hole.display)}. Closest over: <strong>${escapeHtml(closestNames)}</strong>. OB shots always score <strong>0 pts</strong> and cannot take a podium spot. ${state.isHost ? 'Host’s Call:' : 'Pending host call…'}</p>
+                <p>${hasClosestOver
+                  ? `Everyone went over ${escapeHtml(hole.display)} (or timed out). Closest over: <strong>${escapeHtml(closestNames)}</strong>. OB shots always score <strong>0 pts</strong> and cannot take a podium spot.`
+                  : `Every golfer timed out with no guess (OB · 0 pts).`} ${state.isHost ? 'Host’s Call:' : 'Pending host call…'}</p>
                 ${state.isHost ? `
                   <div class="call-actions">
                     <button type="button" class="btn btn-outline" id="btnAllObNone">Nobody Wins</button>
-                    <button type="button" class="btn btn-crimson" id="btnAllObClosest">Closest Overall</button>
+                    ${hasClosestOver ? `<button type="button" class="btn btn-crimson" id="btnAllObClosest">Closest Overall</button>` : ''}
                   </div>
                 ` : ''}
               </div>
@@ -5210,9 +5485,13 @@
 
             if (e.ob) {
               rankDisplay = 'OB';
-              statusLabel = (resultObj && resultObj.outcomeType === 'all_ob_closest' && closestOverSet.has(e.uid))
-                ? 'OB · Closest Over (0 pts)'
-                : 'OB (0 pts)';
+              if (e.noGuess) {
+                statusLabel = 'OB · Time Expired (0 pts)';
+              } else {
+                statusLabel = (resultObj && resultObj.outcomeType === 'all_ob_closest' && closestOverSet.has(e.uid))
+                  ? 'OB · Closest Over (0 pts)'
+                  : 'OB (0 pts)';
+              }
               statusClass = 'outcome-text-ob';
             } else if (!resultObj) {
               rankDisplay = '—';
@@ -5239,8 +5518,8 @@
               <tr class="is-row-clickable ${isWin ? 'is-winner' : ''} ${e.ob ? 'is-ob' : ''} ${sel ? 'is-selected' : ''}" data-row-uid="${escapeHtml(e.uid)}">
                 <td class="mono col-rank" style="width:42px;">${rankDisplay}</td>
                 <td style="font-weight:600;">${escapeHtml(e.name)}</td>
-                <td class="mono" style="font-weight:700;">${escapeHtml(formatValueForHole(e.value, hole))}</td>
-                <td class="mono">${escapeHtml(formatDiffForHole(e.diff, hole))}</td>
+                <td class="mono" style="font-weight:700;">${e.noGuess ? 'No Guess' : escapeHtml(formatValueForHole(e.value, hole))}</td>
+                <td class="mono">${e.noGuess ? '—' : escapeHtml(formatDiffForHole(e.diff, hole))}</td>
                 <td class="${statusClass}">${escapeHtml(statusLabel)}</td>
               </tr>
             `;
@@ -5252,6 +5531,11 @@
       let hostControlsHtml = '';
       if (state.isHost) {
         const isLastHole = holeIdx >= HOLES.length - 1;
+        const timerBtnLabel = isTimerRunning
+          ? 'Pause Timer'
+          : isTimerPaused
+            ? 'Resume Timer'
+            : 'Start Timer';
         hostControlsHtml = `
           <div class="host-bar" style="${isRevealed ? 'margin-top:8px;padding-top:10px;' : ''}">
             <div class="host-bar-primary" style="display:flex;flex-wrap:wrap;gap:8px;">
@@ -5268,7 +5552,7 @@
             <div class="host-bar-secondary" style="display:flex;flex-wrap:wrap;gap:8px;">
               ${!isRevealed ? `
                 <button type="button" class="btn btn-outline btn-sm" id="btnToggleTimer">
-                  ${room.state.timerEndsAt && room.state.timerEndsAt > Date.now() ? 'Pause Timer' : 'Start Timer'}
+                  ${timerBtnLabel}
                 </button>
               ` : `
                 <button type="button" class="btn btn-outline btn-sm" id="btnReopenGuessing">Re-open</button>
@@ -5285,7 +5569,8 @@
           <span class="mono" style="font-weight:700;">${lockedCount}/${eligiblePlayers.length}:</span>
           ${eligiblePlayers.map((p) => {
             const locked = !!guessesMap[p.uid];
-            return `<span class="${locked ? 'is-locked' : ''}">${escapeHtml(p.name)}${locked ? ' ✓' : ''}</span>`;
+            const timedOut = isExpired && !locked;
+            return `<span class="${locked ? 'is-locked' : ''}" ${timedOut ? 'style="color:var(--crimson);font-weight:700;"' : ''}>${escapeHtml(p.name)}${locked ? ' ✓' : timedOut ? ' OB' : ''}</span>`;
           }).join('<span aria-hidden="true">·</span>')}
         </div>
       ` : '';
@@ -5332,10 +5617,11 @@
                 <ul class="roster-list">
                   ${eligiblePlayers.map((p) => {
                     const locked = !!guessesMap[p.uid];
+                    const timedOut = isExpired && !locked;
                     return `
                       <li class="roster-item">
                         <span class="roster-name">${escapeHtml(p.name)}</span>
-                        <span class="roster-status ${locked ? 'locked' : ''}">${locked ? 'Locked In ✓' : 'On the Tee…'}</span>
+                        <span class="roster-status ${locked ? 'locked' : ''}" ${timedOut ? 'style="color:var(--crimson);font-weight:700;"' : ''}>${locked ? 'Locked In ✓' : timedOut ? 'No Guess (OB)' : 'On the Tee…'}</span>
                       </li>
                     `;
                   }).join('')}
@@ -5472,6 +5758,7 @@
         </th>
       `).join('');
 
+      const resultsMap = room.results || {};
       const rowsHtml = standings.map((s, idx) => {
         const holeCells = HOLES.map((h) => {
           const key = 'h' + h.num;
@@ -5480,7 +5767,16 @@
           if (cell.type === 'win') return `<td class="cell-win mono" title="1st Place (+${cell.pts})">${cell.pts}</td>`;
           if (cell.type === 'second') return `<td class="cell-second mono" title="2nd Place (+${cell.pts})">${cell.pts}</td>`;
           if (cell.type === 'third') return `<td class="cell-third mono" title="3rd Place (+${cell.pts})">${cell.pts}</td>`;
-          if (cell.type === 'ob') return `<td class="cell-ob mono" title="Out of Bounds (0 pts)">OB</td>`;
+          if (cell.type === 'ob') {
+            const obTitle = cell.noGuess
+              ? 'Time Expired — No Guess (OB · 0 pts)'
+              : cell.outcomeType === 'all_ob_none'
+                ? 'Nobody Wins — Out of Bounds (0 pts)'
+                : cell.outcomeType === 'all_ob_closest'
+                  ? 'Closest Overall — Out of Bounds (0 pts)'
+                  : 'Out of Bounds (0 pts)';
+            return `<td class="cell-ob mono" title="${obTitle}">OB</td>`;
+          }
           if (cell.type === 'under') return `<td class="mono" style="opacity:0.65;" title="At or under target (0 pts)">·</td>`;
           return `<td class="mono" style="opacity:0.4;">—</td>`;
         }).join('');
@@ -5496,6 +5792,16 @@
             <td class="mono cell-ob-stat">${s.obs}</td>
           </tr>
         `;
+      }).join('');
+
+      const outcomeRowCells = HOLES.map((h) => {
+        const res = resultsMap['h' + h.num];
+        if (!res) return `<td>—</td>`;
+        if (res.outcomeType === 'all_ob_none') return `<td class="call-nobody" title="Hole ${h.num}: Nobody Wins (0 pts)">Nobody Wins</td>`;
+        if (res.outcomeType === 'all_ob_closest') return `<td class="call-closest" title="Hole ${h.num}: Closest Overall (0 pts)">Closest Overall</td>`;
+        if (res.outcomeType === 'tiebreaker') return `<td title="Hole ${h.num}: Sudden-Death">Sudden-Death</td>`;
+        if (res.outcomeType === 'shared_tie') return `<td title="Hole ${h.num}: Share the Win">Share Win</td>`;
+        return `<td title="Hole ${h.num}: Scored">Scored</td>`;
       }).join('');
 
       // Leaderboard rows with Top 10 White Elephant Cut Line
@@ -5549,6 +5855,15 @@
               <tbody>
                 ${rowsHtml || `<tr><td colspan="28" style="padding:24px;color:var(--muted);">No golfers in this room yet.</td></tr>`}
               </tbody>
+              ${scoredHoleCount > 0 ? `
+                <tfoot>
+                  <tr>
+                    <td class="sticky-col">Hole Call</td>
+                    ${outcomeRowCells}
+                    <td colspan="5"></td>
+                  </tr>
+                </tfoot>
+              ` : ''}
             </table>
           </div>
 
@@ -6039,7 +6354,7 @@
         const hole = getActiveQuestion(state.room);
         const guesses = (state.room.guesses && state.room.guesses[holeKey]) || {};
         const eligible = isTb && activeTb ? activeTb.tiedUids : getPlayingPlayers(state.room).map((p) => p.uid);
-        const evalData = evaluateHoleGuesses(hole, guesses, state.room.players || {}, eligible);
+        const evalData = evaluateHoleGuesses(hole, guesses, state.room.players || {}, eligible, getActiveTimedOutUids(state.room, null));
         const tiedUids = evalData.closestValid.map((e) => e.uid);
 
         if (btnTieShare) btnTieShare.addEventListener('click', () => hostResolveShareWin(tiedUids));
