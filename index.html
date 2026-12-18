@@ -1000,6 +1000,16 @@
       font-weight: 700;
     }
 
+    .outcome-text-second {
+      color: var(--masters);
+      font-weight: 600;
+    }
+
+    .outcome-text-third {
+      color: var(--muted);
+      font-weight: 600;
+    }
+
     .outcome-text-hio {
       color: var(--gold-ink);
       font-weight: 700;
@@ -1008,6 +1018,29 @@
     .outcome-text-ob {
       color: var(--crimson);
       font-weight: 700;
+    }
+
+    .cut-line-row td {
+      padding: 6px 10px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--gold-ink);
+      background: var(--gold-soft);
+      border-top: 2px dashed var(--gold-border);
+      border-bottom: 1px solid var(--gold-border);
+      text-align: center;
+    }
+
+    .rank-top10 {
+      color: var(--fairway);
+      font-weight: 700;
+    }
+
+    .rank-outside {
+      color: var(--muted);
+      font-weight: 600;
     }
 
     .host-bar {
@@ -1092,9 +1125,21 @@
     }
 
     .cell-win {
-      background: #EAF5EE !important;
+      background: #E2F3E8 !important;
       color: var(--masters);
       font-weight: 700;
+    }
+
+    .cell-second {
+      background: #F0F7F2 !important;
+      color: var(--fairway);
+      font-weight: 600;
+    }
+
+    .cell-third {
+      background: #F6F8F4 !important;
+      color: #3A5A46;
+      font-weight: 600;
     }
 
     .cell-hio {
@@ -1202,12 +1247,28 @@
     }
 
     body.tv-mode .outcome-text-win,
-    body.tv-mode .roster-status.locked {
+    body.tv-mode .roster-status.locked,
+    body.tv-mode .rank-top10 {
       color: #7CF2A9;
+    }
+
+    body.tv-mode .outcome-text-second {
+      color: #C7F9DB;
+    }
+
+    body.tv-mode .outcome-text-third {
+      color: rgba(250, 247, 240, 0.78);
     }
 
     body.tv-mode .outcome-text-hio {
       color: var(--gold);
+    }
+
+    body.tv-mode .cut-line-row td {
+      background: rgba(212, 175, 55, 0.16);
+      color: var(--gold);
+      border-top-color: rgba(212, 175, 55, 0.55);
+      border-bottom-color: rgba(212, 175, 55, 0.35);
     }
 
     body.tv-mode .guess-box {
@@ -1665,37 +1726,37 @@
       </p>
 
       <div class="rule-item">
-        <div class="rule-title">1. Closest Without Going Over Wins</div>
+        <div class="rule-title">1. Podium Scoring: 3 · 2 · 1</div>
         <p class="rule-desc">
-          The player with the lowest distance at or below the exact answer wins the hole and earns <strong>1 point</strong> (plus an optional White Elephant early pick).
+          Closest without going over takes the hole podium: <strong>1st Place = 3 pts</strong>, <strong>2nd Place = 2 pts</strong>, and <strong>3rd Place = 1 pt</strong>. On shared ties, competition ranking applies (e.g., two tied for 1st each earn 3 pts, and the next golfer takes 3rd for 1 pt).
         </p>
       </div>
 
       <div class="rule-item">
         <div class="rule-title">2. Out of Bounds (OB)</div>
         <p class="rule-desc">
-          Going over the exact answer by even <span class="mono">0.01</span> lands your ball in the red Out of Bounds hazard. OB guesses cannot win a standard hole.
+          Going over the exact answer by even <span class="mono">0.01</span> lands your ball in the red Out of Bounds hazard. OB shots score <strong>0 pts</strong> and count as <strong>0% Pin Accuracy</strong>.
         </p>
       </div>
 
       <div class="rule-item">
         <div class="rule-title">3. Hole-in-One Bonus</div>
         <p class="rule-desc">
-          Guessing the exact answer lands directly in the cup with a gold <strong>★ HIO</strong> ace badge and awards an optional <strong>+1 bonus point</strong> (configurable in Lobby settings). On Hole 22, both <span class="mono">552.9</span> and <span class="mono">553</span> count as a Hole-in-One.
+          Guessing the exact answer lands directly in the cup with a gold <strong>★ HIO</strong> ace badge and awards an optional <strong>+1 bonus point (4 pts total)</strong>. On Hole 22, both <span class="mono">552.9</span> and <span class="mono">553</span> count as a Hole-in-One.
         </p>
       </div>
 
       <div class="rule-item">
-        <div class="rule-title">4. All-Over Rounds (Host's Call)</div>
+        <div class="rule-title">4. Top 10 White Elephant Draft &amp; Tiebreakers</div>
         <p class="rule-desc">
-          If every player goes Out of Bounds on a hole, the Host makes the call: either <strong>Nobody Wins This Hole</strong> or <strong>Closest Overall Takes It</strong>.
+          The <strong>Top 10 finishers</strong> earn Picks <strong>#1 through #10</strong> in the White Elephant gift exchange. Equal-point ties are automatically broken in order by: <strong>1st-Place Hole Wins</strong> → <strong>★ Hole-in-Ones</strong> → <strong>Pin Accuracy %</strong> (average closeness across all holes played) → <strong>Fewest OB</strong>.
         </p>
       </div>
 
       <div class="rule-item">
-        <div class="rule-title">5. Tiebreakers</div>
+        <div class="rule-title">5. All-Over &amp; Hole Tie Calls</div>
         <p class="rule-desc">
-          When two or more players tie for closest, the Host decides between <strong>Share the Win</strong> (each tied winner gets 1 point) or launching a <strong>Sudden-Death Tiebreaker</strong> bonus hole exclusively for the tied players.
+          If every player goes OB, the Host chooses <strong>Nobody Wins</strong> or <strong>Closest Overall Podium (3/2/1)</strong>. If players tie for 1st on a hole, the Host chooses <strong>Share 1st Place</strong> or launches a <strong>Sudden-Death Tiebreaker</strong> for 1st (runner-up takes 2nd).
         </p>
       </div>
 
@@ -2468,6 +2529,114 @@
       return { entries, ranked, valid, over, status, closestValid, closestOver: [], hioUids };
     }
 
+    function computeHoleAccuracy(guessVal, hole, isOb, isHio) {
+      if (isHio) return 100;
+      if (isOb) return 0;
+      const absDiff = Math.abs(guessVal - hole.target);
+      const scale = hole.unit === 'Year' ? 50 : Math.max(1, Math.abs(hole.target));
+      return Math.max(0, Math.min(100, 100 * (1 - absDiff / scale)));
+    }
+
+    function groupSortedByDiff(list) {
+      const groups = [];
+      for (const item of list) {
+        const last = groups[groups.length - 1];
+        if (last && Math.abs(last[0].absDiff - item.absDiff) < 1e-6) {
+          last.push(item);
+        } else {
+          groups.push([item]);
+        }
+      }
+      return groups;
+    }
+
+    function computeHolePodium(mainEval, options) {
+      const opts = options || {};
+      const outcomeType = opts.outcomeType || 'standard';
+      const hioBonus = opts.hioBonus !== false;
+      const extraHioSet = new Set(opts.extraHioUids || []);
+
+      const winnerUids = [];
+      const secondUids = [];
+      const thirdUids = [];
+      const pointsByUid = {};
+      const hioSet = new Set([...(mainEval.hioUids || []), ...extraHioSet]);
+
+      const award = (uid, basePts, allowHioBonus) => {
+        const bonus = (allowHioBonus && hioBonus && hioSet.has(uid)) ? 1 : 0;
+        pointsByUid[uid] = basePts + bonus;
+      };
+
+      if (outcomeType === 'all_ob_none') {
+        return { winnerUids, secondUids, thirdUids, pointsByUid, hioUids: Array.from(hioSet) };
+      }
+
+      if (outcomeType === 'all_ob_closest') {
+        const groups = groupSortedByDiff(mainEval.over || []);
+        let rank = 1;
+        for (const grp of groups) {
+          if (rank > 3) break;
+          const pts = rank === 1 ? 3 : rank === 2 ? 2 : 1;
+          for (const e of grp) {
+            if (rank === 1) winnerUids.push(e.uid);
+            else if (rank === 2) secondUids.push(e.uid);
+            else if (rank === 3) thirdUids.push(e.uid);
+            award(e.uid, pts, false);
+          }
+          rank += grp.length;
+        }
+        return { winnerUids, secondUids, thirdUids, pointsByUid, hioUids: Array.from(hioSet) };
+      }
+
+      if (outcomeType === 'tiebreaker' && Array.isArray(opts.overrideFirstUids) && opts.overrideFirstUids.length > 0) {
+        const firstSet = new Set(opts.overrideFirstUids);
+        const runnerUpSet = new Set((opts.tbRunnerUpUids || []).filter((u) => !firstSet.has(u)));
+        for (const u of firstSet) {
+          winnerUids.push(u);
+          award(u, 3, true);
+        }
+        let nextRank = 1 + winnerUids.length;
+        if (nextRank <= 3 && runnerUpSet.size > 0) {
+          const pts = nextRank === 2 ? 2 : 1;
+          for (const u of runnerUpSet) {
+            if (nextRank === 2) secondUids.push(u);
+            else thirdUids.push(u);
+            award(u, pts, true);
+          }
+          nextRank += runnerUpSet.size;
+        }
+        const remainingValid = (mainEval.valid || []).filter((e) => !firstSet.has(e.uid) && !runnerUpSet.has(e.uid));
+        const remGroups = groupSortedByDiff(remainingValid);
+        for (const grp of remGroups) {
+          if (nextRank > 3) break;
+          const pts = nextRank === 2 ? 2 : 1;
+          for (const e of grp) {
+            if (nextRank === 2) secondUids.push(e.uid);
+            else thirdUids.push(e.uid);
+            award(e.uid, pts, true);
+          }
+          nextRank += grp.length;
+        }
+        return { winnerUids, secondUids, thirdUids, pointsByUid, hioUids: Array.from(hioSet) };
+      }
+
+      // Standard or shared_tie on valid (non-OB) guesses
+      const groups = groupSortedByDiff(mainEval.valid || []);
+      let rank = 1;
+      for (const grp of groups) {
+        if (rank > 3) break;
+        const pts = rank === 1 ? 3 : rank === 2 ? 2 : 1;
+        for (const e of grp) {
+          if (rank === 1) winnerUids.push(e.uid);
+          else if (rank === 2) secondUids.push(e.uid);
+          else if (rank === 3) thirdUids.push(e.uid);
+          award(e.uid, pts, true);
+        }
+        rank += grp.length;
+      }
+      return { winnerUids, secondUids, thirdUids, pointsByUid, hioUids: Array.from(hioSet) };
+    }
+
     function showToast(msg, isError) {
       const region = document.getElementById('toastRegion');
       const el = document.createElement('div');
@@ -2874,10 +3043,14 @@
           isHost: !!p.isHost,
           points: 0,
           wins: 0,
+          seconds: 0,
+          thirds: 0,
           hios: 0,
           obs: 0,
           holesPlayed: 0,
-          cells: {} // h1..h22 -> { type: 'hio'|'win'|'ob'|'under'|'none', pts, guess }
+          accuracySum: 0,
+          accuracyPct: 0,
+          cells: {} // h1..h22 -> { type: 'hio'|'win'|'second'|'third'|'ob'|'under'|'none'|'pending', pts, guess }
         };
       }
 
@@ -2896,27 +3069,41 @@
           }
 
           const isWinner = Array.isArray(res.winnerUids) && res.winnerUids.includes(p.uid);
+          const isSecond = Array.isArray(res.secondUids) && res.secondUids.includes(p.uid);
+          const isThird = Array.isArray(res.thirdUids) && res.thirdUids.includes(p.uid);
           const isHio = Array.isArray(res.hioUids) && res.hioUids.includes(p.uid);
           const isOb = Array.isArray(res.obUids) && res.obUids.includes(p.uid);
 
-          if (g && typeof g.value === 'number') {
+          if (g && typeof g.value === 'number' && !Number.isNaN(g.value)) {
             st.holesPlayed++;
+            const holeHio = isExactMatch(g.value, hole);
+            const holeOb = !holeHio && g.value > hole.target;
+            st.accuracySum += computeHoleAccuracy(g.value, hole, holeOb, holeHio);
           }
           if (isOb) st.obs++;
           if (isHio) st.hios++;
 
           let pts = 0;
-          if (isWinner) {
+          if (res.pointsByUid && typeof res.pointsByUid[p.uid] === 'number') {
+            pts = res.pointsByUid[p.uid];
+          } else if (isWinner) {
+            pts = 3 + (isHio && hioBonus ? 1 : 0);
+          } else if (isSecond) {
+            pts = 2 + (isHio && hioBonus ? 1 : 0);
+          } else if (isThird) {
             pts = 1 + (isHio && hioBonus ? 1 : 0);
-            st.wins++;
-            st.points += pts;
-          } else if (isHio && hioBonus && res.outcomeType === 'tiebreaker') {
-            // If someone somehow hit HIO in main hole then lost TB, rare/impossible unless both HIO; handled cleanly
           }
 
+          if (isWinner) st.wins++;
+          else if (isSecond) st.seconds++;
+          else if (isThird) st.thirds++;
+          st.points += pts;
+
           let type = 'none';
-          if (isHio && isWinner) type = 'hio';
+          if (isHio && pts > 0) type = 'hio';
           else if (isWinner) type = 'win';
+          else if (isSecond) type = 'second';
+          else if (isThird) type = 'third';
           else if (isOb) type = 'ob';
           else if (g && typeof g.value === 'number') type = 'under';
 
@@ -2924,9 +3111,16 @@
         }
       }
 
-      return Object.values(statsByUid).sort((a, b) =>
+      const list = Object.values(statsByUid);
+      for (const st of list) {
+        st.accuracyPct = st.holesPlayed > 0 ? st.accuracySum / st.holesPlayed : 0;
+      }
+
+      return list.sort((a, b) =>
         b.points - a.points ||
+        b.wins - a.wins ||
         b.hios - a.hios ||
+        b.accuracyPct - a.accuracyPct ||
         a.obs - b.obs ||
         a.name.localeCompare(b.name)
       );
@@ -3491,16 +3685,24 @@
       const mainHoleKey = 'h' + (holeIdx + 1);
       const mainGuesses = (state.room.guesses && state.room.guesses[mainHoleKey]) || {};
       const mainEval = evaluateHoleGuesses(HOLES[holeIdx], mainGuesses, state.room.players || {}, getPlayingPlayers(state.room).map((p) => p.uid));
+      const hioBonus = state.room.meta && state.room.meta.settings ? !!state.room.meta.settings.hioBonus : true;
 
-      // Auto-record clean single winner
+      // Auto-record clean single winner (+ 2nd & 3rd place podium)
       if (evalData.status === 'single_winner') {
         const winner = evalData.closestValid[0];
-        const hioUids = isTb
-          ? Array.from(new Set([...mainEval.hioUids, ...evalData.hioUids]))
-          : evalData.hioUids;
+        const podium = computeHolePodium(mainEval, {
+          outcomeType: isTb ? 'tiebreaker' : 'standard',
+          hioBonus,
+          overrideFirstUids: isTb ? [winner.uid] : null,
+          tbRunnerUpUids: isTb && activeTb ? activeTb.tiedUids.filter((u) => u !== winner.uid) : null,
+          extraHioUids: isTb ? evalData.hioUids : []
+        });
         await Transport.writePath('results/' + mainHoleKey, {
-          winnerUids: [winner.uid],
-          hioUids,
+          winnerUids: podium.winnerUids,
+          secondUids: podium.secondUids,
+          thirdUids: podium.thirdUids,
+          pointsByUid: podium.pointsByUid,
+          hioUids: podium.hioUids,
           obUids: mainEval.over.map((e) => e.uid),
           outcomeType: isTb ? 'tiebreaker' : 'standard',
           resolvedAt: Date.now()
@@ -3530,6 +3732,9 @@
 
       await Transport.writePath('results/' + mainHoleKey, {
         winnerUids: [],
+        secondUids: [],
+        thirdUids: [],
+        pointsByUid: {},
         hioUids: mainEval.hioUids,
         obUids: mainEval.over.map((e) => e.uid),
         outcomeType: 'all_ob_none',
@@ -3556,17 +3761,30 @@
       const mainHoleKey = 'h' + (holeIdx + 1);
       const mainGuesses = (state.room.guesses && state.room.guesses[mainHoleKey]) || {};
       const mainEval = evaluateHoleGuesses(HOLES[holeIdx], mainGuesses, state.room.players || {}, getPlayingPlayers(state.room).map((p) => p.uid));
+      const hioBonus = state.room.meta && state.room.meta.settings ? !!state.room.meta.settings.hioBonus : true;
 
       const winners = evalData.closestOver.map((e) => e.uid);
+      const podium = isTb && activeTb
+        ? computeHolePodium(mainEval, {
+          outcomeType: 'tiebreaker',
+          hioBonus,
+          overrideFirstUids: winners,
+          tbRunnerUpUids: activeTb.tiedUids.filter((u) => !winners.includes(u))
+        })
+        : computeHolePodium(mainEval, { outcomeType: 'all_ob_closest', hioBonus });
+
       await Transport.writePath('results/' + mainHoleKey, {
-        winnerUids: winners,
-        hioUids: mainEval.hioUids,
+        winnerUids: podium.winnerUids,
+        secondUids: podium.secondUids,
+        thirdUids: podium.thirdUids,
+        pointsByUid: podium.pointsByUid,
+        hioUids: podium.hioUids,
         obUids: mainEval.over.map((e) => e.uid),
-        outcomeType: 'all_ob_closest',
+        outcomeType: isTb ? 'tiebreaker' : 'all_ob_closest',
         resolvedAt: Date.now()
       });
       SoundFX.reveal();
-      showToast(winners.length === 1 ? 'Closest overall takes the hole!' : 'Tied closest overall share the hole!');
+      showToast(winners.length === 1 ? 'Closest overall podium awarded (3/2/1)!' : 'Tied closest overall share 1st place!');
     }
 
     async function hostResolveShareWin(tiedUids) {
@@ -3575,16 +3793,31 @@
       const mainHoleKey = 'h' + (holeIdx + 1);
       const mainGuesses = (state.room.guesses && state.room.guesses[mainHoleKey]) || {};
       const mainEval = evaluateHoleGuesses(HOLES[holeIdx], mainGuesses, state.room.players || {}, getPlayingPlayers(state.room).map((p) => p.uid));
+      const hioBonus = state.room.meta && state.room.meta.settings ? !!state.room.meta.settings.hioBonus : true;
+      const isTb = state.room.state.phase === 'tiebreaker_revealed';
+      const activeTb = isTb ? state.room.state.activeTiebreaker : null;
+
+      const podium = isTb && activeTb
+        ? computeHolePodium(mainEval, {
+          outcomeType: 'tiebreaker',
+          hioBonus,
+          overrideFirstUids: tiedUids,
+          tbRunnerUpUids: activeTb.tiedUids.filter((u) => !tiedUids.includes(u))
+        })
+        : computeHolePodium(mainEval, { outcomeType: 'shared_tie', hioBonus });
 
       await Transport.writePath('results/' + mainHoleKey, {
-        winnerUids: tiedUids,
-        hioUids: mainEval.hioUids,
+        winnerUids: podium.winnerUids,
+        secondUids: podium.secondUids,
+        thirdUids: podium.thirdUids,
+        pointsByUid: podium.pointsByUid,
+        hioUids: podium.hioUids,
         obUids: mainEval.over.map((e) => e.uid),
         outcomeType: 'shared_tie',
         resolvedAt: Date.now()
       });
       SoundFX.reveal();
-      showToast('Win shared among tied players!');
+      showToast('1st place shared — full hole podium awarded!');
     }
 
     async function hostStartTiebreaker(tiedUids) {
@@ -3793,16 +4026,16 @@
             </div>
             <div class="hero-facts">
               <div>
-                <div class="hero-fact-num">22 Holes</div>
-                <div class="hero-fact-label">Classic holiday films plus 8 sudden-death tiebreakers</div>
+                <div class="hero-fact-num">3 · 2 · 1 Pts</div>
+                <div class="hero-fact-label">Top 3 closest per hole score (+1 for ★ Hole-in-One)</div>
               </div>
               <div>
-                <div class="hero-fact-num">0.01 Over</div>
-                <div class="hero-fact-label">Instant Out of Bounds hazard — Price Is Right rules</div>
+                <div class="hero-fact-num">Top 10 Picks</div>
+                <div class="hero-fact-label">Top 10 finishers draft first in White Elephant</div>
               </div>
               <div>
-                <div class="hero-fact-num">★ Exact Pin</div>
-                <div class="hero-fact-label">Hole-in-One celebration and bonus scoring</div>
+                <div class="hero-fact-num">Pin Acc %</div>
+                <div class="hero-fact-label">Automatic tiebreaker cascade separates every rank</div>
               </div>
             </div>
           </div>
@@ -3963,7 +4196,7 @@
                 <div class="setting-row">
                   <div>
                     <div class="setting-title">Hole-in-One Bonus Point</div>
-                    <div class="setting-sub">Exact answer awards +1 bonus (2 pts total)</div>
+                    <div class="setting-sub">Exact answer adds +1 bonus (4 pts total for 1st)</div>
                   </div>
                   <button type="button" class="toggle-btn ${settings.hioBonus ? 'on' : ''}" data-toggle-setting="hioBonus">
                     ${settings.hioBonus ? '+1 Bonus' : 'Badge Only'}
@@ -3984,8 +4217,8 @@
 
                 <div class="setting-row">
                   <div>
-                    <div class="setting-title">White Elephant Pick Prompts</div>
-                    <div class="setting-sub">Show gift-pick reminders for each hole winner</div>
+                    <div class="setting-title">Top 10 White Elephant Draft</div>
+                    <div class="setting-sub">Show Top 10 draft order &amp; gift-pick checklist</div>
                   </div>
                   <button type="button" class="toggle-btn ${settings.whiteElephant ? 'on' : ''}" data-toggle-setting="whiteElephant">
                     ${settings.whiteElephant ? 'Enabled' : 'Off'}
@@ -4185,29 +4418,9 @@
           }
         }
 
-        // White Elephant pick prompt when a hole has winners
-        let wePromptHtml = '';
-        if (resultObj && resultObj.winnerUids && resultObj.winnerUids.length > 0 && settings.whiteElephant) {
-          const picked = !!(room.whiteElephant && room.whiteElephant[mainHoleKey]);
-          const wNames = resultObj.winnerUids.map((u) => (playersMap[u] && playersMap[u].name) || 'Player').join(' & ');
-          wePromptHtml = `
-            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:10px;border:1px solid var(--gold-border);background:var(--gold-soft);margin-bottom:12px;">
-              <div style="font-size:0.84rem;color:var(--ink);">
-                <strong>White Elephant Pick:</strong> ${escapeHtml(wNames)}
-              </div>
-              ${state.isHost ? `
-                <button type="button" class="btn ${picked ? 'btn-primary' : 'btn-outline'} btn-sm" data-we-toggle="${mainHoleKey}" style="min-height:34px;padding:4px 10px;font-size:0.78rem;">
-                  ${picked ? 'Picked ✓' : 'Mark Picked'}
-                </button>
-              ` : `<span style="font-size:0.8rem;font-weight:600;color:var(--gold-ink);">${picked ? 'Picked ✓' : 'Pending'}</span>`}
-            </div>
-          `;
-        }
-
         interactionHtml = `
           ${answerBanner}
           ${hostCallHtml}
-          ${wePromptHtml}
         `;
       }
 
@@ -4224,19 +4437,44 @@
           </thead>
           <tbody>${evalData.ranked.map((e, i) => {
             const winnerSet = new Set((resultObj && resultObj.winnerUids) || []);
+            const secondSet = new Set((resultObj && resultObj.secondUids) || []);
+            const thirdSet = new Set((resultObj && resultObj.thirdUids) || []);
+            const ptsMap = (resultObj && resultObj.pointsByUid) || {};
             const isWin = winnerSet.has(e.uid);
+            const isSecond = secondSet.has(e.uid);
+            const isThird = thirdSet.has(e.uid);
+            const earnedPts = typeof ptsMap[e.uid] === 'number'
+              ? ptsMap[e.uid]
+              : (isWin ? (3 + (e.hio && settings.hioBonus ? 1 : 0)) : isSecond ? 2 : isThird ? 1 : 0);
             const sel = state.selectedBallUid === e.uid;
             let statusLabel = 'Short';
             let statusClass = '';
             if (e.hio) {
-              statusLabel = isWin ? '★ HIO (+' + (settings.hioBonus ? '2' : '1') + ')' : '★ HIO';
+              statusLabel = earnedPts > 0 ? `★ HIO (+${earnedPts})` : '★ HIO';
               statusClass = 'outcome-text-hio';
             } else if (e.ob) {
-              statusLabel = isWin ? 'OB · Win (+1)' : 'OB';
-              statusClass = isWin ? 'outcome-text-win' : 'outcome-text-ob';
+              if (isWin) {
+                statusLabel = `OB · 1st (+${earnedPts})`;
+                statusClass = 'outcome-text-win';
+              } else if (isSecond) {
+                statusLabel = `OB · 2nd (+${earnedPts})`;
+                statusClass = 'outcome-text-second';
+              } else if (isThird) {
+                statusLabel = `OB · 3rd (+${earnedPts})`;
+                statusClass = 'outcome-text-third';
+              } else {
+                statusLabel = 'OB';
+                statusClass = 'outcome-text-ob';
+              }
             } else if (isWin) {
-              statusLabel = 'Win (+1)';
+              statusLabel = `1st (+${earnedPts})`;
               statusClass = 'outcome-text-win';
+            } else if (isSecond) {
+              statusLabel = `2nd (+${earnedPts})`;
+              statusClass = 'outcome-text-second';
+            } else if (isThird) {
+              statusLabel = `3rd (+${earnedPts})`;
+              statusClass = 'outcome-text-third';
             }
             return `
               <tr class="is-row-clickable ${isWin ? 'is-winner' : ''} ${e.ob ? 'is-ob' : ''} ${sel ? 'is-selected' : ''}" data-row-uid="${escapeHtml(e.uid)}">
@@ -4348,11 +4586,11 @@
                   ${standings.map((s, idx) => `
                     <li class="roster-item">
                       <span class="roster-name">
-                        <span class="mono" style="color:var(--muted);width:22px;">${idx + 1}.</span>
+                        <span class="mono ${idx < 10 ? 'rank-top10' : 'rank-outside'}" style="width:28px;">#${idx + 1}</span>
                         <span>${escapeHtml(s.name)}</span>
                       </span>
-                      <span class="mono" style="font-weight:700;white-space:nowrap;">
-                        ${s.points} pt${s.points === 1 ? '' : 's'}${s.hios ? ` · ★${s.hios}` : ''}
+                      <span class="mono" style="font-weight:700;white-space:nowrap;font-size:0.86rem;">
+                        ${s.points} pts · ${s.accuracyPct.toFixed(1)}%${s.hios ? ` · ★${s.hios}` : ''}
                       </span>
                     </li>
                   `).join('')}
@@ -4385,17 +4623,29 @@
       if (!resultObj.winnerUids || resultObj.winnerUids.length === 0) {
         return `<div style="font-weight:700;color:#FF8E9B;">Nobody Wins This Hole</div>`;
       }
-      const names = resultObj.winnerUids.map((u) => (playersMap[u] && playersMap[u].name) || 'Player').join(' & ');
+      const nameOf = (u) => (playersMap[u] && playersMap[u].name) || 'Player';
+      const firstNames = resultObj.winnerUids.map(nameOf).join(' & ');
+      const secondUids = Array.isArray(resultObj.secondUids) ? resultObj.secondUids : [];
+      const thirdUids = Array.isArray(resultObj.thirdUids) ? resultObj.thirdUids : [];
       const anyHio = Array.isArray(resultObj.hioUids) && resultObj.hioUids.some((u) => resultObj.winnerUids.includes(u));
+      const firstPts = anyHio && settings.hioBonus ? 4 : 3;
+
+      const subParts = [];
+      if (secondUids.length > 0) subParts.push(`2nd: ${secondUids.map(nameOf).join(' & ')} (+2)`);
+      if (thirdUids.length > 0) subParts.push(`3rd: ${thirdUids.map(nameOf).join(' & ')} (+1)`);
+      const podiumLine = subParts.length > 0
+        ? `<div class="answer-banner-sub" style="opacity:0.86;margin-top:2px;">${escapeHtml(subParts.join(' · '))}</div>`
+        : '';
+
       if (anyHio) {
         return `
-          <div style="font-weight:700;color:var(--gold);font-size:1.05rem;">★ HOLE-IN-ONE!</div>
-          <div class="answer-banner-sub">${escapeHtml(names)} (+${settings.hioBonus ? '2' : '1'} pts)</div>
+          <div style="font-weight:700;color:var(--gold);font-size:1.05rem;">★ HOLE-IN-ONE! ${escapeHtml(firstNames)} (+${firstPts})</div>
+          ${podiumLine}
         `;
       }
       return `
-        <div style="font-weight:700;color:#85F4B0;">Hole Winner${resultObj.winnerUids.length > 1 ? 's' : ''}</div>
-        <div class="answer-banner-sub">${escapeHtml(names)} (+1 pt)</div>
+        <div style="font-weight:700;color:#85F4B0;">1st: ${escapeHtml(firstNames)} (+${firstPts})</div>
+        ${podiumLine}
       `;
     }
 
@@ -4403,9 +4653,8 @@
       const room = state.room;
       const standings = computeStandings(room);
       const curIdx = room.state ? (room.state.holeIndex || 0) : 0;
-      const results = room.results || {};
-      const playersMap = room.players || {};
       const weMap = room.whiteElephant || {};
+      const settings = (room.meta && room.meta.settings) || { whiteElephant: true };
 
       const holeHeaders = HOLES.map((h, idx) => `
         <th class="${idx === curIdx && room.meta.status === 'playing' ? 'current-hole-col' : ''}">
@@ -4415,12 +4664,14 @@
         </th>
       `).join('');
 
-      const rowsHtml = standings.map((s) => {
+      const rowsHtml = standings.map((s, idx) => {
         const holeCells = HOLES.map((h) => {
           const key = 'h' + h.num;
           const cell = s.cells[key] || { type: 'pending' };
-          if (cell.type === 'hio') return `<td class="cell-hio mono" title="Hole-in-One">★${cell.pts}</td>`;
-          if (cell.type === 'win') return `<td class="cell-win mono" title="Hole Winner">${cell.pts}</td>`;
+          if (cell.type === 'hio') return `<td class="cell-hio mono" title="Hole-in-One (+${cell.pts})">★${cell.pts}</td>`;
+          if (cell.type === 'win') return `<td class="cell-win mono" title="1st Place (+${cell.pts})">${cell.pts}</td>`;
+          if (cell.type === 'second') return `<td class="cell-second mono" title="2nd Place (+${cell.pts})">${cell.pts}</td>`;
+          if (cell.type === 'third') return `<td class="cell-third mono" title="3rd Place (+${cell.pts})">${cell.pts}</td>`;
           if (cell.type === 'ob') return `<td class="cell-ob mono" title="Out of Bounds">OB</td>`;
           if (cell.type === 'under') return `<td class="mono" style="color:var(--muted);" title="Under target">·</td>`;
           return `<td class="mono" style="color:var(--border-strong);">—</td>`;
@@ -4428,28 +4679,38 @@
 
         return `
           <tr>
-            <td class="sticky-col">${escapeHtml(s.name)}</td>
+            <td class="sticky-col"><span class="mono ${idx < 10 ? 'rank-top10' : 'rank-outside'}" style="margin-right:6px;">#${idx + 1}</span>${escapeHtml(s.name)}</td>
             ${holeCells}
             <td class="cell-total mono">${s.points}</td>
+            <td class="mono" style="font-weight:600;">${s.wins}</td>
+            <td class="mono" style="font-weight:600;">${s.accuracyPct.toFixed(1)}%</td>
             <td class="mono" style="color:var(--gold-ink);font-weight:700;">${s.hios}</td>
             <td class="mono" style="color:var(--crimson);">${s.obs}</td>
           </tr>
         `;
       }).join('');
 
-      // White Elephant Log of Hole Winners
-      const wonHoles = HOLES.map((h) => {
-        const key = 'h' + h.num;
-        const r = results[key];
-        if (!r || !r.winnerUids || r.winnerUids.length === 0) return null;
-        return {
-          num: h.num,
-          key,
-          winners: r.winnerUids.map((u) => (playersMap[u] && playersMap[u].name) || 'Player').join(' & '),
-          hio: Array.isArray(r.hioUids) && r.hioUids.some((u) => r.winnerUids.includes(u)),
-          picked: !!weMap[key]
-        };
-      }).filter(Boolean);
+      // Leaderboard rows with Top 10 White Elephant Cut Line
+      const leaderboardRows = standings.map((s, idx) => {
+        const cutLine = (idx === 10 && settings.whiteElephant) ? `
+          <tr class="cut-line-row">
+            <td colspan="7">Top 10 White Elephant Draft Cut Line</td>
+          </tr>
+        ` : '';
+        return `${cutLine}
+          <tr>
+            <td class="mono ${idx < 10 ? 'rank-top10' : 'rank-outside'}">#${idx + 1}</td>
+            <td style="font-weight:600;">${escapeHtml(s.name)}</td>
+            <td class="mono" style="font-weight:700;">${s.points}</td>
+            <td class="mono">${s.wins}</td>
+            <td class="mono">${s.accuracyPct.toFixed(1)}%</td>
+            <td class="mono">${s.hios}</td>
+            <td class="mono">${s.obs}</td>
+          </tr>
+        `;
+      }).join('');
+
+      const topTen = standings.slice(0, 10);
 
       return `
         ${renderWorkspaceToolbar()}
@@ -4458,7 +4719,7 @@
             <div>
               <h1 style="font-size:1.75rem;color:${state.tvMode ? '#FFFFFF' : 'var(--masters)'};">Championship Scorecard</h1>
               <div style="font-size:0.86rem;color:${state.tvMode ? 'rgba(250,247,240,0.75)' : 'var(--muted)'};margin-top:2px;">
-                ★ = Hole-in-One · 1 = Hole Win · OB = Over Target · ${state.isHost ? 'Click any hole number to jump directly to that hole.' : 'Live tournament standings across 22 holes.'}
+                ★4 = HIO · 3 = 1st · 2 = 2nd · 1 = 3rd · OB = Over · ${state.isHost ? 'Tap any hole number to jump directly.' : 'Top 10 earn White Elephant Picks #1–#10.'}
               </div>
             </div>
             <button type="button" class="btn btn-primary btn-sm" id="btnBackToGreen">Back to Putting Green</button>
@@ -4471,65 +4732,75 @@
                   <th class="sticky-col">Golfer</th>
                   ${holeHeaders}
                   <th>Pts</th>
+                  <th>1st</th>
+                  <th>Acc%</th>
                   <th>★ HIO</th>
                   <th>OB</th>
                 </tr>
               </thead>
               <tbody>
-                ${rowsHtml || `<tr><td colspan="26" style="padding:24px;color:var(--muted);">No golfers in the tournament yet.</td></tr>`}
+                ${rowsHtml || `<tr><td colspan="28" style="padding:24px;color:var(--muted);">No golfers in the tournament yet.</td></tr>`}
               </tbody>
             </table>
           </div>
 
           <div class="leaderboard-grid">
             <div class="surface surface-pad">
-              <h2 style="font-size:1.25rem;margin-bottom:10px;">Leaderboard &amp; White Elephant Draft Order</h2>
+              <h2 style="font-size:1.25rem;margin-bottom:4px;">Leaderboard &amp; Tiebreakers</h2>
+              <div style="font-size:0.8rem;color:${state.tvMode ? 'rgba(250,247,240,0.72)' : 'var(--muted)'};margin-bottom:10px;">
+                Tiebreaker order: Points → 1st-Place Wins → ★ HIO → Pin Accuracy % → Fewest OB
+              </div>
               <table class="reveal-table">
                 <thead>
                   <tr>
                     <th>Pick</th>
                     <th>Golfer</th>
-                    <th>Points</th>
-                    <th>★ HIO</th>
+                    <th>Pts</th>
+                    <th>1st</th>
+                    <th>Acc%</th>
+                    <th>★</th>
                     <th>OB</th>
                   </tr>
                 </thead>
                 <tbody>
-                  ${standings.map((s, idx) => `
-                    <tr>
-                      <td class="mono" style="font-weight:700;">#${idx + 1}</td>
-                      <td style="font-weight:600;">${escapeHtml(s.name)}</td>
-                      <td class="mono" style="font-weight:700;">${s.points}</td>
-                      <td class="mono">${s.hios}</td>
-                      <td class="mono">${s.obs}</td>
-                    </tr>
-                  `).join('')}
+                  ${leaderboardRows}
                 </tbody>
               </table>
             </div>
 
             <div class="surface surface-pad">
-              <h2 style="font-size:1.25rem;margin-bottom:10px;">Hole-by-Hole White Elephant Tracker</h2>
-              ${wonHoles.length === 0 ? `
+              <h2 style="font-size:1.25rem;margin-bottom:4px;">Top 10 White Elephant Draft</h2>
+              <div style="font-size:0.8rem;color:${state.tvMode ? 'rgba(250,247,240,0.72)' : 'var(--muted)'};margin-bottom:10px;">
+                The Top 10 finishers pick first in the White Elephant exchange.
+              </div>
+              ${!settings.whiteElephant ? `
                 <p style="margin:0;font-size:0.9rem;color:var(--muted);">
-                  Completed hole winners will appear here so the host can track early White Elephant picks.
+                  Top 10 White Elephant Draft tracking is turned off in Lobby Settings.
+                </p>
+              ` : topTen.length === 0 ? `
+                <p style="margin:0;font-size:0.9rem;color:var(--muted);">
+                  Players will appear here as soon as the tournament begins.
                 </p>
               ` : `
                 <ul class="roster-list">
-                  ${wonHoles.map((w) => `
-                    <li class="roster-item">
-                      <div>
-                        <span class="mono" style="font-weight:700;margin-right:8px;">H${w.num}</span>
-                        <span style="font-weight:600;">${escapeHtml(w.winners)}</span>
-                        ${w.hio ? `<span style="color:var(--gold-ink);font-weight:700;margin-left:6px;">★ HIO</span>` : ''}
-                      </div>
-                      ${state.isHost ? `
-                        <button type="button" class="btn ${w.picked ? 'btn-primary' : 'btn-outline'} btn-sm" data-we-toggle="${w.key}" style="min-height:34px;padding:5px 12px;">
-                          ${w.picked ? 'Picked ✓' : 'Mark Picked'}
-                        </button>
-                      ` : `<span style="font-size:0.84rem;color:var(--muted);">${w.picked ? 'Picked ✓' : 'Pending'}</span>`}
-                    </li>
-                  `).join('')}
+                  ${topTen.map((s, idx) => {
+                    const weKey = 'we_' + s.uid;
+                    const picked = !!weMap[weKey];
+                    return `
+                      <li class="roster-item">
+                        <div style="min-width:0;">
+                          <span class="mono rank-top10" style="margin-right:8px;">Pick #${idx + 1}</span>
+                          <span style="font-weight:600;">${escapeHtml(s.name)}</span>
+                          <span class="mono" style="font-size:0.78rem;color:${state.tvMode ? 'rgba(250,247,240,0.72)' : 'var(--muted)'};margin-left:6px;">${s.points} pts · ${s.accuracyPct.toFixed(1)}%</span>
+                        </div>
+                        ${state.isHost ? `
+                          <button type="button" class="btn ${picked ? 'btn-primary' : 'btn-outline'} btn-sm" data-we-toggle="${escapeHtml(weKey)}" style="min-height:34px;padding:5px 12px;flex-shrink:0;">
+                            ${picked ? 'Picked ✓' : 'Mark Picked'}
+                          </button>
+                        ` : `<span style="font-size:0.82rem;color:${picked ? 'var(--fairway)' : 'var(--muted)'};font-weight:600;flex-shrink:0;">${picked ? 'Picked ✓' : 'Ready'}</span>`}
+                      </li>
+                    `;
+                  }).join('')}
                 </ul>
               `}
             </div>
@@ -4541,39 +4812,73 @@
     function renderCeremony() {
       const room = state.room;
       const standings = computeStandings(room);
-      const topScore = standings[0] ? standings[0].points : 0;
-      const champions = standings.filter((s) => s.points === topScore && topScore > 0);
+      const weMap = room.whiteElephant || {};
+      const settings = (room.meta && room.meta.settings) || { whiteElephant: true };
+      const champion = standings[0] && standings[0].points > 0 ? standings[0] : null;
+      const topScore = champion ? champion.points : 0;
       const totalHios = standings.reduce((sum, s) => sum + s.hios, 0);
       const mostOb = [...standings].sort((a, b) => b.obs - a.obs)[0];
+      const topTen = standings.slice(0, 10);
 
       return `
         ${renderWorkspaceToolbar()}
-        <section class="surface-clubhouse surface-pad" style="text-align:center;padding:38px 24px;">
+        <section class="surface-clubhouse surface-pad" style="text-align:center;padding:34px 20px;">
           <div style="font-size:0.88rem;color:var(--gold);font-weight:600;margin-bottom:8px;">22-Hole Kitschmas Invitational Complete</div>
-          <h1 style="font-size:clamp(2rem, 4.2vw, 3.2rem);color:#FFFFFF;margin-bottom:10px;">
-            ${champions.length > 0
-              ? `Green Jacket Champion${champions.length > 1 ? 's' : ''}: ${escapeHtml(champions.map((c) => c.name).join(' & '))}`
+          <h1 style="font-size:clamp(1.9rem, 4.2vw, 3.1rem);color:#FFFFFF;margin-bottom:10px;">
+            ${champion
+              ? `Green Jacket Champion: ${escapeHtml(champion.name)}`
               : 'Tournament Finished'}
           </h1>
-          <p style="margin:0 auto 24px;max-width:52ch;color:rgba(250,247,240,0.84);">
-            ${topScore} championship point${topScore === 1 ? '' : 's'} · ${totalHios} total Hole-in-One ace${totalHios === 1 ? '' : 's'}${mostOb && mostOb.obs > 0 ? ` · Hazard Magnet: ${escapeHtml(mostOb.name)} (${mostOb.obs} OB)` : ''}
+          <p style="margin:0 auto 24px;max-width:56ch;color:rgba(250,247,240,0.84);">
+            ${topScore} championship point${topScore === 1 ? '' : 's'}${champion ? ` (${champion.wins} hole wins · ${champion.accuracyPct.toFixed(1)}% Pin Acc)` : ''} · ${totalHios} total Hole-in-One ace${totalHios === 1 ? '' : 's'}${mostOb && mostOb.obs > 0 ? ` · Hazard Magnet: ${escapeHtml(mostOb.name)} (${mostOb.obs} OB)` : ''}
           </p>
 
           <div class="ceremony-grid" style="text-align:left;">
             ${standings.slice(0, 3).map((s, idx) => `
               <div class="podium-card ${idx === 0 ? 'first' : ''}" style="color:var(--ink);">
                 <div class="mono" style="font-size:0.84rem;font-weight:700;color:${idx === 0 ? 'var(--gold-ink)' : 'var(--muted)'};">
-                  ${idx === 0 ? '1st Place · First White Elephant Pick' : idx === 1 ? '2nd Place' : '3rd Place'}
+                  ${idx === 0 ? '1st Place · White Elephant Pick #1' : idx === 1 ? '2nd Place · Pick #2' : '3rd Place · Pick #3'}
                 </div>
-                <div class="font-display" style="font-size:1.55rem;font-weight:700;color:var(--masters);margin:6px 0;">
+                <div class="font-display" style="font-size:1.5rem;font-weight:700;color:var(--masters);margin:6px 0;">
                   ${escapeHtml(s.name)}
                 </div>
-                <div class="mono" style="font-size:0.95rem;font-weight:700;">
-                  ${s.points} pts · ★ ${s.hios} HIO · ${s.obs} OB
+                <div class="mono" style="font-size:0.9rem;font-weight:700;">
+                  ${s.points} pts · ${s.wins} 1st · ${s.accuracyPct.toFixed(1)}% Acc
                 </div>
               </div>
             `).join('')}
           </div>
+
+          ${settings.whiteElephant && topTen.length > 0 ? `
+            <div class="surface surface-pad" style="margin-top:22px;text-align:left;color:var(--ink);">
+              <div style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:10px;">
+                <h2 style="font-size:1.25rem;color:${state.tvMode ? '#FFFFFF' : 'var(--masters)'};">Top 10 White Elephant Draft Order</h2>
+                <span style="font-size:0.78rem;color:${state.tvMode ? 'rgba(250,247,240,0.75)' : 'var(--muted)'};">Ranked by Pts → 1st Wins → ★ HIO → Pin Acc% → Fewest OB</span>
+              </div>
+              <ul class="roster-list">
+                ${topTen.map((s, idx) => {
+                  const weKey = 'we_' + s.uid;
+                  const picked = !!weMap[weKey];
+                  return `
+                    <li class="roster-item">
+                      <div style="min-width:0;">
+                        <span class="mono rank-top10" style="margin-right:8px;">Pick #${idx + 1}</span>
+                        <span style="font-weight:700;">${escapeHtml(s.name)}</span>
+                        <span class="mono" style="font-size:0.8rem;color:${state.tvMode ? 'rgba(250,247,240,0.75)' : 'var(--muted)'};margin-left:8px;">
+                          ${s.points} pts · ${s.wins} 1st · ${s.accuracyPct.toFixed(1)}% Acc${s.hios ? ` · ★${s.hios}` : ''}
+                        </span>
+                      </div>
+                      ${state.isHost ? `
+                        <button type="button" class="btn ${picked ? 'btn-primary' : 'btn-outline'} btn-sm" data-we-toggle="${escapeHtml(weKey)}" style="min-height:34px;padding:5px 12px;flex-shrink:0;">
+                          ${picked ? 'Picked ✓' : 'Mark Picked'}
+                        </button>
+                      ` : `<span style="font-size:0.82rem;color:${picked ? 'var(--fairway)' : 'var(--muted)'};font-weight:600;flex-shrink:0;">${picked ? 'Picked ✓' : 'Draft Qualified'}</span>`}
+                    </li>
+                  `;
+                }).join('')}
+              </ul>
+            </div>
+          ` : ''}
 
           <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:22px;">
             <button type="button" class="btn btn-gold btn-lg" id="btnOpenFinalScorecard">View Full Scorecard</button>
@@ -4923,6 +5228,9 @@
       }
       const btnReset = document.getElementById('btnNewTournament');
       if (btnReset) btnReset.addEventListener('click', hostRestartTournament);
+      document.querySelectorAll('[data-we-toggle]').forEach((btn) => {
+        btn.addEventListener('click', () => toggleWhiteElephantPick(btn.getAttribute('data-we-toggle')));
+      });
     }
 
     /* ========================================================================

@@ -78,8 +78,8 @@ window.KITSCHMAS_FIREBASE = {
 
 ## Tournament Rules
 
-1. **Closest Without Going Over**: Lowest distance at or below the exact answer wins **1 point** (and an optional White Elephant early pick).
-2. **Out of Bounds (OB)**: Going over the exact answer by even `0.01` puts your ball in the red OB hazard—eliminated from winning the hole.
-3. **Hole-in-One**: Guessing the exact answer lands directly in the cup with a gold **★ HIO** badge (and an optional `+1` bonus point configurable in Lobby Settings).
-4. **All-Over Rounds**: If every player goes OB, the Host decides: **Nobody Wins This Hole** or **Closest Overall Takes It**.
-5. **Tiebreakers**: If two or more players tie for closest, the Host chooses **Share the Win** or launches a **Sudden-Death Tiebreaker** hole just for the tied players.
+1. **Podium Scoring (3 · 2 · 1)**: Closest without going over takes the hole podium — **1st Place = 3 pts**, **2nd Place = 2 pts**, **3rd Place = 1 pt** (competition ranking on shared ties).
+2. **Out of Bounds (OB)**: Going over the exact answer by even `0.01` puts your ball in the red OB hazard — `0 pts` and `0%` Pin Accuracy for the hole.
+3. **Hole-in-One Bonus**: Guessing the exact answer lands directly in the cup with a gold **★ HIO** badge (and an optional `+1` bonus point = **4 pts total**, configurable in Lobby Settings).
+4. **Top 10 White Elephant Draft & Tiebreakers**: The **Top 10 finishers** earn Picks **#1–#10** in the White Elephant gift exchange. Equal-point ties are broken automatically by **1st-Place Hole Wins → ★ Hole-in-Ones → Pin Accuracy % → Fewest OB**.
+5. **All-Over & Hole Tie Calls**: If every player goes OB, the Host chooses **Nobody Wins** or **Closest Overall Podium (3/2/1)**. If players tie for 1st on a hole, the Host chooses **Share 1st Place** or launches a **Sudden-Death Tiebreaker** hole.
