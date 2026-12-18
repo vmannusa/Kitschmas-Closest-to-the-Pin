@@ -510,9 +510,10 @@
     }
 
     .hero-fact-label {
-      font-size: 0.82rem;
-      color: rgba(250, 247, 240, 0.78);
-      margin-top: 3px;
+      font-size: 0.95rem;
+      line-height: 1.42;
+      color: rgba(255, 255, 255, 0.95);
+      margin-top: 4px;
     }
 
     .entry-panel {
@@ -650,21 +651,93 @@
     }
 
     .toggle-btn {
-      min-width: 72px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 82px;
       min-height: 36px;
-      padding: 6px 12px;
-      border-radius: 8px;
+      padding: 5px 10px 5px 7px;
+      border-radius: 999px;
       font-size: 0.82rem;
-      font-weight: 600;
+      font-weight: 700;
       border: 1px solid var(--border-strong);
       background: var(--linen);
       color: var(--muted);
+      transition: background 150ms var(--ease), border-color 150ms var(--ease), color 150ms var(--ease);
+    }
+
+    .toggle-btn .toggle-track {
+      position: relative;
+      width: 30px;
+      height: 18px;
+      border-radius: 999px;
+      background: #B8B2A6;
+      flex-shrink: 0;
+      transition: background 150ms var(--ease);
+    }
+
+    .toggle-btn .toggle-thumb {
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+      transition: transform 150ms var(--ease);
     }
 
     .toggle-btn.on {
       background: var(--masters);
       border-color: var(--masters);
       color: var(--cream);
+    }
+
+    .toggle-btn.on .toggle-track {
+      background: var(--gold);
+    }
+
+    .toggle-btn.on .toggle-thumb {
+      transform: translateX(12px);
+    }
+
+    .form-feedback {
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.84rem;
+      line-height: 1.45;
+      border: 1px solid var(--crimson-border);
+      background: var(--crimson-soft);
+      color: var(--crimson);
+    }
+
+    .form-feedback.info {
+      border-color: var(--gold-border);
+      background: var(--gold-soft);
+      color: var(--ink);
+    }
+
+    .conn-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 16px;
+      margin-bottom: 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--crimson-border);
+      background: var(--crimson-soft);
+      color: var(--crimson);
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    body.tv-mode .conn-banner {
+      background: rgba(200, 30, 50, 0.28);
+      border-color: rgba(255, 142, 155, 0.6);
+      color: #FFD2D8;
     }
 
     .roster-list {
@@ -1111,9 +1184,14 @@
       z-index: 3;
     }
 
+    .scorecard-table tbody td {
+      color: var(--ink);
+    }
+
     .scorecard-table tbody td.sticky-col {
       background: var(--paper);
       font-weight: 600;
+      color: var(--ink);
     }
 
     .scorecard-table tbody tr:nth-child(even) td {
@@ -1126,38 +1204,48 @@
 
     .cell-win {
       background: #E2F3E8 !important;
-      color: var(--masters);
+      color: var(--masters) !important;
       font-weight: 700;
     }
 
     .cell-second {
       background: #F0F7F2 !important;
-      color: var(--fairway);
+      color: var(--fairway) !important;
       font-weight: 600;
     }
 
     .cell-third {
       background: #F6F8F4 !important;
-      color: #3A5A46;
+      color: #3A5A46 !important;
       font-weight: 600;
     }
 
     .cell-hio {
       background: var(--gold-soft) !important;
-      color: var(--gold-ink);
+      color: var(--gold-ink) !important;
       font-weight: 700;
     }
 
     .cell-ob {
       background: var(--crimson-soft) !important;
-      color: var(--crimson);
+      color: var(--crimson) !important;
       font-weight: 600;
     }
 
     .cell-total {
       background: var(--linen) !important;
       font-weight: 700;
-      color: var(--masters);
+      color: var(--masters) !important;
+    }
+
+    .cell-hio-stat {
+      color: var(--gold-ink);
+      font-weight: 700;
+    }
+
+    .cell-ob-stat {
+      color: var(--crimson);
+      font-weight: 600;
     }
 
     .hole-jump-btn {
@@ -1304,6 +1392,82 @@
     body.tv-mode .timer-readout {
       color: var(--gold);
       font-size: 1.55rem;
+    }
+
+    body.tv-mode .scorecard-wrap {
+      background: #082B19;
+      border-color: rgba(212, 175, 55, 0.35);
+    }
+
+    body.tv-mode .scorecard-table {
+      font-size: 0.94rem;
+    }
+
+    body.tv-mode .scorecard-table th,
+    body.tv-mode .scorecard-table td {
+      border-bottom-color: rgba(250, 247, 240, 0.16);
+      border-right-color: rgba(250, 247, 240, 0.1);
+    }
+
+    body.tv-mode .scorecard-table tbody td {
+      background: #0C3B23;
+      color: #FFFFFF;
+    }
+
+    body.tv-mode .scorecard-table tbody tr:nth-child(even) td {
+      background: #0F472B;
+    }
+
+    body.tv-mode .scorecard-table tbody td.sticky-col {
+      background: #082B19;
+      color: #FFFFFF;
+      font-weight: 700;
+    }
+
+    body.tv-mode .scorecard-table tbody tr:nth-child(even) td.sticky-col {
+      background: #0A331E;
+    }
+
+    body.tv-mode .cell-win {
+      background: rgba(46, 174, 102, 0.28) !important;
+      color: #85F4B0 !important;
+    }
+
+    body.tv-mode .cell-second {
+      background: rgba(46, 174, 102, 0.18) !important;
+      color: #C7F9DB !important;
+    }
+
+    body.tv-mode .cell-third {
+      background: rgba(250, 247, 240, 0.1) !important;
+      color: #FAF7F0 !important;
+    }
+
+    body.tv-mode .cell-hio {
+      background: rgba(212, 175, 55, 0.26) !important;
+      color: #FFE07D !important;
+    }
+
+    body.tv-mode .cell-ob {
+      background: rgba(200, 30, 50, 0.34) !important;
+      color: #FFB3BC !important;
+    }
+
+    body.tv-mode .cell-total {
+      background: #062113 !important;
+      color: var(--gold) !important;
+    }
+
+    body.tv-mode .cell-hio-stat {
+      color: #FFE07D !important;
+    }
+
+    body.tv-mode .cell-ob-stat {
+      color: #FFB3BC !important;
+    }
+
+    body.tv-mode .rank-outside {
+      color: rgba(250, 247, 240, 0.78);
     }
 
     /* ============================================================
@@ -1498,8 +1662,9 @@
         font-size: 0.98rem;
       }
       .hero-fact-label {
-        font-size: 0.72rem;
-        line-height: 1.3;
+        font-size: 0.84rem;
+        line-height: 1.38;
+        color: rgba(255, 255, 255, 0.95);
       }
       .surface-pad {
         padding: 14px;
@@ -1701,63 +1866,134 @@
         <span>Kitschmas</span>
       </a>
 
-      <nav class="topnav" aria-label="Tournament Navigation">
-        <button type="button" class="nav-link active" data-nav="play" id="navPlay">Clubhouse</button>
+      <nav class="topnav" aria-label="Room Navigation">
+        <button type="button" class="nav-link active" data-nav="play" id="navPlay">Home</button>
         <button type="button" class="nav-link" data-nav="scorecard" id="navScorecard">Scorecard</button>
         <button type="button" class="nav-link" data-nav="rules" id="navRules">Rules</button>
       </nav>
 
       <div class="topbar-action" id="topbarAction">
-        <button type="button" class="btn-header" id="headerCtaBtn">Rules</button>
+        <button type="button" class="btn-header" id="headerCtaBtn">How to Play</button>
       </div>
     </div>
   </header>
 
   <main class="app-shell" id="appRoot"></main>
 
-  <div class="drawer-backdrop hidden" id="rulesDrawer" role="dialog" aria-modal="true" aria-labelledby="rulesDrawerTitle">
+  <div class="drawer-backdrop hidden" id="howToPlayDrawer" role="dialog" aria-modal="true" aria-labelledby="howToPlayTitle">
     <div class="drawer-panel">
       <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;">
-        <h2 id="rulesDrawerTitle" style="font-size:1.5rem;color:var(--masters);">Tournament Rules</h2>
-        <button type="button" class="btn btn-outline btn-sm" id="closeRulesBtn">Close</button>
+        <h2 id="howToPlayTitle" style="font-size:1.5rem;color:var(--masters);">How to Play</h2>
+        <button type="button" class="btn btn-outline btn-sm" id="closeHowToPlayBtn">Close</button>
       </div>
       <p style="margin:0 0 14px;color:var(--muted);font-size:0.92rem;">
-        22 championship holes of Christmas movie numerical trivia. Play by classic <em>Closest to the Pin</em> and <em>The Price Is Right</em> rules.
+        A 4-step walkthrough for playing 22 holes of Christmas movie trivia with your group.
       </p>
 
       <div class="rule-item">
-        <div class="rule-title">1. Podium Scoring: 3 · 2 · 1</div>
+        <div class="rule-title">Step 1 — Host or Join a Room</div>
         <p class="rule-desc">
-          Closest without going over takes the hole podium: <strong>1st Place = 3 pts</strong>, <strong>2nd Place = 2 pts</strong>, and <strong>3rd Place = 1 pt</strong>. On shared ties, competition ranking applies (e.g., two tied for 1st each earn 3 pts, and the next golfer takes 3rd for 1 pt).
+          Pick <strong>Host Room</strong> to get a 4-letter code and QR code for phones, or pick <strong>Pass &amp; Play</strong> to share one device locally. Guests tap <strong>Join Room</strong>, enter the 4-letter code and their name, and wait for the host to start Hole 1.
         </p>
       </div>
 
       <div class="rule-item">
-        <div class="rule-title">2. Out of Bounds (OB)</div>
+        <div class="rule-title">Step 2 — Lock In Your Guess</div>
         <p class="rule-desc">
-          Going over the exact answer by even <span class="mono">0.01</span> lands your ball in the red Out of Bounds hazard. OB shots score <strong>0 pts</strong> and count as <strong>0% Pin Accuracy</strong>.
+          Read the trivia question and type your best number. Stay <strong>at or below</strong> the exact answer—going over by any amount puts your ball Out of Bounds (0 pts). Tap <strong>Lock In</strong>; guesses stay secret until revealed.
         </p>
       </div>
 
       <div class="rule-item">
-        <div class="rule-title">3. Hole-in-One Bonus</div>
+        <div class="rule-title">Step 3 — Reveal on the Putting Green</div>
         <p class="rule-desc">
-          Guessing the exact answer lands directly in the cup with a gold <strong>★ HIO</strong> ace badge and awards an optional <strong>+1 bonus point (4 pts total)</strong>. On Hole 22, both <span class="mono">552.9</span> and <span class="mono">553</span> count as a Hole-in-One.
+          The Host taps <strong>Reveal Answers</strong> to drop every shot onto the putting green. Valid shots land on the green; shots over the answer land in the red OB zone. Tap any golf ball or table row to highlight it.
         </p>
       </div>
 
       <div class="rule-item">
-        <div class="rule-title">4. Top 10 White Elephant Draft &amp; Tiebreakers</div>
+        <div class="rule-title">Step 4 — Score &amp; Draft White Elephant</div>
         <p class="rule-desc">
-          The <strong>Top 10 finishers</strong> earn Picks <strong>#1 through #10</strong> in the White Elephant gift exchange. Equal-point ties are automatically broken in order by: <strong>1st-Place Hole Wins</strong> → <strong>★ Hole-in-Ones</strong> → <strong>Pin Accuracy %</strong> (average closeness across all holes played) → <strong>Fewest OB</strong>.
+          Each hole awards <strong>3 / 2 / 1 pts</strong> to the closest valid guesses (plus +1 for an exact Hole-in-One if enabled). After 22 holes, the <strong>Top 10 finishers</strong> earn Picks <strong>#1–#10</strong> in the White Elephant gift exchange.
+        </p>
+      </div>
+
+      <div style="margin-top:18px;padding-top:16px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:10px;">
+        <span style="font-size:0.84rem;color:var(--muted);">Need exact tiebreakers or formulas?</span>
+        <button type="button" class="btn btn-primary btn-sm" id="btnHowToOpenRules">View Full Rules</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="drawer-backdrop hidden" id="rulesDrawer" role="dialog" aria-modal="true" aria-labelledby="rulesDrawerTitle">
+    <div class="drawer-panel">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;">
+        <h2 id="rulesDrawerTitle" style="font-size:1.5rem;color:var(--masters);">Game Rules</h2>
+        <button type="button" class="btn btn-outline btn-sm" id="closeRulesBtn">Close</button>
+      </div>
+      <p style="margin:0 0 14px;color:var(--muted);font-size:0.92rem;">
+        22 holes of Christmas movie numerical trivia played by <em>The Price Is Right</em> rules (get as close to the exact answer as possible without going over).
+      </p>
+
+      <div class="rule-item">
+        <div class="rule-title">1. Scoring &amp; Out of Bounds (OB)</div>
+        <p class="rule-desc">
+          Any guess <strong>above</strong> the exact answer (even by <span class="mono">0.01</span>) is <strong>Out of Bounds (OB)</strong>, scores <strong>0 pts</strong>, and can never take a podium spot—including in <strong>Closest Overall</strong> or <strong>Sudden-Death</strong>. Only guesses <strong>at or below</strong> the exact answer are eligible for the hole podium:
+          <strong>1st Place = 3 pts</strong>, <strong>2nd Place = 2 pts</strong>, and <strong>3rd Place = 1 pt</strong>.
         </p>
       </div>
 
       <div class="rule-item">
-        <div class="rule-title">5. All-Over &amp; Hole Tie Calls</div>
+        <div class="rule-title">2. Hole-in-One Bonus &amp; Exact Ties</div>
         <p class="rule-desc">
-          If every player goes OB, the Host chooses <strong>Nobody Wins</strong> or <strong>Closest Overall Podium (3/2/1)</strong>. If players tie for 1st on a hole, the Host chooses <strong>Share 1st Place</strong> or launches a <strong>Sudden-Death Tiebreaker</strong> for 1st (runner-up takes 2nd).
+          Guessing the exact answer lands in the cup with a gold <strong>★ HIO</strong> badge. The <strong>Host turns the +1 Hole-in-One bonus On or Off in Room Settings before starting the round</strong> (when On, an exact guess earns <strong>4 pts</strong> instead of 3). If two or more golfers guess the exact answer and the Host selects <strong>Share the Win</strong>, every exact-answer golfer receives a Hole-in-One (+4 pts each with bonus On, or +3 pts with bonus Off). On <strong>Hole 22</strong> (<em>Home Alone</em> worldwide box office, $552.9M), both <span class="mono">552.9</span> and rounded <span class="mono">553</span> are accepted as an exact Hole-in-One.
         </p>
+      </div>
+
+      <div class="rule-item">
+        <div class="rule-title">3. Ties on a Hole (Host's Call)</div>
+        <p class="rule-desc">
+          When two or more golfers tie for 1st on a hole, the Host chooses:
+          <strong>Share the Win</strong> (competition ranking applies: all tied 1st-place golfers earn 3 pts each—or 4 pts each if exact with bonus On—and subsequent ranks skip by the number of tied players, so with 2 tied for 1st the next valid golfer gets 3rd for 1 pt; with 3 or more tied for 1st, no 2nd or 3rd is awarded) or <strong>Sudden-Death</strong>.
+        </p>
+      </div>
+
+      <div class="rule-item">
+        <div class="rule-title">4. Sudden-Death Rules &amp; Carry-Over</div>
+        <p class="rule-desc">
+          Only the golfers tied for 1st participate in the <strong>Sudden-Death</strong> bonus question. Any Sudden-Death golfer who guesses over the Sudden-Death answer is <strong>OB</strong>, scores <strong>0 pts</strong>, and loses their podium spot. Non-OB Sudden-Death finishers take the top podium spots in order of Sudden-Death closeness. Non-OB golfers from the main hole automatically carry over to fill any remaining podium spots (2nd/3rd) in order of their main-hole closeness.
+        </p>
+      </div>
+
+      <div class="rule-item">
+        <div class="rule-title">5. All-Over Rounds (Host's Call)</div>
+        <p class="rule-desc">
+          If every eligible golfer goes OB on a hole, the Host chooses <strong>Nobody Wins</strong> or <strong>Closest Overall</strong>. Because OB guesses can never score points or take podium spots, both calls award <strong>0 pts</strong> to every OB golfer—<strong>Closest Overall</strong> simply notes who came closest over the answer for bragging rights.
+        </p>
+      </div>
+
+      <div class="rule-item">
+        <div class="rule-title">6. Pin Accuracy % Formula</div>
+        <p class="rule-desc">
+          Pin Accuracy % measures how close your guesses stay across all completed holes you submitted a guess on:
+          <strong>Exact answer = 100.0%</strong>; <strong>OB (over the answer) = 0.0%</strong>. For valid guesses below the answer:
+          <strong>Year holes</strong> use <span class="mono">max(0, 100 × (1 − |guess − answer| / 50))</span> (for example, 6 years off = <span class="mono">88.0%</span>);
+          <strong>all other units</strong> use <span class="mono">max(0, 100 × (1 − |guess − answer| / answer))</span>. Your Pin Accuracy % is the average across every completed hole you guessed on.
+        </p>
+      </div>
+
+      <div class="rule-item">
+        <div class="rule-title">7. Top 10 White Elephant Draft &amp; Tiebreaker Priority</div>
+        <p class="rule-desc">
+          The <strong>Top 10 finishers</strong> earn Picks <strong>#1–#10</strong> in the White Elephant gift exchange. Overall standings are ranked in strict priority order:
+        </p>
+        <ol style="margin:6px 0 0 18px;padding:0;font-size:0.86rem;color:var(--muted);line-height:1.55;">
+          <li><strong>Total Points</strong> (higher wins)</li>
+          <li><strong>1st-Place Hole Wins</strong> (higher wins)</li>
+          <li><strong>★ Hole-in-Ones</strong> (higher wins)</li>
+          <li><strong>Pin Accuracy %</strong> (higher wins)</li>
+          <li><strong>Fewest Out of Bounds (OB)</strong> (lower wins)</li>
+        </ol>
       </div>
 
       <div id="pwaInstallContainer" style="margin-top:22px;padding-top:18px;border-top:1px solid var(--border);" class="hidden">
@@ -2560,68 +2796,112 @@
       const secondUids = [];
       const thirdUids = [];
       const pointsByUid = {};
-      const hioSet = new Set([...(mainEval.hioUids || []), ...extraHioSet]);
+      const carriedOverUids = [];
+      const closestOverUids = [];
 
-      const award = (uid, basePts, allowHioBonus) => {
-        const bonus = (allowHioBonus && hioBonus && hioSet.has(uid)) ? 1 : 0;
-        pointsByUid[uid] = basePts + bonus;
-      };
+      // OB shots can NEVER score points or take podium spots
+      const mainObSet = new Set((mainEval.over || []).map((e) => e.uid));
 
       if (outcomeType === 'all_ob_none') {
-        return { winnerUids, secondUids, thirdUids, pointsByUid, hioUids: Array.from(hioSet) };
+        return { winnerUids, secondUids, thirdUids, pointsByUid, hioUids: [], closestOverUids, carriedOverUids };
       }
 
       if (outcomeType === 'all_ob_closest') {
-        const groups = groupSortedByDiff(mainEval.over || []);
-        let rank = 1;
-        for (const grp of groups) {
-          if (rank > 3) break;
-          const pts = rank === 1 ? 3 : rank === 2 ? 2 : 1;
-          for (const e of grp) {
-            if (rank === 1) winnerUids.push(e.uid);
-            else if (rank === 2) secondUids.push(e.uid);
-            else if (rank === 3) thirdUids.push(e.uid);
-            award(e.uid, pts, false);
-          }
-          rank += grp.length;
-        }
-        return { winnerUids, secondUids, thirdUids, pointsByUid, hioUids: Array.from(hioSet) };
+        // Every golfer went OB: 0 pts and 0 podium places; record closestOverUids for display only
+        const overClosest = (mainEval.closestOver || []).map((e) => e.uid);
+        return { winnerUids, secondUids, thirdUids, pointsByUid, hioUids: [], closestOverUids: overClosest, carriedOverUids };
       }
 
-      if (outcomeType === 'tiebreaker' && Array.isArray(opts.overrideFirstUids) && opts.overrideFirstUids.length > 0) {
-        const firstSet = new Set(opts.overrideFirstUids);
-        const runnerUpSet = new Set((opts.tbRunnerUpUids || []).filter((u) => !firstSet.has(u)));
-        for (const u of firstSet) {
-          winnerUids.push(u);
-          award(u, 3, true);
-        }
-        let nextRank = 1 + winnerUids.length;
-        if (nextRank <= 3 && runnerUpSet.size > 0) {
-          const pts = nextRank === 2 ? 2 : 1;
-          for (const u of runnerUpSet) {
-            if (nextRank === 2) secondUids.push(u);
-            else thirdUids.push(u);
-            award(u, pts, true);
+      if (outcomeType === 'tiebreaker') {
+        const tbEval = opts.tbEval || null;
+        const tbEligibleSet = new Set(opts.tbEligibleUids || []);
+        const tbObSet = new Set((tbEval && tbEval.over ? tbEval.over : []).map((e) => e.uid));
+        const tbValid = tbEval && Array.isArray(tbEval.valid) ? tbEval.valid : [];
+        const tbValidSet = new Set(tbValid.map((e) => e.uid));
+
+        // Only non-OB golfers can earn HIO bonus; OB in Sudden-Death forfeits HIO bonus on this hole
+        const hioSet = new Set([
+          ...(mainEval.hioUids || []).filter((u) => !mainObSet.has(u) && !tbObSet.has(u)),
+          ...Array.from(extraHioSet).filter((u) => !tbObSet.has(u))
+        ]);
+
+        const award = (uid, basePts) => {
+          const bonus = (hioBonus && hioSet.has(uid)) ? 1 : 0;
+          pointsByUid[uid] = basePts + bonus;
+        };
+
+        let nextRank = 1;
+        const placedSet = new Set();
+
+        // 1. Place non-OB Sudden-Death contenders first
+        if (Array.isArray(opts.overrideFirstUids) && opts.overrideFirstUids.length > 0) {
+          const validFirst = opts.overrideFirstUids.filter((u) => tbValidSet.has(u) && !tbObSet.has(u));
+          if (validFirst.length > 0) {
+            for (const u of validFirst) {
+              winnerUids.push(u);
+              placedSet.add(u);
+              award(u, 3);
+            }
+            nextRank = 1 + validFirst.length;
           }
-          nextRank += runnerUpSet.size;
-        }
-        const remainingValid = (mainEval.valid || []).filter((e) => !firstSet.has(e.uid) && !runnerUpSet.has(e.uid));
-        const remGroups = groupSortedByDiff(remainingValid);
-        for (const grp of remGroups) {
-          if (nextRank > 3) break;
-          const pts = nextRank === 2 ? 2 : 1;
-          for (const e of grp) {
-            if (nextRank === 2) secondUids.push(e.uid);
-            else thirdUids.push(e.uid);
-            award(e.uid, pts, true);
+          const restTbValid = tbValid.filter((e) => !placedSet.has(e.uid));
+          for (const grp of groupSortedByDiff(restTbValid)) {
+            if (nextRank > 3) break;
+            const pts = nextRank === 1 ? 3 : nextRank === 2 ? 2 : 1;
+            for (const e of grp) {
+              if (nextRank === 1) winnerUids.push(e.uid);
+              else if (nextRank === 2) secondUids.push(e.uid);
+              else thirdUids.push(e.uid);
+              placedSet.add(e.uid);
+              award(e.uid, pts);
+            }
+            nextRank += grp.length;
           }
-          nextRank += grp.length;
+        } else {
+          for (const grp of groupSortedByDiff(tbValid)) {
+            if (nextRank > 3) break;
+            const pts = nextRank === 1 ? 3 : nextRank === 2 ? 2 : 1;
+            for (const e of grp) {
+              if (nextRank === 1) winnerUids.push(e.uid);
+              else if (nextRank === 2) secondUids.push(e.uid);
+              else thirdUids.push(e.uid);
+              placedSet.add(e.uid);
+              award(e.uid, pts);
+            }
+            nextRank += grp.length;
+          }
         }
-        return { winnerUids, secondUids, thirdUids, pointsByUid, hioUids: Array.from(hioSet) };
+
+        // If all Sudden-Death golfers went OB, record closestOverUids for display only (0 pts)
+        if (tbValid.length === 0 && tbEval && Array.isArray(tbEval.closestOver)) {
+          for (const e of tbEval.closestOver) closestOverUids.push(e.uid);
+        }
+
+        // 2. Carry over non-tied valid golfers from the main hole to fill any remaining podium slots
+        if (nextRank <= 3) {
+          const carryValid = (mainEval.valid || []).filter((e) => !tbEligibleSet.has(e.uid) && !placedSet.has(e.uid) && !mainObSet.has(e.uid));
+          for (const grp of groupSortedByDiff(carryValid)) {
+            if (nextRank > 3) break;
+            const pts = nextRank === 1 ? 3 : nextRank === 2 ? 2 : 1;
+            for (const e of grp) {
+              if (nextRank === 1) winnerUids.push(e.uid);
+              else if (nextRank === 2) secondUids.push(e.uid);
+              else thirdUids.push(e.uid);
+              placedSet.add(e.uid);
+              carriedOverUids.push(e.uid);
+              award(e.uid, pts);
+            }
+            nextRank += grp.length;
+          }
+        }
+
+        const earnedHioUids = Array.from(hioSet).filter((u) => placedSet.has(u));
+        return { winnerUids, secondUids, thirdUids, pointsByUid, hioUids: earnedHioUids, closestOverUids, carriedOverUids };
       }
 
-      // Standard or shared_tie on valid (non-OB) guesses
-      const groups = groupSortedByDiff(mainEval.valid || []);
+      // Standard or shared_tie: ONLY valid (non-OB) guesses are eligible
+      const hioSet = new Set((mainEval.hioUids || []).filter((u) => !mainObSet.has(u)));
+      const groups = groupSortedByDiff((mainEval.valid || []).filter((e) => !mainObSet.has(e.uid)));
       let rank = 1;
       for (const grp of groups) {
         if (rank > 3) break;
@@ -2630,11 +2910,12 @@
           if (rank === 1) winnerUids.push(e.uid);
           else if (rank === 2) secondUids.push(e.uid);
           else if (rank === 3) thirdUids.push(e.uid);
-          award(e.uid, pts, true);
+          const bonus = (hioBonus && hioSet.has(e.uid)) ? 1 : 0;
+          pointsByUid[e.uid] = pts + bonus;
         }
         rank += grp.length;
       }
-      return { winnerUids, secondUids, thirdUids, pointsByUid, hioUids: Array.from(hioSet) };
+      return { winnerUids, secondUids, thirdUids, pointsByUid, hioUids: Array.from(hioSet), closestOverUids, carriedOverUids };
     }
 
     function showToast(msg, isError) {
@@ -2694,6 +2975,14 @@
         const auth = window.firebase.auth();
         const db = window.firebase.database();
 
+        // Keep anonymous auth isolated per browser tab (sessionStorage) so opening two tabs
+        // in the same browser gives each tab its own player identity while surviving tab refresh.
+        try {
+          if (!auth.currentUser || auth.currentUser.isAnonymous) {
+            await auth.setPersistence(window.firebase.auth.Auth.Persistence.SESSION);
+          }
+        } catch {}
+
         auth.onAuthStateChanged((user) => {
           if (user && !user.isAnonymous) {
             state.authUser = {
@@ -2728,6 +3017,9 @@
     async function ensureFirebase() {
       const { auth, db } = await loadFirebaseSDK();
       if (!auth.currentUser) {
+        try {
+          await auth.setPersistence(window.firebase.auth.Auth.Persistence.SESSION);
+        } catch {}
         await auth.signInAnonymously();
       }
       return {
@@ -2794,6 +3086,8 @@
       let storageHandler = null;
       let fbRef = null;
       let fbHandler = null;
+      let fbConnRef = null;
+      let fbConnHandler = null;
       let localOverride = false;
 
       function useFirebase() {
@@ -2843,12 +3137,25 @@
           localOverride = !!flag;
         },
 
+        isUsingFirebase() {
+          return useFirebase();
+        },
+
         async getUid() {
           if (useFirebase()) {
             const fb = await ensureFirebase();
             return fb.uid;
           }
           return randomLocalUid();
+        },
+
+        async fetchRoom(code) {
+          if (useFirebase()) {
+            const fb = await ensureFirebase();
+            const snap = await fb.db.ref('rooms/' + code).once('value');
+            return snap.exists() ? snap.val() : null;
+          }
+          return readLocalRoom(code);
         },
 
         async roomExists(code) {
@@ -2909,6 +3216,11 @@
             fbRef = null;
             fbHandler = null;
           }
+          if (fbConnRef && fbConnHandler) {
+            fbConnRef.off('value', fbConnHandler);
+            fbConnRef = null;
+            fbConnHandler = null;
+          }
           if (bc) {
             try { bc.close(); } catch {}
             bc = null;
@@ -2961,14 +3273,32 @@
           if (listenerCb) listenerCb(room);
         },
 
-        async registerPresence(code, uid) {
-          if (!useFirebase()) return;
+        async registerPresence(code, uid, onConnChange) {
+          if (!useFirebase()) {
+            if (onConnChange) onConnChange(true);
+            return;
+          }
           try {
             const fb = await ensureFirebase();
+            if (fbConnRef && fbConnHandler) {
+              fbConnRef.off('value', fbConnHandler);
+            }
             const connRef = fb.db.ref(`rooms/${code}/players/${uid}/connected`);
-            connRef.onDisconnect().set(false);
-            await connRef.set(true);
-          } catch {}
+            fbConnRef = fb.db.ref('.info/connected');
+            fbConnHandler = async (snap) => {
+              const isOnline = snap.val() === true;
+              if (onConnChange) onConnChange(isOnline);
+              if (isOnline) {
+                try {
+                  await connRef.onDisconnect().set(false);
+                  await connRef.set(true);
+                } catch {}
+              }
+            };
+            fbConnRef.on('value', fbConnHandler);
+          } catch {
+            if (onConnChange) onConnChange(false);
+          }
         }
       };
     })();
@@ -2976,6 +3306,15 @@
     /* ========================================================================
        6. APPLICATION STATE
     ======================================================================== */
+    const TAB_ID = (() => {
+      let id = sessionStorage.getItem('kitschmas_tab_id');
+      if (!id) {
+        id = 't_' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
+        sessionStorage.setItem('kitschmas_tab_id', id);
+      }
+      return id;
+    })();
+
     const state = {
       uid: null,
       authUser: null,
@@ -2983,6 +3322,7 @@
       roomCode: null,
       room: null,
       isHost: false,
+      joinedAsRole: null, // 'host' | 'guest'
       activeTab: 'play', // 'play' | 'scorecard'
       entryMode: urlParams.get('room') ? 'join' : (NET_MODE === 'offline' ? 'passplay' : 'host'),
       tvMode: false,
@@ -2991,18 +3331,144 @@
       passPlayQuickMode: false,
       draftGuess: '',
       timerInterval: null,
+      heartbeatInterval: null,
+      reconnectTimer: null,
+      connStatus: 'connected', // 'connected' | 'reconnecting' | 'disconnected' | 'removed'
+      connMessage: '',
+      formFeedback: null, // { type: 'error' | 'info', text: string, actionLabel?: string, actionCode?: string }
       lastRevealedKey: null,
       lastTickSec: null,
       savedName: localStorage.getItem('kitschmas_player_name') || '',
       prefillRoom: (urlParams.get('room') || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 4),
       passPlayRoster: (() => {
         try {
-          const saved = JSON.parse(localStorage.getItem('kitschmas_passplay_roster') || 'null');
-          if (Array.isArray(saved) && saved.length >= 2) return saved;
+          const saved = JSON.parse(localStorage.getItem('kitschmas_passplay_roster_v2') || 'null');
+          if (Array.isArray(saved)) return saved;
         } catch {}
-        return ['Holly', 'Clark', 'Kevin', 'Buddy'];
+        return [];
       })()
     };
+
+    function saveTabSession(code, role, name, isPassAndPlay) {
+      try {
+        sessionStorage.setItem('kitschmas_tab_session_v1', JSON.stringify({
+          code,
+          role,
+          name,
+          isPassAndPlay: !!isPassAndPlay,
+          savedAt: Date.now()
+        }));
+      } catch {}
+    }
+
+    function readTabSession() {
+      try {
+        const raw = sessionStorage.getItem('kitschmas_tab_session_v1');
+        return raw ? JSON.parse(raw) : null;
+      } catch {
+        return null;
+      }
+    }
+
+    function clearTabSession() {
+      try { sessionStorage.removeItem('kitschmas_tab_session_v1'); } catch {}
+    }
+
+    function readActiveTabLocks() {
+      try {
+        return JSON.parse(localStorage.getItem('kitschmas_active_tabs_v1') || '{}') || {};
+      } catch {
+        return {};
+      }
+    }
+
+    function updateTabHeartbeat() {
+      if (!state.roomCode || !state.uid) return;
+      try {
+        const locks = readActiveTabLocks();
+        const now = Date.now();
+        for (const [k, v] of Object.entries(locks)) {
+          if (!v || now - (v.ts || 0) > 12000) delete locks[k];
+        }
+        locks[TAB_ID] = {
+          code: state.roomCode,
+          uid: state.uid,
+          role: state.joinedAsRole || (state.isHost ? 'host' : 'guest'),
+          ts: now
+        };
+        localStorage.setItem('kitschmas_active_tabs_v1', JSON.stringify(locks));
+      } catch {}
+    }
+
+    function clearTabHeartbeat() {
+      try {
+        const locks = readActiveTabLocks();
+        delete locks[TAB_ID];
+        localStorage.setItem('kitschmas_active_tabs_v1', JSON.stringify(locks));
+      } catch {}
+    }
+
+    function findOtherTabUsingUid(code, uid) {
+      const locks = readActiveTabLocks();
+      const now = Date.now();
+      for (const [tid, entry] of Object.entries(locks)) {
+        if (tid === TAB_ID || !entry) continue;
+        if (entry.code === code && entry.uid === uid && now - (entry.ts || 0) < 9000) {
+          return entry;
+        }
+      }
+      return null;
+    }
+
+    function startTabHeartbeatLoop() {
+      stopTabHeartbeatLoop();
+      updateTabHeartbeat();
+      state.heartbeatInterval = setInterval(updateTabHeartbeat, 3000);
+    }
+
+    function stopTabHeartbeatLoop() {
+      if (state.heartbeatInterval) {
+        clearInterval(state.heartbeatInterval);
+        state.heartbeatInterval = null;
+      }
+      clearTabHeartbeat();
+    }
+
+    window.addEventListener('beforeunload', clearTabHeartbeat);
+
+    function clearReconnectWatchdog() {
+      if (state.reconnectTimer) {
+        clearTimeout(state.reconnectTimer);
+        state.reconnectTimer = null;
+      }
+    }
+
+    function handleConnectionChange(isOnline) {
+      if (!state.room || (state.room.meta && state.room.meta.isPassAndPlay)) return;
+      if (isOnline) {
+        clearReconnectWatchdog();
+        if (state.connStatus !== 'removed') {
+          const wasBad = state.connStatus !== 'connected';
+          state.connStatus = 'connected';
+          state.connMessage = '';
+          if (wasBad) render();
+        }
+      } else {
+        if (state.connStatus === 'connected') {
+          state.connStatus = 'reconnecting';
+          state.connMessage = 'Connection interrupted — trying to reconnect…';
+          clearReconnectWatchdog();
+          state.reconnectTimer = setTimeout(() => {
+            if (state.connStatus === 'reconnecting') {
+              state.connStatus = 'disconnected';
+              state.connMessage = `Could not reconnect to Room ${state.roomCode || ''}. Tap Reconnect to try again.`;
+              render();
+            }
+          }, 8000);
+          render();
+        }
+      }
+    }
 
     function getHoleKey(holeIdx, activeTb) {
       const base = 'h' + (holeIdx + 1);
@@ -3027,6 +3493,14 @@
       return Object.values(room.players)
         .filter((p) => p && p.uid && (hostPlays || !p.isHost))
         .sort((a, b) => (a.joinedAt || 0) - (b.joinedAt || 0));
+    }
+
+    function isHolePendingHostCall(room) {
+      if (!room || !room.state) return false;
+      const ph = room.state.phase;
+      if (ph !== 'revealed' && ph !== 'tiebreaker_revealed') return false;
+      const key = 'h' + ((room.state.holeIndex || 0) + 1);
+      return !(room.results && room.results[key]);
     }
 
     function computeStandings(room) {
@@ -3068,30 +3542,35 @@
             continue;
           }
 
-          const isWinner = Array.isArray(res.winnerUids) && res.winnerUids.includes(p.uid);
-          const isSecond = Array.isArray(res.secondUids) && res.secondUids.includes(p.uid);
-          const isThird = Array.isArray(res.thirdUids) && res.thirdUids.includes(p.uid);
-          const isHio = Array.isArray(res.hioUids) && res.hioUids.includes(p.uid);
-          const isOb = Array.isArray(res.obUids) && res.obUids.includes(p.uid);
+          const rawOb = Array.isArray(res.obUids) && res.obUids.includes(p.uid);
+          const guessOverMain = !!(g && typeof g.value === 'number' && !isExactMatch(g.value, hole) && g.value > hole.target);
+          const isOb = rawOb || guessOverMain;
+
+          // OB shots NEVER earn points, podium spots, or HIO bonuses
+          const isWinner = !isOb && Array.isArray(res.winnerUids) && res.winnerUids.includes(p.uid);
+          const isSecond = !isOb && Array.isArray(res.secondUids) && res.secondUids.includes(p.uid);
+          const isThird = !isOb && Array.isArray(res.thirdUids) && res.thirdUids.includes(p.uid);
+          const isHio = !isOb && Array.isArray(res.hioUids) && res.hioUids.includes(p.uid);
 
           if (g && typeof g.value === 'number' && !Number.isNaN(g.value)) {
             st.holesPlayed++;
-            const holeHio = isExactMatch(g.value, hole);
-            const holeOb = !holeHio && g.value > hole.target;
-            st.accuracySum += computeHoleAccuracy(g.value, hole, holeOb, holeHio);
+            const holeHio = !isOb && isExactMatch(g.value, hole);
+            st.accuracySum += computeHoleAccuracy(g.value, hole, isOb, holeHio);
           }
           if (isOb) st.obs++;
           if (isHio) st.hios++;
 
           let pts = 0;
-          if (res.pointsByUid && typeof res.pointsByUid[p.uid] === 'number') {
-            pts = res.pointsByUid[p.uid];
-          } else if (isWinner) {
-            pts = 3 + (isHio && hioBonus ? 1 : 0);
-          } else if (isSecond) {
-            pts = 2 + (isHio && hioBonus ? 1 : 0);
-          } else if (isThird) {
-            pts = 1 + (isHio && hioBonus ? 1 : 0);
+          if (!isOb) {
+            if (res.pointsByUid && typeof res.pointsByUid[p.uid] === 'number') {
+              pts = res.pointsByUid[p.uid];
+            } else if (isWinner) {
+              pts = 3 + (isHio && hioBonus ? 1 : 0);
+            } else if (isSecond) {
+              pts = 2 + (isHio && hioBonus ? 1 : 0);
+            } else if (isThird) {
+              pts = 1 + (isHio && hioBonus ? 1 : 0);
+            }
           }
 
           if (isWinner) st.wins++;
@@ -3100,11 +3579,11 @@
           st.points += pts;
 
           let type = 'none';
-          if (isHio && pts > 0) type = 'hio';
+          if (isOb) type = 'ob';
+          else if (isHio && pts > 0) type = 'hio';
           else if (isWinner) type = 'win';
           else if (isSecond) type = 'second';
           else if (isThird) type = 'third';
-          else if (isOb) type = 'ob';
           else if (g && typeof g.value === 'number') type = 'under';
 
           st.cells[key] = { type, pts, guess: g ? g.value : null };
@@ -3194,18 +3673,14 @@
         const evalData = evaluateHoleGuesses(hole, guessesMap, playersMap, eligibleUids);
         const winnerSet = new Set(
           (resultObj && resultObj.winnerUids) ||
-          (evalData.status === 'single_winner' ? evalData.closestValid.map((e) => e.uid) : []) ||
-          (evalData.status === 'tie' ? evalData.closestValid.map((e) => e.uid) : [])
+          (evalData.status === 'single_winner' ? evalData.closestValid.map((e) => e.uid) : [])
         );
 
         const maxUnder = Math.max(
           1e-6,
           ...evalData.valid.filter((e) => !e.hio).map((e) => e.absDiff)
         );
-        const maxOver = Math.max(
-          1e-6,
-          ...evalData.over.map((e) => e.absDiff)
-        );
+        const obCount = evalData.over.length;
 
         const plotted = evalData.ranked.map((entry, idx) => {
           let x, y;
@@ -3213,7 +3688,7 @@
             const hioList = evalData.valid.filter((e) => e.hio);
             const hIdx = hioList.findIndex((e) => e.uid === entry.uid);
             const angle = (hIdx / Math.max(1, hioList.length)) * Math.PI * 2;
-            const rad = hioList.length > 1 ? 13 : 0;
+            const rad = hioList.length > 1 ? 14 : 0;
             x = pinX + Math.cos(angle) * rad;
             y = pinY + Math.sin(angle) * rad;
           } else if (!entry.ob) {
@@ -3222,34 +3697,51 @@
             x = pinX - distPx;
             const underList = evalData.valid.filter((e) => !e.hio);
             const uIdx = underList.findIndex((e) => e.uid === entry.uid);
-            const spread = [0, -54, 54, -96, 96, -28, 28, -76, 76, -112, 112];
-            y = pinY + (spread[uIdx % spread.length] || ((uIdx % 2 ? 1 : -1) * 62));
+            const spread = [0, -58, 58, -104, 104, -30, 30, -82, 82, -118, 118];
+            y = pinY + (spread[uIdx % spread.length] || ((uIdx % 2 ? 1 : -1) * 64));
           } else {
-            const norm = Math.min(1, entry.absDiff / maxOver);
-            const distPx = 46 + Math.pow(norm, 0.58) * 116;
-            x = obLineX + distPx;
+            // Stagger OB shots cleanly across two columns and evenly across vertical space
+            // so OB nameplates never stack on top of each other (even on TV / 4+ OB shots).
             const oIdx = evalData.over.findIndex((e) => e.uid === entry.uid);
-            const spread = [0, -58, 58, -100, 100, -32, 32, -80, 80];
-            y = pinY + (spread[oIdx % spread.length] || ((oIdx % 2 ? 1 : -1) * 66));
+            const useTwoCols = obCount >= 3;
+            const col = useTwoCols ? (oIdx % 2) : 0;
+            const row = useTwoCols ? Math.floor(oIdx / 2) : oIdx;
+            const rowsInCol = useTwoCols
+              ? Math.ceil((obCount - col) / 2)
+              : obCount;
+            x = useTwoCols ? (col === 0 ? 736 : 842) : 784;
+            if (rowsInCol <= 1) {
+              y = useTwoCols ? (col === 0 ? 156 : 216) : 178;
+            } else {
+              const yMin = 76;
+              const yMax = 282;
+              const step = Math.min(82, (yMax - yMin) / (rowsInCol - 1));
+              const totalH = step * (rowsInCol - 1);
+              const startY = 179 - totalH / 2 + (useTwoCols && col === 1 ? 18 : 0);
+              y = Math.max(68, Math.min(286, startY + row * step));
+            }
           }
-          return { ...entry, x, y, rankIdx: idx, isWinner: winnerSet.has(entry.uid) };
+          // OB balls are never marked as winners
+          return { ...entry, x, y, rankIdx: idx, isWinner: !entry.ob && winnerSet.has(entry.uid) };
         });
 
-        for (let pass = 0; pass < 4; pass++) {
-          for (let i = 0; i < plotted.length; i++) {
-            for (let j = i + 1; j < plotted.length; j++) {
-              const a = plotted[i];
-              const b = plotted[j];
+        // De-overlap valid balls on the green/fairway (OB balls already have guaranteed non-overlapping slots)
+        const validPlotted = plotted.filter((p) => !p.ob);
+        for (let pass = 0; pass < 8; pass++) {
+          for (let i = 0; i < validPlotted.length; i++) {
+            for (let j = i + 1; j < validPlotted.length; j++) {
+              const a = validPlotted[i];
+              const b = validPlotted[j];
               if (a.hio && b.hio) continue;
               const dx = Math.abs(a.x - b.x);
               const dy = Math.abs(a.y - b.y);
-              if (dx < 104 && dy < 48) {
-                const push = (50 - dy) / 2;
+              if (dx < 116 && dy < 60) {
+                const push = (62 - dy) / 2;
                 if (a.y <= b.y) {
                   a.y = Math.max(66, a.y - push);
-                  b.y = Math.min(286, b.y + push);
+                  b.y = Math.min(284, b.y + push);
                 } else {
-                  a.y = Math.min(286, a.y + push);
+                  a.y = Math.min(284, a.y + push);
                   b.y = Math.max(66, b.y - push);
                 }
               }
@@ -3258,7 +3750,7 @@
         }
 
         // Dotted sightline from winning ball(s) to the pin
-        plotted.filter((p) => p.isWinner && !p.hio).forEach((p) => {
+        plotted.filter((p) => p.isWinner && !p.hio && !p.ob).forEach((p) => {
           const midX = (p.x + pinX) / 2;
           const midY = (p.y + pinY) / 2 - 12;
           ballsMarkup += `
@@ -3272,10 +3764,23 @@
         // Draw each golf ball + crisp high-legibility nameplate
         plotted.forEach((p) => {
           const selected = state.selectedBallUid === p.uid;
-          const shortName = p.name.length > 10 ? p.name.slice(0, 9) + '…' : p.name;
+          const maxNameLen = p.ob && obCount >= 3 ? 8 : 10;
+          const shortName = p.name.length > maxNameLen ? p.name.slice(0, maxNameLen - 1) + '…' : p.name;
           const valLabel = formatValueForHole(p.value, hole);
-          const pillW = Math.max(92, Math.min(150, Math.max(shortName.length, valLabel.length + (p.ob ? 5 : 0)) * 8.4 + 24));
-          const labelY = p.y > 262 ? -52 : 16;
+          const maxPillW = p.ob && obCount >= 3 ? 102 : 148;
+          const minPillW = p.ob && obCount >= 3 ? 82 : 92;
+          const pillW = Math.max(minPillW, Math.min(maxPillW, Math.max(shortName.length, valLabel.length + (p.ob ? 4 : 0)) * 7.8 + 20));
+          // Keep nameplate inside SVG bounds horizontally
+          let pillOffsetX = 0;
+          if (p.ob) {
+            const leftEdge = p.x - pillW / 2;
+            const rightEdge = p.x + pillW / 2;
+            if (leftEdge < obLineX + 6) pillOffsetX = (obLineX + 6) - leftEdge;
+            else if (rightEdge > 896) pillOffsetX = 896 - rightEdge;
+          } else {
+            if (p.x - pillW / 2 < 6) pillOffsetX = 6 - (p.x - pillW / 2);
+          }
+          const labelY = p.y > 260 ? -52 : 15;
           const strokeCol = p.hio ? '#D4AF37' : p.ob ? '#C81E32' : p.isWinner ? '#D4AF37' : '#0B3B24';
           const tagBg = p.hio ? '#D4AF37' : p.ob ? '#9B1525' : p.isWinner ? '#072818' : 'rgba(7, 40, 24, 0.92)';
           const tagInk = p.hio ? '#072818' : '#FAF7F0';
@@ -3292,10 +3797,10 @@
               <circle cx="-3.2" cy="-3.2" r="2.6" fill="#FFFFFF" opacity="0.9"/>
               ${p.ob ? `<text x="0" y="4" text-anchor="middle" fill="#C81E32" font-size="8.5" font-weight="800" font-family="JetBrains Mono, monospace">OB</text>` : ''}
               ${p.hio ? `<text x="0" y="4" text-anchor="middle" fill="#8C6D0B" font-size="10.5" font-weight="800">★</text>` : ''}
-              <g transform="translate(0, ${labelY})">
-                <rect x="${(-pillW / 2).toFixed(1)}" y="0" width="${pillW.toFixed(1)}" height="38" rx="6" fill="${tagBg}" stroke="${tagBorder}" stroke-width="1.2"/>
-                <text x="0" y="15.5" text-anchor="middle" fill="${tagInk}" font-size="12.5" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">${escapeHtml(shortName)}</text>
-                <text x="0" y="31.5" text-anchor="middle" fill="${p.hio ? '#072818' : p.ob ? '#FFD2D8' : '#D4AF37'}" font-size="12" font-weight="700" font-family="JetBrains Mono, monospace">${escapeHtml(valLabel)}${p.ob ? ' · OB' : ''}</text>
+              <g transform="translate(${pillOffsetX.toFixed(1)}, ${labelY})">
+                <rect x="${(-pillW / 2).toFixed(1)}" y="0" width="${pillW.toFixed(1)}" height="36" rx="6" fill="${tagBg}" stroke="${tagBorder}" stroke-width="1.2"/>
+                <text x="0" y="14.5" text-anchor="middle" fill="${tagInk}" font-size="${p.ob && obCount >= 3 ? '11.5' : '12.5'}" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">${escapeHtml(shortName)}</text>
+                <text x="0" y="30" text-anchor="middle" fill="${p.hio ? '#072818' : p.ob ? '#FFD2D8' : '#D4AF37'}" font-size="${p.ob && obCount >= 3 ? '11' : '12'}" font-weight="700" font-family="JetBrains Mono, monospace">${escapeHtml(valLabel)}${p.ob ? ' · OB' : ''}</text>
               </g>
             </g>`;
         });
@@ -3378,10 +3883,13 @@
        8. GAME ACTIONS (Host & Player Commands)
     ======================================================================== */
     async function createHostedRoom(hostName, isPassAndPlay) {
+      state.formFeedback = null;
       Transport.setLocalOverride(!!isPassAndPlay);
       const cleanName = (hostName || '').trim().slice(0, 28) || 'Host';
-      localStorage.setItem('kitschmas_player_name', cleanName);
-      state.savedName = cleanName;
+      if (!isPassAndPlay) {
+        localStorage.setItem('kitschmas_player_name', cleanName);
+        state.savedName = cleanName;
+      }
 
       const uid = await Transport.getUid();
       state.uid = uid;
@@ -3395,8 +3903,12 @@
       const players = {};
       if (isPassAndPlay) {
         const names = state.passPlayRoster.map((n) => n.trim()).filter(Boolean);
-        const roster = names.length ? names : ['Player 1', 'Player 2'];
-        roster.forEach((n, idx) => {
+        if (names.length < 1) {
+          state.formFeedback = { type: 'error', text: 'Add at least one golfer above to start Pass & Play.' };
+          render();
+          return;
+        }
+        names.forEach((n, idx) => {
           const puid = 'pp_' + (idx + 1) + '_' + Math.random().toString(36).slice(2, 6);
           players[puid] = {
             uid: puid,
@@ -3445,63 +3957,198 @@
 
       await Transport.createRoom(code, initialRoom);
       state.roomCode = code;
+      state.joinedAsRole = 'host';
       state.isHost = true;
+      state.connStatus = 'connected';
+      state.connMessage = '';
       state.activeTab = 'play';
+      saveTabSession(code, 'host', cleanName, !!isPassAndPlay);
+      startTabHeartbeatLoop();
       await Transport.subscribe(code, onRoomSnapshot);
       if (!isPassAndPlay) {
-        await Transport.registerPresence(code, uid);
+        await Transport.registerPresence(code, uid, handleConnectionChange);
       }
       SoundFX.lockIn();
-      showToast(isPassAndPlay ? `Pass-and-Play tournament ready (${code})` : `Room ${code} opened`);
+      showToast(isPassAndPlay ? 'Pass & Play game ready' : `Room ${code} opened`);
     }
 
-    async function joinExistingRoom(codeInput, playerName) {
+    async function joinExistingRoom(codeInput, playerName, opts) {
+      const options = opts || {};
+      state.formFeedback = null;
       Transport.setLocalOverride(false);
       const code = (codeInput || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 4);
       const cleanName = (playerName || '').trim().slice(0, 28);
       if (code.length !== 4) {
+        state.formFeedback = { type: 'error', text: 'Enter a 4-letter room code.' };
         showToast('Enter a 4-letter room code.', true);
-        return;
+        render();
+        return false;
       }
-      if (!cleanName) {
-        showToast('Enter your name to join the tournament.', true);
-        return;
-      }
-
-      localStorage.setItem('kitschmas_player_name', cleanName);
-      state.savedName = cleanName;
-
-      const exists = await Transport.roomExists(code);
-      if (!exists) {
-        showToast(`Room ${code} not found. Check the code or mode.`, true);
-        return;
+      const existingRoom = await Transport.fetchRoom(code);
+      if (!existingRoom || !existingRoom.meta) {
+        state.formFeedback = { type: 'error', text: `Room ${code} was not found. Double-check the 4-letter code.` };
+        showToast(`Room ${code} not found.`, true);
+        render();
+        return false;
       }
 
       const uid = await Transport.getUid();
+      const isRoomHost = existingRoom.meta.hostUid === uid;
+      const existingPlayer = existingRoom.players && existingRoom.players[uid];
+      const otherTab = findOtherTabUsingUid(code, uid);
+
+      // Guard #11: Prevent another tab in the same browser sharing the same UID from overwriting host/guest
+      if (otherTab) {
+        const who = (existingPlayer && existingPlayer.name) || existingRoom.meta.hostName || 'another player';
+        state.formFeedback = {
+          type: 'error',
+          text: `This browser is already in Room ${code} as "${who}" in another tab. Open a private/incognito window or another device to join as a separate golfer.`
+        };
+        render();
+        return false;
+      }
+
+      // Guard #12: Host returning after refresh or manually typing their room code
+      if (isRoomHost) {
+        const hostDisplayName = (existingPlayer && existingPlayer.name) || existingRoom.meta.hostName || cleanName || 'Host';
+        state.uid = uid;
+        state.roomCode = code;
+        state.joinedAsRole = 'host';
+        state.isHost = true;
+        state.connStatus = 'connected';
+        state.connMessage = '';
+        state.activeTab = 'play';
+        saveTabSession(code, 'host', hostDisplayName, !!existingRoom.meta.isPassAndPlay);
+        startTabHeartbeatLoop();
+        await Transport.subscribe(code, onRoomSnapshot);
+        if (existingPlayer) {
+          await Transport.updatePath('players/' + uid, { connected: true, isHost: true });
+        }
+        await Transport.registerPresence(code, uid, handleConnectionChange);
+        SoundFX.lockIn();
+        showToast(`Returned to Room ${code} as Host`);
+        return true;
+      }
+
+      if (!cleanName && !existingPlayer && !options.allowHostRejoinWithoutName) {
+        state.formFeedback = { type: 'error', text: 'Enter your name to join the room.' };
+        showToast('Enter your name to join the room.', true);
+        render();
+        return false;
+      }
+
+      // Guest join or guest rejoin after refresh
+      const finalName = cleanName || (existingPlayer && existingPlayer.name) || 'Guest';
+      localStorage.setItem('kitschmas_player_name', finalName);
+      state.savedName = finalName;
       state.uid = uid;
       state.roomCode = code;
+      state.joinedAsRole = 'guest';
+      state.isHost = false;
+      state.connStatus = 'connected';
+      state.connMessage = '';
       state.activeTab = 'play';
+      saveTabSession(code, 'guest', finalName, false);
+      startTabHeartbeatLoop();
 
       await Transport.subscribe(code, onRoomSnapshot);
       await Transport.writePath('players/' + uid, {
         uid,
-        name: cleanName,
+        name: finalName,
         isHost: false,
         connected: true,
-        joinedAt: Date.now()
+        joinedAt: (existingPlayer && existingPlayer.joinedAt) || Date.now()
       });
-      await Transport.registerPresence(code, uid);
+      await Transport.registerPresence(code, uid, handleConnectionChange);
       SoundFX.lockIn();
-      showToast(`Joined room ${code}`);
+      showToast(existingPlayer ? `Rejoined Room ${code}` : `Joined Room ${code}`);
+      return true;
+    }
+
+    async function attemptReconnect() {
+      if (!state.roomCode || !state.room) return;
+      const code = state.roomCode;
+      const role = state.joinedAsRole || (state.isHost ? 'host' : 'guest');
+      const name = state.savedName || (state.room.players && state.room.players[state.uid] && state.room.players[state.uid].name) || 'Player';
+      state.connStatus = 'reconnecting';
+      state.connMessage = 'Reconnecting…';
+      render();
+      try {
+        const uid = await Transport.getUid();
+        state.uid = uid;
+        const fresh = await Transport.fetchRoom(code);
+        if (!fresh || !fresh.meta) {
+          state.connStatus = 'disconnected';
+          state.connMessage = `Room ${code} is no longer available.`;
+          render();
+          return;
+        }
+        if (role === 'guest') {
+          await Transport.writePath('players/' + uid, {
+            uid,
+            name,
+            isHost: false,
+            connected: true,
+            joinedAt: (fresh.players && fresh.players[uid] && fresh.players[uid].joinedAt) || Date.now()
+          });
+        } else if (fresh.players && fresh.players[uid]) {
+          await Transport.updatePath('players/' + uid, { connected: true });
+        }
+        await Transport.registerPresence(code, uid, handleConnectionChange);
+        clearReconnectWatchdog();
+        state.connStatus = 'connected';
+        state.connMessage = '';
+        showToast(`Reconnected to Room ${code}`);
+        render();
+      } catch (err) {
+        state.connStatus = 'disconnected';
+        state.connMessage = (err && err.message) || `Could not reconnect to Room ${code}.`;
+        render();
+      }
+    }
+
+    async function restoreSavedSession() {
+      const saved = readTabSession();
+      if (!saved || !saved.code) return;
+      if (state.prefillRoom && state.prefillRoom !== saved.code) return;
+      try {
+        if (saved.isPassAndPlay) {
+          Transport.setLocalOverride(true);
+          const localRoom = await Transport.fetchRoom(saved.code);
+          if (!localRoom || !localRoom.meta) {
+            clearTabSession();
+            Transport.setLocalOverride(false);
+            return;
+          }
+          state.uid = localRoom.meta.hostUid;
+          state.roomCode = saved.code;
+          state.joinedAsRole = 'host';
+          state.isHost = true;
+          state.activeTab = 'play';
+          startTabHeartbeatLoop();
+          await Transport.subscribe(saved.code, onRoomSnapshot);
+          return;
+        }
+        await joinExistingRoom(saved.code, saved.name || '', { allowHostRejoinWithoutName: true });
+      } catch {
+        // Leave user cleanly on landing if restore fails
+      }
     }
 
     function leaveRoom() {
       Transport.unsubscribe();
       Transport.setLocalOverride(false);
       clearTimerLoop();
+      clearReconnectWatchdog();
+      stopTabHeartbeatLoop();
+      clearTabSession();
       state.roomCode = null;
       state.room = null;
       state.isHost = false;
+      state.joinedAsRole = null;
+      state.connStatus = 'connected';
+      state.connMessage = '';
+      state.formFeedback = null;
       state.selectedBallUid = null;
       state.passPlayActiveUid = null;
       state.draftGuess = '';
@@ -3520,7 +4167,23 @@
       const prevPhase = state.room && state.room.state ? state.room.state.phase : null;
       const prevHole = state.room && state.room.state ? state.room.state.holeIndex : null;
       state.room = room;
-      state.isHost = !!(room.meta && (room.meta.hostUid === state.uid || room.meta.isPassAndPlay));
+      state.isHost = !!(room.meta && (room.meta.isPassAndPlay || (room.meta.hostUid === state.uid && state.joinedAsRole !== 'guest')));
+
+      // Detect if a guest was removed or disconnected in Firebase
+      if (!room.meta.isPassAndPlay && state.uid) {
+        const me = room.players && room.players[state.uid];
+        if (!me && !state.isHost) {
+          clearReconnectWatchdog();
+          state.connStatus = 'removed';
+          state.connMessage = 'You are no longer on this room’s roster. Tap Reconnect to rejoin or Leave Room.';
+        } else if (me && me.connected === false && state.connStatus === 'connected') {
+          handleConnectionChange(false);
+        } else if (me && me.connected === true && state.connStatus !== 'connected') {
+          clearReconnectWatchdog();
+          state.connStatus = 'connected';
+          state.connMessage = '';
+        }
+      }
 
       const curPhase = room.state ? room.state.phase : 'guessing';
       const curHole = room.state ? room.state.holeIndex : 0;
@@ -3690,11 +4353,13 @@
       // Auto-record clean single winner (+ 2nd & 3rd place podium)
       if (evalData.status === 'single_winner') {
         const winner = evalData.closestValid[0];
+        const tbObUids = isTb ? evalData.over.map((e) => e.uid) : [];
         const podium = computeHolePodium(mainEval, {
           outcomeType: isTb ? 'tiebreaker' : 'standard',
           hioBonus,
+          tbEval: isTb ? evalData : null,
+          tbEligibleUids: isTb && activeTb ? activeTb.tiedUids : [],
           overrideFirstUids: isTb ? [winner.uid] : null,
-          tbRunnerUpUids: isTb && activeTb ? activeTb.tiedUids.filter((u) => u !== winner.uid) : null,
           extraHioUids: isTb ? evalData.hioUids : []
         });
         await Transport.writePath('results/' + mainHoleKey, {
@@ -3703,7 +4368,9 @@
           thirdUids: podium.thirdUids,
           pointsByUid: podium.pointsByUid,
           hioUids: podium.hioUids,
-          obUids: mainEval.over.map((e) => e.uid),
+          obUids: Array.from(new Set([...mainEval.over.map((e) => e.uid), ...tbObUids])),
+          closestOverUids: podium.closestOverUids,
+          carriedOverUids: podium.carriedOverUids,
           outcomeType: isTb ? 'tiebreaker' : 'standard',
           resolvedAt: Date.now()
         });
@@ -3726,21 +4393,32 @@
     async function hostResolveNobodyWins() {
       if (!state.isHost || !state.room) return;
       const holeIdx = state.room.state.holeIndex || 0;
+      const isTb = state.room.state.phase === 'tiebreaker_revealed';
+      const activeTb = isTb ? state.room.state.activeTiebreaker : null;
       const mainHoleKey = 'h' + (holeIdx + 1);
       const mainGuesses = (state.room.guesses && state.room.guesses[mainHoleKey]) || {};
       const mainEval = evaluateHoleGuesses(HOLES[holeIdx], mainGuesses, state.room.players || {}, getPlayingPlayers(state.room).map((p) => p.uid));
+      let tbObUids = [];
+      if (isTb && activeTb) {
+        const tbKey = getHoleKey(holeIdx, activeTb);
+        const tbGuesses = (state.room.guesses && state.room.guesses[tbKey]) || {};
+        const tbEval = evaluateHoleGuesses(getActiveQuestion(state.room), tbGuesses, state.room.players || {}, activeTb.tiedUids);
+        tbObUids = tbEval.over.map((e) => e.uid);
+      }
 
       await Transport.writePath('results/' + mainHoleKey, {
         winnerUids: [],
         secondUids: [],
         thirdUids: [],
         pointsByUid: {},
-        hioUids: mainEval.hioUids,
-        obUids: mainEval.over.map((e) => e.uid),
+        hioUids: [],
+        obUids: Array.from(new Set([...mainEval.over.map((e) => e.uid), ...tbObUids])),
+        closestOverUids: [],
+        carriedOverUids: [],
         outcomeType: 'all_ob_none',
         resolvedAt: Date.now()
       });
-      showToast('Hole recorded: Nobody wins this hole.');
+      showToast('Hole recorded: Nobody Wins (0 pts).');
     }
 
     async function hostResolveClosestOverall() {
@@ -3762,14 +4440,15 @@
       const mainGuesses = (state.room.guesses && state.room.guesses[mainHoleKey]) || {};
       const mainEval = evaluateHoleGuesses(HOLES[holeIdx], mainGuesses, state.room.players || {}, getPlayingPlayers(state.room).map((p) => p.uid));
       const hioBonus = state.room.meta && state.room.meta.settings ? !!state.room.meta.settings.hioBonus : true;
+      const tbObUids = isTb ? evalData.over.map((e) => e.uid) : [];
 
-      const winners = evalData.closestOver.map((e) => e.uid);
+      // OB shots NEVER score points or take podium spots, including in Closest Overall and Sudden-Death
       const podium = isTb && activeTb
         ? computeHolePodium(mainEval, {
           outcomeType: 'tiebreaker',
           hioBonus,
-          overrideFirstUids: winners,
-          tbRunnerUpUids: activeTb.tiedUids.filter((u) => !winners.includes(u))
+          tbEval: evalData,
+          tbEligibleUids: activeTb.tiedUids
         })
         : computeHolePodium(mainEval, { outcomeType: 'all_ob_closest', hioBonus });
 
@@ -3779,12 +4458,14 @@
         thirdUids: podium.thirdUids,
         pointsByUid: podium.pointsByUid,
         hioUids: podium.hioUids,
-        obUids: mainEval.over.map((e) => e.uid),
+        obUids: Array.from(new Set([...mainEval.over.map((e) => e.uid), ...tbObUids])),
+        closestOverUids: podium.closestOverUids,
+        carriedOverUids: podium.carriedOverUids,
         outcomeType: isTb ? 'tiebreaker' : 'all_ob_closest',
         resolvedAt: Date.now()
       });
       SoundFX.reveal();
-      showToast(winners.length === 1 ? 'Closest overall podium awarded (3/2/1)!' : 'Tied closest overall share 1st place!');
+      showToast('Closest Overall recorded — OB shots score 0 pts.');
     }
 
     async function hostResolveShareWin(tiedUids) {
@@ -3797,12 +4478,23 @@
       const isTb = state.room.state.phase === 'tiebreaker_revealed';
       const activeTb = isTb ? state.room.state.activeTiebreaker : null;
 
+      let tbEval = null;
+      let tbObUids = [];
+      if (isTb && activeTb) {
+        const tbKey = getHoleKey(holeIdx, activeTb);
+        const tbGuesses = (state.room.guesses && state.room.guesses[tbKey]) || {};
+        tbEval = evaluateHoleGuesses(getActiveQuestion(state.room), tbGuesses, state.room.players || {}, activeTb.tiedUids);
+        tbObUids = tbEval.over.map((e) => e.uid);
+      }
+
       const podium = isTb && activeTb
         ? computeHolePodium(mainEval, {
           outcomeType: 'tiebreaker',
           hioBonus,
+          tbEval,
+          tbEligibleUids: activeTb.tiedUids,
           overrideFirstUids: tiedUids,
-          tbRunnerUpUids: activeTb.tiedUids.filter((u) => !tiedUids.includes(u))
+          extraHioUids: tbEval ? tbEval.hioUids : []
         })
         : computeHolePodium(mainEval, { outcomeType: 'shared_tie', hioBonus });
 
@@ -3812,12 +4504,14 @@
         thirdUids: podium.thirdUids,
         pointsByUid: podium.pointsByUid,
         hioUids: podium.hioUids,
-        obUids: mainEval.over.map((e) => e.uid),
-        outcomeType: 'shared_tie',
+        obUids: Array.from(new Set([...mainEval.over.map((e) => e.uid), ...tbObUids])),
+        closestOverUids: podium.closestOverUids,
+        carriedOverUids: podium.carriedOverUids,
+        outcomeType: isTb ? 'tiebreaker' : 'shared_tie',
         resolvedAt: Date.now()
       });
       SoundFX.reveal();
-      showToast('1st place shared — full hole podium awarded!');
+      showToast('Share the Win recorded!');
     }
 
     async function hostStartTiebreaker(tiedUids) {
@@ -3854,6 +4548,7 @@
       const existingRes = state.room.results && state.room.results['h' + (safeIdx + 1)];
       const timerSec = (state.room.meta.settings && state.room.meta.settings.timerSec) || 0;
 
+      state.activeTab = 'play';
       state.lastRevealedKey = existingRes ? ('h' + (safeIdx + 1)) : null;
       await Transport.updatePath('meta', { status: 'playing' });
       await Transport.writePath('state', {
@@ -3862,7 +4557,6 @@
         timerEndsAt: (!existingRes && timerSec > 0) ? Date.now() + timerSec * 1000 : null,
         activeTiebreaker: null
       });
-      state.activeTab = 'play';
     }
 
     async function hostToggleTimer() {
@@ -3894,7 +4588,7 @@
       await Transport.writePath('guesses', null);
       await Transport.writePath('results', null);
       await Transport.writePath('whiteElephant', null);
-      showToast('Scorecard cleared — back in the Clubhouse Lobby.');
+      showToast('Scorecard cleared — back in the Room Lobby.');
     }
 
     /* ========================================================================
@@ -3912,11 +4606,18 @@
     }
 
     function renderLanding() {
-      const modeLabel = NET_MODE === 'firebase'
-        ? 'Firebase Live Cloud'
-        : NET_MODE === 'local_tabs'
-          ? 'Local Multi-Tab Sync (?net=local)'
-          : 'Offline / Pass-and-Play';
+      const isPassPlayTab = state.entryMode === 'passplay';
+      const modeLabel = isPassPlayTab
+        ? 'Pass & Play (This Device)'
+        : NET_MODE === 'firebase'
+          ? 'Live Cloud Room'
+          : NET_MODE === 'local_tabs'
+            ? 'Local Multi-Tab Sync (?net=local)'
+            : 'Offline / Pass & Play';
+
+      const feedbackHtml = state.formFeedback
+        ? `<div class="form-feedback ${state.formFeedback.type === 'info' ? 'info' : ''}" role="alert">${escapeHtml(state.formFeedback.text)}</div>`
+        : '';
 
       let formBody = '';
       if (state.entryMode === 'host') {
@@ -3924,13 +4625,14 @@
           <div class="form-stack">
             <div>
               <label class="field-label" for="hostNameInput">Host Name</label>
-              <input id="hostNameInput" class="input" type="text" maxlength="28" placeholder="e.g., Clark" value="${escapeHtml(state.savedName)}" autocomplete="name"/>
+              <input id="hostNameInput" class="input" type="text" maxlength="28" placeholder="Your name" value="${escapeHtml(state.savedName)}" autocomplete="name"/>
             </div>
             <button type="button" class="btn btn-primary btn-lg" id="btnCreateRoom" style="width:100%;">
-              Create Clubhouse Room
+              Host Room
             </button>
+            ${feedbackHtml}
             <p style="margin:0;font-size:0.84rem;color:var(--muted);">
-              Opens a 4-letter room code with a scannable QR code and TV / Projector display toggle.
+              Opens a 4-letter Room Code with a scannable QR code and TV / Projector display toggle.
             </p>
           </div>
         `;
@@ -3939,15 +4641,16 @@
           <div class="form-stack">
             <div>
               <label class="field-label" for="joinCodeInput">4-Letter Room Code</label>
-              <input id="joinCodeInput" class="input input-code" type="text" maxlength="4" placeholder="NOEL" value="${escapeHtml(state.prefillRoom)}" autocomplete="off" spellcheck="false"/>
+              <input id="joinCodeInput" class="input input-code" type="text" maxlength="4" placeholder="XXXX" value="${escapeHtml(state.prefillRoom)}" autocomplete="off" spellcheck="false"/>
             </div>
             <div>
               <label class="field-label" for="joinNameInput">Your Name</label>
-              <input id="joinNameInput" class="input" type="text" maxlength="28" placeholder="e.g., Cousin Eddie" value="${escapeHtml(state.savedName)}" autocomplete="name"/>
+              <input id="joinNameInput" class="input" type="text" maxlength="28" placeholder="Your name" value="${escapeHtml(state.savedName)}" autocomplete="name"/>
             </div>
             <button type="button" class="btn btn-primary btn-lg" id="btnJoinRoom" style="width:100%;">
-              Join Tournament
+              Join Room
             </button>
+            ${feedbackHtml}
           </div>
         `;
       } else {
@@ -3963,21 +4666,28 @@
             <div>
               <label class="field-label" for="ppNewPlayerInput">Players on This Device (${state.passPlayRoster.length})</label>
               <div style="display:flex;gap:8px;">
-                <input id="ppNewPlayerInput" class="input" type="text" maxlength="28" placeholder="Add player name..." />
+                <input id="ppNewPlayerInput" class="input" type="text" maxlength="28" placeholder="Enter golfer name" />
                 <button type="button" class="btn btn-outline" id="btnAddPPPlayer">Add</button>
               </div>
             </div>
-            <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">
-              ${chips}
-            </div>
+            ${state.passPlayRoster.length > 0 ? `
+              <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">
+                ${chips}
+              </div>
+            ` : `
+              <p style="margin:0;font-size:0.85rem;color:var(--muted);">
+                No golfers added yet. Add each player above to start Pass &amp; Play on this device.
+              </p>
+            `}
             <button type="button" class="btn btn-primary btn-lg" id="btnStartPassPlay" style="width:100%;">
-              Launch Pass-and-Play Clubhouse
+              Start Pass &amp; Play
             </button>
+            ${feedbackHtml}
           </div>
         `;
       }
 
-      const googleAuthHtml = NET_MODE === 'firebase'
+      const googleAuthHtml = (NET_MODE === 'firebase' && !isPassPlayTab)
         ? (state.authUser
           ? `
             <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:16px;margin-top:16px;border-top:1px solid var(--border);font-size:0.86rem;">
@@ -4002,11 +4712,13 @@
           `)
         : '';
 
-      const netSwitchHtml = NET_MODE === 'offline'
-        ? `Firebase is not configured in <span class="mono">config.js</span>, so Offline / Pass-and-Play is ready out of the box. Want to test phone + TV multiplayer across browser tabs? <a href="?net=local">Switch to Local Multi-Tab Mode</a>.`
-        : NET_MODE === 'local_tabs'
-          ? `Running in <strong>Local Multi-Tab Simulation</strong> (<span class="mono">?net=local</span>). Host in one tab and join in another tab on this browser to test live sync. <a href="${escapeHtml(window.location.pathname)}">Return to default mode</a>.`
-          : `Connected to <strong>Firebase Realtime Database</strong> with Google &amp; Anonymous Auth. Guests can join from any phone using the 4-letter room code.`;
+      const netSwitchHtml = isPassPlayTab
+        ? `<strong>Pass &amp; Play runs locally on this device</strong> — no room code or internet connection needed. Switch to <strong>Host Room</strong> or <strong>Join Room</strong> to play across phones.`
+        : NET_MODE === 'offline'
+          ? `Firebase is not configured in <span class="mono">config.js</span>, so Pass &amp; Play is ready out of the box. Want to test phone + TV multiplayer across browser tabs? <a href="?net=local">Switch to Local Multi-Tab Mode</a>.`
+          : NET_MODE === 'local_tabs'
+            ? `Running in <strong>Local Multi-Tab Simulation</strong> (<span class="mono">?net=local</span>). Host in one tab and join in another tab on this browser to test live sync. <a href="${escapeHtml(window.location.pathname)}">Return to default mode</a>.`
+            : `Connected to <strong>Firebase Realtime Database</strong> with Google &amp; Anonymous Auth. Guests can join from any phone using the 4-letter Room Code.`;
 
       return `
         <section class="hero-grid">
@@ -4021,32 +4733,32 @@
               </div>
               <h1 class="hero-title">Kitschmas:<br/><em>Closest to the Pin</em></h1>
               <p class="hero-desc">
-                Christmas movie trivia played like Sunday afternoon at Augusta. Lock in your number without going over, watch every shot land on the putting green, and chase Hole-in-One glory for White Elephant bragging rights.
+                Christmas movie trivia played like Sunday afternoon at Augusta. Lock in your number at or below the answer, watch every shot land on the putting green, and chase Hole-in-One glory for White Elephant draft order.
               </p>
             </div>
             <div class="hero-facts">
               <div>
                 <div class="hero-fact-num">3 · 2 · 1 Pts</div>
-                <div class="hero-fact-label">Top 3 closest per hole score (+1 for ★ Hole-in-One)</div>
+                <div class="hero-fact-label">Top 3 closest guesses at or below the answer score (+1 for ★ Hole-in-One)</div>
               </div>
               <div>
                 <div class="hero-fact-num">Top 10 Picks</div>
-                <div class="hero-fact-label">Top 10 finishers draft first in White Elephant</div>
+                <div class="hero-fact-label">Top 10 finishers draft first in the White Elephant gift exchange</div>
               </div>
               <div>
-                <div class="hero-fact-num">Pin Acc %</div>
-                <div class="hero-fact-label">Automatic tiebreaker cascade separates every rank</div>
+                <div class="hero-fact-num">Pin Accuracy %</div>
+                <div class="hero-fact-label">Average closeness across all holes — breaks ties (OB counts as 0%)</div>
               </div>
             </div>
           </div>
 
           <div class="surface entry-panel">
             <div>
-              <h2 style="font-size:1.45rem;color:var(--masters);margin-bottom:14px;">Step onto the First Tee</h2>
+              <h2 style="font-size:1.45rem;color:var(--masters);margin-bottom:14px;">Join or Host a Room</h2>
               <div class="segmented" role="tablist" aria-label="Entry mode">
                 <button type="button" role="tab" aria-selected="${state.entryMode === 'passplay'}" class="${state.entryMode === 'passplay' ? 'active' : ''}" data-entry="passplay">Pass &amp; Play</button>
                 <button type="button" role="tab" aria-selected="${state.entryMode === 'host'}" class="${state.entryMode === 'host' ? 'active' : ''}" data-entry="host">Host Room</button>
-                <button type="button" role="tab" aria-selected="${state.entryMode === 'join'}" class="${state.entryMode === 'join' ? 'active' : ''}" data-entry="join">Join Code</button>
+                <button type="button" role="tab" aria-selected="${state.entryMode === 'join'}" class="${state.entryMode === 'join' ? 'active' : ''}" data-entry="join">Join Room</button>
               </div>
               ${formBody}
               ${googleAuthHtml}
@@ -4064,20 +4776,41 @@
       const code = room.meta.code;
       const players = getPlayingPlayers(room);
       const statusText = room.meta.status === 'lobby'
-        ? 'Clubhouse Lobby'
+        ? 'Room Lobby'
         : room.meta.status === 'finished'
-          ? 'Tournament Complete'
+          ? 'Game Complete'
           : `Hole ${(room.state.holeIndex || 0) + 1} of ${HOLES.length}`;
+
+      let connBannerHtml = '';
+      if (!room.meta.isPassAndPlay && state.connStatus !== 'connected') {
+        const msg = state.connStatus === 'reconnecting'
+          ? `Connection interrupted — reconnecting to Room ${code}…`
+          : state.connStatus === 'removed'
+            ? (state.connMessage || `Your session in Room ${code} was disconnected or removed by the Host.`)
+            : `Could not reconnect to Room ${code}. Check your internet connection and tap Reconnect.`;
+        const actionLabel = state.connStatus === 'removed' ? 'Rejoin Room' : 'Reconnect';
+        connBannerHtml = `
+          <div class="conn-banner" role="alert">
+            <span>${escapeHtml(msg)}</span>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-crimson btn-sm" id="btnReconnectNow">${actionLabel}</button>
+              <button type="button" class="btn btn-outline btn-sm" id="btnConnLeaveRoom">Leave Room</button>
+            </div>
+          </div>
+        `;
+      }
 
       return `
         <div class="workspace-toolbar">
           <div class="meta-strip">
-            <span>Room <strong class="mono">${escapeHtml(code)}</strong></span>
+            ${room.meta.isPassAndPlay
+              ? `<span><strong>Local Game — No Code</strong></span>`
+              : `<span>Room <strong class="mono">${escapeHtml(code)}</strong></span>`}
             <span class="meta-sep" aria-hidden="true">·</span>
             <span>${escapeHtml(statusText)}</span>
             <span class="meta-sep" aria-hidden="true">·</span>
             <span>${players.length} ${players.length === 1 ? 'Golfer' : 'Golfers'}</span>
-            ${room.meta.isPassAndPlay ? '<span class="meta-sep" aria-hidden="true">·</span><span>Pass-and-Play</span>' : ''}
+            ${room.meta.isPassAndPlay ? '<span class="meta-sep" aria-hidden="true">·</span><span>Pass &amp; Play</span>' : ''}
           </div>
           <div class="toolbar-controls">
             <button type="button" class="btn btn-outline btn-sm" id="btnToggleSound">
@@ -4090,6 +4823,16 @@
             ` : ''}
           </div>
         </div>
+        ${connBannerHtml}
+      `;
+    }
+
+    function renderSwitchButton(isOn, attrs) {
+      return `
+        <button type="button" role="switch" aria-checked="${isOn ? 'true' : 'false'}" class="toggle-btn ${isOn ? 'on' : ''}" ${attrs}>
+          <span class="toggle-track" aria-hidden="true"><span class="toggle-thumb"></span></span>
+          <span>${isOn ? 'On' : 'Off'}</span>
+        </button>
       `;
     }
 
@@ -4097,6 +4840,8 @@
       const room = state.room;
       const code = room.meta.code;
       const settings = room.meta.settings || { timerSec: 0, hioBonus: true, hostPlays: true, whiteElephant: true };
+      const timerOn = (settings.timerSec || 0) > 0;
+      const timerVal = timerOn ? settings.timerSec : (state.lastTimerSec || 30);
       const joinUrl = buildJoinUrl(code);
       const qrSvg = QRCodeSVG.encode(joinUrl);
       const players = Object.values(room.players || {}).sort((a, b) => (a.joinedAt || 0) - (b.joinedAt || 0));
@@ -4106,11 +4851,15 @@
         ${renderWorkspaceToolbar()}
         <section class="lobby-grid">
           <div class="surface-clubhouse surface-pad">
-            <div style="font-size:0.84rem;color:rgba(250,247,240,0.75);">Clubhouse Room Code</div>
-            <div class="room-code-display">${escapeHtml(code)}</div>
+            <div style="font-size:0.84rem;color:rgba(250,247,240,0.75);">${room.meta.isPassAndPlay ? 'Pass &amp; Play Mode' : 'Room Code'}</div>
+            ${room.meta.isPassAndPlay ? `
+              <div class="font-display" style="font-size:clamp(1.7rem,4vw,2.35rem);font-weight:700;color:var(--gold);line-height:1.15;margin:10px 0 8px;">Local Game — No Code</div>
+            ` : `
+              <div class="room-code-display">${escapeHtml(code)}</div>
+            `}
             <p style="margin:0;color:rgba(250,247,240,0.84);font-size:0.92rem;">
               ${room.meta.isPassAndPlay
-                ? 'Pass-and-Play mode is active on this device. Add everyone below and start Hole 1 when ready.'
+                ? 'Pass &amp; Play is active on this device — no room code or internet connection needed. Add everyone below and start Hole 1 when ready.'
                 : 'Guests can open the join link or scan the QR code on their phones—no login or download required.'}
             </p>
 
@@ -4139,7 +4888,7 @@
               </div>
             ` : `
               <div style="margin-top:22px;padding-top:18px;border-top:1px solid rgba(250,247,240,0.18);font-size:0.92rem;color:var(--gold);">
-                Waiting for ${escapeHtml(room.meta.hostName || 'the Host')} to start Hole 1…
+                Waiting for ${escapeHtml(room.meta.hostName || 'the Host')} to start Hole 1.
               </div>
             `}
           </div>
@@ -4147,82 +4896,85 @@
           <div style="display:flex;flex-direction:column;gap:20px;">
             <div class="surface surface-pad">
               <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;">
-                <h2 style="font-size:1.3rem;color:var(--masters);">Tournament Roster</h2>
-                <span style="font-size:0.84rem;color:var(--muted);">${players.length} in clubhouse</span>
+                <h2 style="font-size:1.3rem;color:var(--masters);">Players in Room</h2>
+                <span style="font-size:0.84rem;color:var(--muted);">${players.length} in room</span>
               </div>
 
               ${state.isHost && room.meta.isPassAndPlay ? `
                 <div style="display:flex;gap:8px;margin-bottom:14px;">
-                  <input id="lobbyAddPlayerInput" class="input" type="text" maxlength="28" placeholder="Add another golfer..." />
+                  <input id="lobbyAddPlayerInput" class="input" type="text" maxlength="28" placeholder="Enter golfer name" />
                   <button type="button" class="btn btn-primary" id="btnLobbyAddPlayer">Add</button>
                 </div>
               ` : ''}
 
               <ul class="roster-list">
-                ${players.map((p) => `
-                  <li class="roster-item">
-                    <div class="roster-name">
-                      <span>${escapeHtml(p.name)}</span>
-                      ${p.isHost && !room.meta.isPassAndPlay ? `<span style="font-size:0.78rem;color:var(--muted);font-weight:500;">· Host${settings.hostPlays ? '' : ' (Not Playing)'}</span>` : ''}
-                      ${p.uid === state.uid && !room.meta.isPassAndPlay ? `<span style="font-size:0.78rem;color:var(--fairway);font-weight:600;">· You</span>` : ''}
-                    </div>
-                    <div style="display:flex;align-items:center;gap:10px;">
-                      <span class="roster-status ${p.connected !== false ? 'locked' : ''}">${p.connected !== false ? 'Ready' : 'Reconnecting'}</span>
-                      ${state.isHost && (room.meta.isPassAndPlay || !p.isHost) ? `
-                        <button type="button" class="btn btn-outline btn-sm" data-kick-uid="${escapeHtml(p.uid)}" style="min-height:32px;padding:4px 10px;">Remove</button>
-                      ` : ''}
-                    </div>
-                  </li>
-                `).join('')}
+                ${players.map((p) => {
+                  const statusLabel = p.connected !== false
+                    ? 'Ready'
+                    : (p.uid === state.uid && state.connStatus === 'reconnecting' ? 'Reconnecting…' : 'Offline');
+                  return `
+                    <li class="roster-item">
+                      <div class="roster-name">
+                        <span>${escapeHtml(p.name)}</span>
+                        ${p.isHost && !room.meta.isPassAndPlay ? `<span style="font-size:0.78rem;color:var(--muted);font-weight:500;">· Host${settings.hostPlays ? '' : ' (Not Playing)'}</span>` : ''}
+                        ${p.uid === state.uid && !room.meta.isPassAndPlay ? `<span style="font-size:0.78rem;color:var(--fairway);font-weight:600;">· You</span>` : ''}
+                      </div>
+                      <div style="display:flex;align-items:center;gap:10px;">
+                        <span class="roster-status ${p.connected !== false ? 'locked' : ''}">${statusLabel}</span>
+                        ${state.isHost && (room.meta.isPassAndPlay || !p.isHost) ? `
+                          <button type="button" class="btn btn-outline btn-sm" data-kick-uid="${escapeHtml(p.uid)}" style="min-height:32px;padding:4px 10px;">Remove</button>
+                        ` : ''}
+                      </div>
+                    </li>
+                  `;
+                }).join('')}
               </ul>
             </div>
 
             ${state.isHost ? `
               <div class="surface surface-pad">
-                <h2 style="font-size:1.25rem;color:var(--masters);margin-bottom:8px;">House Rules &amp; Settings</h2>
+                <h2 style="font-size:1.25rem;color:var(--masters);margin-bottom:8px;">Room Settings</h2>
                 <div class="setting-row">
                   <div>
                     <div class="setting-title">Shot Clock Timer</div>
                     <div class="setting-sub">Optional countdown once a hole opens</div>
                   </div>
-                  <select id="settingTimerSelect" class="input" style="width:auto;min-width:110px;min-height:38px;padding:6px 10px;font-size:0.86rem;">
-                    <option value="0" ${settings.timerSec === 0 ? 'selected' : ''}>Off</option>
-                    <option value="30" ${settings.timerSec === 30 ? 'selected' : ''}>30 sec</option>
-                    <option value="45" ${settings.timerSec === 45 ? 'selected' : ''}>45 sec</option>
-                    <option value="60" ${settings.timerSec === 60 ? 'selected' : ''}>60 sec</option>
-                  </select>
+                  <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">
+                    ${timerOn ? `
+                      <select id="settingTimerSelect" aria-label="Shot clock duration" class="input" style="width:auto;min-width:92px;min-height:36px;padding:4px 8px;font-size:0.84rem;">
+                        <option value="30" ${timerVal === 30 ? 'selected' : ''}>30 sec</option>
+                        <option value="45" ${timerVal === 45 ? 'selected' : ''}>45 sec</option>
+                        <option value="60" ${timerVal === 60 ? 'selected' : ''}>60 sec</option>
+                      </select>
+                    ` : ''}
+                    ${renderSwitchButton(timerOn, 'data-toggle-timer="true"')}
+                  </div>
                 </div>
 
                 <div class="setting-row">
                   <div>
-                    <div class="setting-title">Hole-in-One Bonus Point</div>
-                    <div class="setting-sub">Exact answer adds +1 bonus (4 pts total for 1st)</div>
+                    <div class="setting-title">Hole-in-One Bonus (+1 pt)</div>
+                    <div class="setting-sub">Host sets before the round: exact guess scores 4 pts instead of 3</div>
                   </div>
-                  <button type="button" class="toggle-btn ${settings.hioBonus ? 'on' : ''}" data-toggle-setting="hioBonus">
-                    ${settings.hioBonus ? '+1 Bonus' : 'Badge Only'}
-                  </button>
+                  ${renderSwitchButton(!!settings.hioBonus, 'data-toggle-setting="hioBonus"')}
                 </div>
 
                 ${!room.meta.isPassAndPlay ? `
                   <div class="setting-row">
                     <div>
-                      <div class="setting-title">Host Plays in Tournament</div>
-                      <div class="setting-sub">Turn off if hosting strictly as MC on TV</div>
+                      <div class="setting-title">Host Plays in Room</div>
+                      <div class="setting-sub">Turn off to host strictly as MC without submitting guesses</div>
                     </div>
-                    <button type="button" class="toggle-btn ${settings.hostPlays ? 'on' : ''}" data-toggle-setting="hostPlays">
-                      ${settings.hostPlays ? 'Playing' : 'MC Only'}
-                    </button>
+                    ${renderSwitchButton(!!settings.hostPlays, 'data-toggle-setting="hostPlays"')}
                   </div>
                 ` : ''}
 
                 <div class="setting-row">
                   <div>
                     <div class="setting-title">Top 10 White Elephant Draft</div>
-                    <div class="setting-sub">Show Top 10 draft order &amp; gift-pick checklist</div>
+                    <div class="setting-sub">Track Top 10 draft order and record gift picks on the Scorecard</div>
                   </div>
-                  <button type="button" class="toggle-btn ${settings.whiteElephant ? 'on' : ''}" data-toggle-setting="whiteElephant">
-                    ${settings.whiteElephant ? 'Enabled' : 'Off'}
-                  </button>
+                  ${renderSwitchButton(!!settings.whiteElephant, 'data-toggle-setting="whiteElephant"')}
                 </div>
               </div>
             ` : ''}
@@ -4252,6 +5004,9 @@
       const resultObj = room.results && room.results[mainHoleKey];
       const evalData = isRevealed ? evaluateHoleGuesses(hole, guessesMap, playersMap, eligibleUids) : null;
       const settings = room.meta.settings || {};
+      const pendingCall = isHolePendingHostCall(room);
+      const scoredHoleCount = Object.keys(room.results || {}).length;
+      const hideRanks = pendingCall || scoredHoleCount === 0;
 
       // Timer display
       let timerHtml = '';
@@ -4326,11 +5081,11 @@
             interactionHtml = `
               <div class="guess-box">
                 <div style="font-weight:700;color:var(--masters);margin-bottom:4px;">
-                  ${isTbPhase ? 'Spectating Sudden-Death Tiebreaker' : 'Hosting as Tournament MC'}
+                  ${isTbPhase ? 'Spectating Sudden-Death Tiebreaker' : 'Hosting as Room MC'}
                 </div>
                 <p style="margin:0;font-size:0.88rem;color:var(--muted);">
                   ${isTbPhase
-                    ? `Only the tied contenders (${eligiblePlayers.map((p) => p.name).join(', ')}) are teeing off on this bonus hole.`
+                    ? `Only the tied contenders (${eligiblePlayers.map((p) => p.name).join(', ')}) are teeing off on this Sudden-Death hole.`
                     : 'Watch golfers lock in below, then tap Reveal Answers when ready.'}
                 </p>
               </div>
@@ -4342,7 +5097,7 @@
                   <label class="field-label" for="guessInput" style="margin:0;font-size:0.8rem;">
                     ${escapeHtml(unitHint)}
                   </label>
-                  ${myGuess ? `<span style="font-size:0.8rem;font-weight:700;color:var(--fairway);">Locked In ✓</span>` : `<span style="font-size:0.8rem;color:var(--muted);">At or under pin</span>`}
+                  ${myGuess ? `<span style="font-size:0.8rem;font-weight:700;color:var(--fairway);">Locked In ✓</span>` : `<span style="font-size:0.8rem;color:var(--muted);">At or below pin</span>`}
                 </div>
                 <div class="guess-input-row">
                   ${hole.prefix ? `<span class="unit-adorn">${escapeHtml(hole.prefix)}</span>` : ''}
@@ -4361,12 +5116,14 @@
         const answerBanner = `
           <div class="answer-banner">
             <div>
-              <div class="answer-banner-sub">${isTbPhase ? 'Tiebreaker Pin Target' : `Hole ${hole.num} Exact Answer`}</div>
+              <div class="answer-banner-sub">${isTbPhase ? 'Sudden-Death Pin Target' : `Hole ${hole.num} Exact Answer`}</div>
               <div class="answer-banner-value">${escapeHtml(hole.display)}</div>
               ${hole.note ? `<div class="answer-banner-sub" style="margin-top:3px;">${escapeHtml(hole.note)}</div>` : ''}
             </div>
             <div style="text-align:right;">
-              ${resultObj ? renderOutcomeSummary(resultObj, playersMap, settings, mainHoleKey) : `<div class="answer-banner-sub">Awaiting Host's Call</div>`}
+              ${resultObj
+                ? renderOutcomeSummary(resultObj, playersMap, settings, holeIdx + 1)
+                : `<div class="answer-banner-sub" style="color:var(--gold);font-weight:700;">Pending host call</div>`}
             </div>
           </div>
         `;
@@ -4379,11 +5136,11 @@
             hostCallHtml = `
               <div class="call-panel ob-call">
                 <h3>All-Over Round — Every Shot Went OB</h3>
-                <p>Everyone went over ${escapeHtml(hole.display)}. Closest over: <strong>${escapeHtml(closestNames)}</strong>. ${state.isHost ? 'Host’s Call:' : 'Waiting for Host’s Call…'}</p>
+                <p>Everyone went over ${escapeHtml(hole.display)}. Closest over: <strong>${escapeHtml(closestNames)}</strong>. OB shots always score <strong>0 pts</strong> and cannot take a podium spot. ${state.isHost ? 'Host’s Call:' : 'Pending host call…'}</p>
                 ${state.isHost ? `
                   <div class="call-actions">
                     <button type="button" class="btn btn-outline" id="btnAllObNone">Nobody Wins</button>
-                    <button type="button" class="btn btn-crimson" id="btnAllObClosest">Closest Overall Wins</button>
+                    <button type="button" class="btn btn-crimson" id="btnAllObClosest">Closest Overall</button>
                   </div>
                 ` : ''}
               </div>
@@ -4393,7 +5150,7 @@
             hostCallHtml = `
               <div class="call-panel">
                 <h3>Dead Heat Tie — ${escapeHtml(tiedNames)}</h3>
-                <p>Tied at <strong>${escapeHtml(formatValueForHole(evalData.closestValid[0].value, hole))}</strong> (${escapeHtml(formatDiffForHole(evalData.closestValid[0].diff, hole))}). ${state.isHost ? 'Host’s Call:' : 'Waiting for Host’s Call…'}</p>
+                <p>Tied at <strong>${escapeHtml(formatValueForHole(evalData.closestValid[0].value, hole))}</strong> (${escapeHtml(formatDiffForHole(evalData.closestValid[0].diff, hole))}). ${state.isHost ? 'Host’s Call:' : 'Pending host call…'}</p>
                 ${state.isHost ? `
                   <div class="call-actions">
                     <button type="button" class="btn btn-outline" id="btnTieShare">Share the Win</button>
@@ -4410,7 +5167,7 @@
                 ${state.isHost ? `
                   <div class="call-actions">
                     <button type="button" class="btn btn-outline" id="btnReopenGuessing">Re-open Guessing</button>
-                    <button type="button" class="btn btn-masters" id="btnAllObNone">No Winner</button>
+                    <button type="button" class="btn btn-masters" id="btnAllObNone">Nobody Wins</button>
                   </div>
                 ` : ''}
               </div>
@@ -4439,46 +5196,48 @@
             const winnerSet = new Set((resultObj && resultObj.winnerUids) || []);
             const secondSet = new Set((resultObj && resultObj.secondUids) || []);
             const thirdSet = new Set((resultObj && resultObj.thirdUids) || []);
+            const closestOverSet = new Set((resultObj && resultObj.closestOverUids) || []);
             const ptsMap = (resultObj && resultObj.pointsByUid) || {};
-            const isWin = winnerSet.has(e.uid);
-            const isSecond = secondSet.has(e.uid);
-            const isThird = thirdSet.has(e.uid);
-            const earnedPts = typeof ptsMap[e.uid] === 'number'
-              ? ptsMap[e.uid]
-              : (isWin ? (3 + (e.hio && settings.hioBonus ? 1 : 0)) : isSecond ? 2 : isThird ? 1 : 0);
+            const isWin = !e.ob && winnerSet.has(e.uid);
+            const isSecond = !e.ob && secondSet.has(e.uid);
+            const isThird = !e.ob && thirdSet.has(e.uid);
+            const earnedPts = (!e.ob && resultObj && typeof ptsMap[e.uid] === 'number') ? ptsMap[e.uid] : 0;
             const sel = state.selectedBallUid === e.uid;
-            let statusLabel = 'Short';
+
+            let rankDisplay = '—';
+            let statusLabel = 'Under (0 pts)';
             let statusClass = '';
-            if (e.hio) {
-              statusLabel = earnedPts > 0 ? `★ HIO (+${earnedPts})` : '★ HIO';
-              statusClass = 'outcome-text-hio';
-            } else if (e.ob) {
-              if (isWin) {
-                statusLabel = `OB · 1st (+${earnedPts})`;
+
+            if (e.ob) {
+              rankDisplay = 'OB';
+              statusLabel = (resultObj && resultObj.outcomeType === 'all_ob_closest' && closestOverSet.has(e.uid))
+                ? 'OB · Closest Over (0 pts)'
+                : 'OB (0 pts)';
+              statusClass = 'outcome-text-ob';
+            } else if (!resultObj) {
+              rankDisplay = '—';
+              statusLabel = e.hio ? '★ HIO · Pending' : 'Pending host call';
+              statusClass = e.hio ? 'outcome-text-hio' : '';
+            } else {
+              rankDisplay = String(i + 1);
+              if (e.hio && isWin) {
+                statusLabel = earnedPts > 0 ? `★ HIO (+${earnedPts})` : '★ HIO';
+                statusClass = 'outcome-text-hio';
+              } else if (isWin) {
+                statusLabel = `1st (+${earnedPts})`;
                 statusClass = 'outcome-text-win';
               } else if (isSecond) {
-                statusLabel = `OB · 2nd (+${earnedPts})`;
+                statusLabel = `2nd (+${earnedPts})`;
                 statusClass = 'outcome-text-second';
               } else if (isThird) {
-                statusLabel = `OB · 3rd (+${earnedPts})`;
+                statusLabel = `3rd (+${earnedPts})`;
                 statusClass = 'outcome-text-third';
-              } else {
-                statusLabel = 'OB';
-                statusClass = 'outcome-text-ob';
               }
-            } else if (isWin) {
-              statusLabel = `1st (+${earnedPts})`;
-              statusClass = 'outcome-text-win';
-            } else if (isSecond) {
-              statusLabel = `2nd (+${earnedPts})`;
-              statusClass = 'outcome-text-second';
-            } else if (isThird) {
-              statusLabel = `3rd (+${earnedPts})`;
-              statusClass = 'outcome-text-third';
             }
+
             return `
               <tr class="is-row-clickable ${isWin ? 'is-winner' : ''} ${e.ob ? 'is-ob' : ''} ${sel ? 'is-selected' : ''}" data-row-uid="${escapeHtml(e.uid)}">
-                <td class="mono col-rank" style="width:36px;">${i + 1}</td>
+                <td class="mono col-rank" style="width:42px;">${rankDisplay}</td>
                 <td style="font-weight:600;">${escapeHtml(e.name)}</td>
                 <td class="mono" style="font-weight:700;">${escapeHtml(formatValueForHole(e.value, hole))}</td>
                 <td class="mono">${escapeHtml(formatDiffForHole(e.diff, hole))}</td>
@@ -4545,7 +5304,7 @@
               <div class="hole-header">
                 <div class="hole-kicker">
                   ${isTbPhase
-                    ? `<span class="tiebreaker-label">Tiebreaker · Hole ${holeIdx + 1}</span>`
+                    ? `<span class="tiebreaker-label">Sudden-Death · Hole ${holeIdx + 1}</span>`
                     : `<strong>Hole ${hole.num} of ${HOLES.length}</strong>`}
                   <span aria-hidden="true">·</span>
                   <span>${escapeHtml(hole.unit)}</span>
@@ -4565,8 +5324,8 @@
           <aside style="display:flex;flex-direction:column;gap:20px;">
             <div class="surface surface-pad">
               <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:8px;">
-                <h2 style="font-size:1.18rem;">${isRevealed ? 'Current Standings' : 'Locked-In Roster'}</h2>
-                <span class="mono" style="font-size:0.84rem;color:var(--muted);">${lockedCount}/${eligiblePlayers.length}</span>
+                <h2 style="font-size:1.18rem;">${isRevealed ? 'Current Standings' : (isTbPhase ? 'Sudden-Death Contenders' : 'Locked-In Roster')}</h2>
+                <span class="mono" style="font-size:0.84rem;color:var(--muted);">${isRevealed && pendingCall ? 'Pending host call' : `${lockedCount}/${eligiblePlayers.length}`}</span>
               </div>
 
               ${!isRevealed ? `
@@ -4582,11 +5341,20 @@
                   }).join('')}
                 </ul>
               ` : `
+                ${pendingCall ? `
+                  <div style="font-size:0.82rem;color:${state.tvMode ? 'var(--gold)' : 'var(--gold-ink)'};font-weight:600;margin-bottom:8px;">
+                    Pending host call — rankings update once this hole is finalized.
+                  </div>
+                ` : scoredHoleCount === 0 ? `
+                  <div style="font-size:0.82rem;color:var(--muted);margin-bottom:8px;">
+                    No holes scored yet.
+                  </div>
+                ` : ''}
                 <ul class="roster-list">
                   ${standings.map((s, idx) => `
                     <li class="roster-item">
                       <span class="roster-name">
-                        <span class="mono ${idx < 10 ? 'rank-top10' : 'rank-outside'}" style="width:28px;">#${idx + 1}</span>
+                        <span class="mono ${!hideRanks && idx < 10 ? 'rank-top10' : 'rank-outside'}" style="width:28px;">${hideRanks ? '—' : `#${idx + 1}`}</span>
                         <span>${escapeHtml(s.name)}</span>
                       </span>
                       <span class="mono" style="font-weight:700;white-space:nowrap;font-size:0.86rem;">
@@ -4606,7 +5374,7 @@
 
             ${state.tvMode && !room.meta.isPassAndPlay ? `
               <div class="surface surface-pad" style="text-align:center;">
-                <div style="font-size:0.82rem;opacity:0.78;">Join on Your Phone</div>
+                <div style="font-size:0.82rem;opacity:0.78;">Join Room on Your Phone</div>
                 <div class="mono" style="font-size:2rem;font-weight:700;letter-spacing:0.2em;color:var(--gold);margin:4px 0 12px;">
                   ${escapeHtml(room.meta.code)}
                 </div>
@@ -4618,33 +5386,70 @@
       `;
     }
 
-    function renderOutcomeSummary(resultObj, playersMap, settings) {
+    function renderOutcomeSummary(resultObj, playersMap, settings, holeNum) {
       if (!resultObj) return '';
-      if (!resultObj.winnerUids || resultObj.winnerUids.length === 0) {
-        return `<div style="font-weight:700;color:#FF8E9B;">Nobody Wins This Hole</div>`;
-      }
       const nameOf = (u) => (playersMap[u] && playersMap[u].name) || 'Player';
-      const firstNames = resultObj.winnerUids.map(nameOf).join(' & ');
+      const ptsMap = resultObj.pointsByUid || {};
+      const winnerUids = Array.isArray(resultObj.winnerUids) ? resultObj.winnerUids : [];
       const secondUids = Array.isArray(resultObj.secondUids) ? resultObj.secondUids : [];
       const thirdUids = Array.isArray(resultObj.thirdUids) ? resultObj.thirdUids : [];
-      const anyHio = Array.isArray(resultObj.hioUids) && resultObj.hioUids.some((u) => resultObj.winnerUids.includes(u));
-      const firstPts = anyHio && settings.hioBonus ? 4 : 3;
+      const closestOverUids = Array.isArray(resultObj.closestOverUids) ? resultObj.closestOverUids : [];
+      const carriedSet = new Set(Array.isArray(resultObj.carriedOverUids) ? resultObj.carriedOverUids : []);
+      const isTbResult = resultObj.outcomeType === 'tiebreaker';
+
+      const formatTierGroup = (uids, placeLabel) => {
+        if (!uids || uids.length === 0) return '';
+        const parts = uids.map((u) => {
+          const pts = typeof ptsMap[u] === 'number' ? ptsMap[u] : 0;
+          const carryTag = (isTbResult && carriedSet.has(u) && holeNum) ? ` · Hole ${holeNum}` : '';
+          return `${nameOf(u)} (+${pts}${carryTag})`;
+        });
+        return `${placeLabel}: ${parts.join(' & ')}`;
+      };
+
+      if (resultObj.outcomeType === 'all_ob_none') {
+        return `<div style="font-weight:700;color:#FF8E9B;">Nobody Wins (0 pts)</div>`;
+      }
+
+      if (resultObj.outcomeType === 'all_ob_closest') {
+        const closestNames = closestOverUids.map(nameOf).join(' & ');
+        return `
+          <div style="font-weight:700;color:#FF8E9B;">All OB — 0 pts</div>
+          ${closestNames ? `<div class="answer-banner-sub" style="opacity:0.9;margin-top:2px;">Closest over (0 pts): ${escapeHtml(closestNames)}</div>` : ''}
+        `;
+      }
 
       const subParts = [];
-      if (secondUids.length > 0) subParts.push(`2nd: ${secondUids.map(nameOf).join(' & ')} (+2)`);
-      if (thirdUids.length > 0) subParts.push(`3rd: ${thirdUids.map(nameOf).join(' & ')} (+1)`);
+      if (secondUids.length > 0) subParts.push(formatTierGroup(secondUids, '2nd'));
+      if (thirdUids.length > 0) subParts.push(formatTierGroup(thirdUids, '3rd'));
       const podiumLine = subParts.length > 0
-        ? `<div class="answer-banner-sub" style="opacity:0.86;margin-top:2px;">${escapeHtml(subParts.join(' · '))}</div>`
+        ? `<div class="answer-banner-sub" style="opacity:0.9;margin-top:2px;">${escapeHtml(subParts.join(' · '))}</div>`
         : '';
+
+      if (winnerUids.length === 0) {
+        const closestNames = closestOverUids.map(nameOf).join(' & ');
+        return `
+          <div style="font-weight:700;color:#FF8E9B;">${isTbResult ? 'Sudden-Death All OB (0 pts)' : 'Nobody Wins (0 pts)'}</div>
+          ${closestNames ? `<div class="answer-banner-sub" style="opacity:0.9;margin-top:2px;">Closest over (0 pts): ${escapeHtml(closestNames)}</div>` : ''}
+          ${podiumLine}
+        `;
+      }
+
+      const hioSet = new Set(Array.isArray(resultObj.hioUids) ? resultObj.hioUids : []);
+      const anyHio = winnerUids.some((u) => hioSet.has(u));
+      const firstLine = winnerUids.map((u) => {
+        const pts = typeof ptsMap[u] === 'number' ? ptsMap[u] : (3 + (hioSet.has(u) && settings.hioBonus ? 1 : 0));
+        return `${nameOf(u)} (+${pts})`;
+      }).join(' & ');
 
       if (anyHio) {
         return `
-          <div style="font-weight:700;color:var(--gold);font-size:1.05rem;">★ HOLE-IN-ONE! ${escapeHtml(firstNames)} (+${firstPts})</div>
+          <div style="font-weight:700;color:var(--gold);font-size:1.05rem;">★ HOLE-IN-ONE! ${escapeHtml(firstLine)}</div>
           ${podiumLine}
         `;
       }
       return `
-        <div style="font-weight:700;color:#85F4B0;">1st: ${escapeHtml(firstNames)} (+${firstPts})</div>
+        <div style="font-weight:700;color:#85F4B0;">1st: ${escapeHtml(firstLine)}</div>
         ${podiumLine}
       `;
     }
@@ -4655,6 +5460,9 @@
       const curIdx = room.state ? (room.state.holeIndex || 0) : 0;
       const weMap = room.whiteElephant || {};
       const settings = (room.meta && room.meta.settings) || { whiteElephant: true };
+      const pendingCall = isHolePendingHostCall(room);
+      const scoredHoleCount = Object.keys(room.results || {}).length;
+      const hideRanks = pendingCall || scoredHoleCount === 0;
 
       const holeHeaders = HOLES.map((h, idx) => `
         <th class="${idx === curIdx && room.meta.status === 'playing' ? 'current-hole-col' : ''}">
@@ -4672,40 +5480,40 @@
           if (cell.type === 'win') return `<td class="cell-win mono" title="1st Place (+${cell.pts})">${cell.pts}</td>`;
           if (cell.type === 'second') return `<td class="cell-second mono" title="2nd Place (+${cell.pts})">${cell.pts}</td>`;
           if (cell.type === 'third') return `<td class="cell-third mono" title="3rd Place (+${cell.pts})">${cell.pts}</td>`;
-          if (cell.type === 'ob') return `<td class="cell-ob mono" title="Out of Bounds">OB</td>`;
-          if (cell.type === 'under') return `<td class="mono" style="color:var(--muted);" title="Under target">·</td>`;
-          return `<td class="mono" style="color:var(--border-strong);">—</td>`;
+          if (cell.type === 'ob') return `<td class="cell-ob mono" title="Out of Bounds (0 pts)">OB</td>`;
+          if (cell.type === 'under') return `<td class="mono" style="opacity:0.65;" title="At or under target (0 pts)">·</td>`;
+          return `<td class="mono" style="opacity:0.4;">—</td>`;
         }).join('');
 
         return `
           <tr>
-            <td class="sticky-col"><span class="mono ${idx < 10 ? 'rank-top10' : 'rank-outside'}" style="margin-right:6px;">#${idx + 1}</span>${escapeHtml(s.name)}</td>
+            <td class="sticky-col"><span class="mono ${!hideRanks && idx < 10 ? 'rank-top10' : 'rank-outside'}" style="margin-right:6px;">${hideRanks ? '—' : `#${idx + 1}`}</span>${escapeHtml(s.name)}</td>
             ${holeCells}
             <td class="cell-total mono">${s.points}</td>
             <td class="mono" style="font-weight:600;">${s.wins}</td>
             <td class="mono" style="font-weight:600;">${s.accuracyPct.toFixed(1)}%</td>
-            <td class="mono" style="color:var(--gold-ink);font-weight:700;">${s.hios}</td>
-            <td class="mono" style="color:var(--crimson);">${s.obs}</td>
+            <td class="mono cell-hio-stat">${s.hios}</td>
+            <td class="mono cell-ob-stat">${s.obs}</td>
           </tr>
         `;
       }).join('');
 
       // Leaderboard rows with Top 10 White Elephant Cut Line
       const leaderboardRows = standings.map((s, idx) => {
-        const cutLine = (idx === 10 && settings.whiteElephant) ? `
+        const cutLine = (!hideRanks && idx === 10 && settings.whiteElephant) ? `
           <tr class="cut-line-row">
             <td colspan="7">Top 10 White Elephant Draft Cut Line</td>
           </tr>
         ` : '';
         return `${cutLine}
           <tr>
-            <td class="mono ${idx < 10 ? 'rank-top10' : 'rank-outside'}">#${idx + 1}</td>
+            <td class="mono ${!hideRanks && idx < 10 ? 'rank-top10' : 'rank-outside'}">${hideRanks ? '—' : `#${idx + 1}`}</td>
             <td style="font-weight:600;">${escapeHtml(s.name)}</td>
             <td class="mono" style="font-weight:700;">${s.points}</td>
             <td class="mono">${s.wins}</td>
             <td class="mono">${s.accuracyPct.toFixed(1)}%</td>
-            <td class="mono">${s.hios}</td>
-            <td class="mono">${s.obs}</td>
+            <td class="mono cell-hio-stat">${s.hios}</td>
+            <td class="mono cell-ob-stat">${s.obs}</td>
           </tr>
         `;
       }).join('');
@@ -4718,8 +5526,8 @@
           <div style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:14px;">
             <div>
               <h1 style="font-size:1.75rem;color:${state.tvMode ? '#FFFFFF' : 'var(--masters)'};">Championship Scorecard</h1>
-              <div style="font-size:0.86rem;color:${state.tvMode ? 'rgba(250,247,240,0.75)' : 'var(--muted)'};margin-top:2px;">
-                ★4 = HIO · 3 = 1st · 2 = 2nd · 1 = 3rd · OB = Over · ${state.isHost ? 'Tap any hole number to jump directly.' : 'Top 10 earn White Elephant Picks #1–#10.'}
+              <div style="font-size:0.86rem;color:${state.tvMode ? 'rgba(250,247,240,0.8)' : 'var(--muted)'};margin-top:2px;">
+                ★4 = HIO · 3 = 1st · 2 = 2nd · 1 = 3rd · OB = Over (0 pts) · ${state.isHost ? 'Tap any hole number to jump directly.' : 'Top 10 earn White Elephant Picks #1–#10.'}
               </div>
             </div>
             <button type="button" class="btn btn-primary btn-sm" id="btnBackToGreen">Back to Putting Green</button>
@@ -4739,47 +5547,55 @@
                 </tr>
               </thead>
               <tbody>
-                ${rowsHtml || `<tr><td colspan="28" style="padding:24px;color:var(--muted);">No golfers in the tournament yet.</td></tr>`}
+                ${rowsHtml || `<tr><td colspan="28" style="padding:24px;color:var(--muted);">No golfers in this room yet.</td></tr>`}
               </tbody>
             </table>
           </div>
 
           <div class="leaderboard-grid">
             <div class="surface surface-pad">
-              <h2 style="font-size:1.25rem;margin-bottom:4px;">Leaderboard &amp; Tiebreakers</h2>
-              <div style="font-size:0.8rem;color:${state.tvMode ? 'rgba(250,247,240,0.72)' : 'var(--muted)'};margin-bottom:10px;">
-                Tiebreaker order: Points → 1st-Place Wins → ★ HIO → Pin Accuracy % → Fewest OB
+              <div style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:4px;">
+                <h2 style="font-size:1.25rem;">Leaderboard &amp; Tiebreakers</h2>
+                ${pendingCall ? `<span style="font-size:0.8rem;font-weight:700;color:${state.tvMode ? 'var(--gold)' : 'var(--gold-ink)'};">Pending host call</span>` : ''}
               </div>
-              <table class="reveal-table">
-                <thead>
-                  <tr>
-                    <th>Pick</th>
-                    <th>Golfer</th>
-                    <th>Pts</th>
-                    <th>1st</th>
-                    <th>Acc%</th>
-                    <th>★</th>
-                    <th>OB</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  ${leaderboardRows}
-                </tbody>
-              </table>
+              <div style="font-size:0.8rem;color:${state.tvMode ? 'rgba(250,247,240,0.8)' : 'var(--muted)'};margin-bottom:10px;">
+                Tiebreaker priority: 1. Points · 2. 1st Wins · 3. ★ HIO · 4. Pin Accuracy % · 5. Fewest OB
+              </div>
+              <div style="overflow-x:auto;">
+                <table class="reveal-table">
+                  <thead>
+                    <tr>
+                      <th>Pick</th>
+                      <th>Golfer</th>
+                      <th>Pts</th>
+                      <th>1st</th>
+                      <th>Acc%</th>
+                      <th>★</th>
+                      <th>OB</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${leaderboardRows}
+                  </tbody>
+                </table>
+              </div>
+              <div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--border);font-size:0.78rem;line-height:1.45;color:${state.tvMode ? 'rgba(250,247,240,0.82)' : 'var(--muted)'};">
+                <strong>Pin Accuracy % formula:</strong> Exact answer = 100.0%; OB (over) = 0.0%. For valid guesses below the answer: Year holes use <span class="mono">max(0, 100 × (1 − |guess − answer| / 50))</span> (e.g., 6 years off = 88.0%); all other units use <span class="mono">max(0, 100 × (1 − |guess − answer| / answer))</span>. Averaged across all completed holes you guessed on.
+              </div>
             </div>
 
             <div class="surface surface-pad">
               <h2 style="font-size:1.25rem;margin-bottom:4px;">Top 10 White Elephant Draft</h2>
-              <div style="font-size:0.8rem;color:${state.tvMode ? 'rgba(250,247,240,0.72)' : 'var(--muted)'};margin-bottom:10px;">
-                The Top 10 finishers pick first in the White Elephant exchange.
+              <div style="font-size:0.8rem;color:${state.tvMode ? 'rgba(250,247,240,0.8)' : 'var(--muted)'};margin-bottom:10px;">
+                Top 10 finishers draft gifts in rank order. ${state.isHost ? 'Tap <strong>Record Gift Pick</strong> to check off each player after they pick a gift during the exchange.' : 'The Host checks off each player after they pick a gift.'}
               </div>
               ${!settings.whiteElephant ? `
                 <p style="margin:0;font-size:0.9rem;color:var(--muted);">
-                  Top 10 White Elephant Draft tracking is turned off in Lobby Settings.
+                  Top 10 White Elephant Draft tracking is turned off in Room Settings.
                 </p>
               ` : topTen.length === 0 ? `
                 <p style="margin:0;font-size:0.9rem;color:var(--muted);">
-                  Players will appear here as soon as the tournament begins.
+                  Players will appear here as soon as the game begins.
                 </p>
               ` : `
                 <ul class="roster-list">
@@ -4789,15 +5605,15 @@
                     return `
                       <li class="roster-item">
                         <div style="min-width:0;">
-                          <span class="mono rank-top10" style="margin-right:8px;">Pick #${idx + 1}</span>
+                          <span class="mono ${!hideRanks ? 'rank-top10' : 'rank-outside'}" style="margin-right:8px;">${hideRanks ? '—' : `Pick #${idx + 1}`}</span>
                           <span style="font-weight:600;">${escapeHtml(s.name)}</span>
-                          <span class="mono" style="font-size:0.78rem;color:${state.tvMode ? 'rgba(250,247,240,0.72)' : 'var(--muted)'};margin-left:6px;">${s.points} pts · ${s.accuracyPct.toFixed(1)}%</span>
+                          <span class="mono" style="font-size:0.78rem;color:${state.tvMode ? 'rgba(250,247,240,0.78)' : 'var(--muted)'};margin-left:6px;">${s.points} pts · ${s.accuracyPct.toFixed(1)}%</span>
                         </div>
                         ${state.isHost ? `
-                          <button type="button" class="btn ${picked ? 'btn-primary' : 'btn-outline'} btn-sm" data-we-toggle="${escapeHtml(weKey)}" style="min-height:34px;padding:5px 12px;flex-shrink:0;">
-                            ${picked ? 'Picked ✓' : 'Mark Picked'}
+                          <button type="button" class="btn ${picked ? 'btn-primary' : 'btn-outline'} btn-sm" data-we-toggle="${escapeHtml(weKey)}" title="Record whether this player has picked their White Elephant gift" style="min-height:34px;padding:5px 12px;flex-shrink:0;">
+                            ${picked ? 'Gift Picked ✓' : 'Record Gift Pick'}
                           </button>
-                        ` : `<span style="font-size:0.82rem;color:${picked ? 'var(--fairway)' : 'var(--muted)'};font-weight:600;flex-shrink:0;">${picked ? 'Picked ✓' : 'Ready'}</span>`}
+                        ` : `<span style="font-size:0.82rem;color:${picked ? (state.tvMode ? '#85F4B0' : 'var(--fairway)') : (state.tvMode ? 'rgba(250,247,240,0.72)' : 'var(--muted)')};font-weight:600;flex-shrink:0;">${picked ? 'Gift Picked ✓' : 'Not Picked Yet'}</span>`}
                       </li>
                     `;
                   }).join('')}
@@ -4827,7 +5643,7 @@
           <h1 style="font-size:clamp(1.9rem, 4.2vw, 3.1rem);color:#FFFFFF;margin-bottom:10px;">
             ${champion
               ? `Green Jacket Champion: ${escapeHtml(champion.name)}`
-              : 'Tournament Finished'}
+              : 'Game Complete'}
           </h1>
           <p style="margin:0 auto 24px;max-width:56ch;color:rgba(250,247,240,0.84);">
             ${topScore} championship point${topScore === 1 ? '' : 's'}${champion ? ` (${champion.wins} hole wins · ${champion.accuracyPct.toFixed(1)}% Pin Acc)` : ''} · ${totalHios} total Hole-in-One ace${totalHios === 1 ? '' : 's'}${mostOb && mostOb.obs > 0 ? ` · Hazard Magnet: ${escapeHtml(mostOb.name)} (${mostOb.obs} OB)` : ''}
@@ -4850,11 +5666,14 @@
           </div>
 
           ${settings.whiteElephant && topTen.length > 0 ? `
-            <div class="surface surface-pad" style="margin-top:22px;text-align:left;color:var(--ink);">
-              <div style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:10px;">
+            <div class="surface surface-pad" style="margin-top:22px;text-align:left;">
+              <div style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:4px;">
                 <h2 style="font-size:1.25rem;color:${state.tvMode ? '#FFFFFF' : 'var(--masters)'};">Top 10 White Elephant Draft Order</h2>
-                <span style="font-size:0.78rem;color:${state.tvMode ? 'rgba(250,247,240,0.75)' : 'var(--muted)'};">Ranked by Pts → 1st Wins → ★ HIO → Pin Acc% → Fewest OB</span>
+                <span style="font-size:0.78rem;color:${state.tvMode ? 'rgba(250,247,240,0.8)' : 'var(--muted)'};">1. Pts · 2. 1st Wins · 3. ★ HIO · 4. Pin Acc% · 5. Fewest OB</span>
               </div>
+              <p style="margin:0 0 12px;font-size:0.82rem;color:${state.tvMode ? 'rgba(250,247,240,0.8)' : 'var(--muted)'};">
+                ${state.isHost ? 'Tap Record Gift Pick to check off each player as they choose a gift during the exchange.' : 'The Host records each player’s gift pick during the exchange.'}
+              </p>
               <ul class="roster-list">
                 ${topTen.map((s, idx) => {
                   const weKey = 'we_' + s.uid;
@@ -4864,15 +5683,15 @@
                       <div style="min-width:0;">
                         <span class="mono rank-top10" style="margin-right:8px;">Pick #${idx + 1}</span>
                         <span style="font-weight:700;">${escapeHtml(s.name)}</span>
-                        <span class="mono" style="font-size:0.8rem;color:${state.tvMode ? 'rgba(250,247,240,0.75)' : 'var(--muted)'};margin-left:8px;">
+                        <span class="mono" style="font-size:0.8rem;color:${state.tvMode ? 'rgba(250,247,240,0.78)' : 'var(--muted)'};margin-left:8px;">
                           ${s.points} pts · ${s.wins} 1st · ${s.accuracyPct.toFixed(1)}% Acc${s.hios ? ` · ★${s.hios}` : ''}
                         </span>
                       </div>
                       ${state.isHost ? `
-                        <button type="button" class="btn ${picked ? 'btn-primary' : 'btn-outline'} btn-sm" data-we-toggle="${escapeHtml(weKey)}" style="min-height:34px;padding:5px 12px;flex-shrink:0;">
-                          ${picked ? 'Picked ✓' : 'Mark Picked'}
+                        <button type="button" class="btn ${picked ? 'btn-primary' : 'btn-outline'} btn-sm" data-we-toggle="${escapeHtml(weKey)}" title="Record whether this player has picked their White Elephant gift" style="min-height:34px;padding:5px 12px;flex-shrink:0;">
+                          ${picked ? 'Gift Picked ✓' : 'Record Gift Pick'}
                         </button>
-                      ` : `<span style="font-size:0.82rem;color:${picked ? 'var(--fairway)' : 'var(--muted)'};font-weight:600;flex-shrink:0;">${picked ? 'Picked ✓' : 'Draft Qualified'}</span>`}
+                      ` : `<span style="font-size:0.82rem;color:${picked ? (state.tvMode ? '#85F4B0' : 'var(--fairway)') : (state.tvMode ? 'rgba(250,247,240,0.72)' : 'var(--muted)')};font-weight:600;flex-shrink:0;">${picked ? 'Gift Picked ✓' : 'Not Picked Yet'}</span>`}
                     </li>
                   `;
                 }).join('')}
@@ -4893,7 +5712,7 @@
       const navScorecard = document.getElementById('navScorecard');
       const topbarAction = document.getElementById('topbarAction');
 
-      navPlay.textContent = state.room ? (state.room.meta.status === 'lobby' ? 'Lobby' : 'Putting Green') : 'Clubhouse';
+      navPlay.textContent = state.room ? (state.room.meta.status === 'lobby' ? 'Room Lobby' : 'Putting Green') : 'Home';
       navPlay.classList.toggle('active', state.activeTab === 'play');
       navScorecard.classList.toggle('active', state.activeTab === 'scorecard');
       navScorecard.classList.toggle('hidden', !state.room);
@@ -4903,7 +5722,7 @@
         document.getElementById('btnLeaveRoom').addEventListener('click', leaveRoom);
       } else {
         topbarAction.innerHTML = `<button type="button" class="btn-header" id="headerCtaBtn">How to Play</button>`;
-        document.getElementById('headerCtaBtn').addEventListener('click', openRules);
+        document.getElementById('headerCtaBtn').addEventListener('click', openHowToPlay);
       }
     }
 
@@ -4957,28 +5776,46 @@
           render();
         });
       }
+      const btnReconnect = document.getElementById('btnReconnectNow');
+      if (btnReconnect) {
+        btnReconnect.addEventListener('click', () => {
+          attemptReconnect();
+        });
+      }
+      const btnConnLeave = document.getElementById('btnConnLeaveRoom');
+      if (btnConnLeave) {
+        btnConnLeave.addEventListener('click', leaveRoom);
+      }
     }
 
     function bindLandingEvents() {
       document.querySelectorAll('[data-entry]').forEach((btn) => {
         btn.addEventListener('click', () => {
           state.entryMode = btn.getAttribute('data-entry');
+          state.formFeedback = null;
           render();
         });
       });
 
       const btnCreate = document.getElementById('btnCreateRoom');
       if (btnCreate) {
-        btnCreate.addEventListener('click', async () => {
+        const doCreate = async () => {
           const name = document.getElementById('hostNameInput').value;
           btnCreate.disabled = true;
           try {
             await createHostedRoom(name, false);
           } catch (err) {
+            state.formFeedback = { type: 'error', text: err.message || 'Could not create room.' };
             showToast(err.message || 'Could not create room.', true);
-            btnCreate.disabled = false;
+            render();
+          } finally {
+            const liveBtn = document.getElementById('btnCreateRoom');
+            if (!state.room && liveBtn) liveBtn.disabled = false;
           }
-        });
+        };
+        btnCreate.addEventListener('click', doCreate);
+        const hostIn = document.getElementById('hostNameInput');
+        if (hostIn) hostIn.addEventListener('keydown', (e) => { if (e.key === 'Enter') doCreate(); });
       }
 
       const btnJoin = document.getElementById('btnJoinRoom');
@@ -4990,11 +5827,17 @@
           try {
             await joinExistingRoom(code, name);
           } catch (err) {
+            state.formFeedback = { type: 'error', text: err.message || 'Could not join room.' };
             showToast(err.message || 'Could not join room.', true);
-            btnJoin.disabled = false;
+            render();
+          } finally {
+            const liveBtn = document.getElementById('btnJoinRoom');
+            if (!state.room && liveBtn) liveBtn.disabled = false;
           }
         };
         btnJoin.addEventListener('click', doJoin);
+        const codeIn = document.getElementById('joinCodeInput');
+        if (codeIn) codeIn.addEventListener('keydown', (e) => { if (e.key === 'Enter') doJoin(); });
         const nameIn = document.getElementById('joinNameInput');
         if (nameIn) nameIn.addEventListener('keydown', (e) => { if (e.key === 'Enter') doJoin(); });
       }
@@ -5006,7 +5849,8 @@
           const v = ppInput.value.trim().slice(0, 28);
           if (!v) return;
           state.passPlayRoster.push(v);
-          localStorage.setItem('kitschmas_passplay_roster', JSON.stringify(state.passPlayRoster));
+          state.formFeedback = null;
+          localStorage.setItem('kitschmas_passplay_roster_v2', JSON.stringify(state.passPlayRoster));
           render();
           const nextIn = document.getElementById('ppNewPlayerInput');
           if (nextIn) nextIn.focus();
@@ -5019,7 +5863,7 @@
         btn.addEventListener('click', () => {
           const idx = Number(btn.getAttribute('data-remove-pp'));
           state.passPlayRoster.splice(idx, 1);
-          localStorage.setItem('kitschmas_passplay_roster', JSON.stringify(state.passPlayRoster));
+          localStorage.setItem('kitschmas_passplay_roster_v2', JSON.stringify(state.passPlayRoster));
           render();
         });
       });
@@ -5027,11 +5871,7 @@
       const btnStartPP = document.getElementById('btnStartPassPlay');
       if (btnStartPP) {
         btnStartPP.addEventListener('click', () => {
-          if (state.passPlayRoster.length === 0) {
-            showToast('Add at least one player first.', true);
-            return;
-          }
-          createHostedRoom(state.passPlayRoster[0], true);
+          createHostedRoom(state.passPlayRoster[0] || 'Host', true);
         });
       }
 
@@ -5088,9 +5928,26 @@
         btn.addEventListener('click', () => removePlayer(btn.getAttribute('data-kick-uid')));
       });
 
+      const timerToggle = document.querySelector('[data-toggle-timer]');
+      if (timerToggle) {
+        timerToggle.addEventListener('click', () => {
+          const curSec = (state.room.meta.settings && state.room.meta.settings.timerSec) || 0;
+          if (curSec > 0) {
+            state.lastTimerSec = curSec;
+            updateSetting('timerSec', 0);
+          } else {
+            updateSetting('timerSec', state.lastTimerSec || 30);
+          }
+        });
+      }
+
       const timerSel = document.getElementById('settingTimerSelect');
       if (timerSel) {
-        timerSel.addEventListener('change', () => updateSetting('timerSec', Number(timerSel.value)));
+        timerSel.addEventListener('change', () => {
+          const val = Number(timerSel.value);
+          if (val > 0) state.lastTimerSec = val;
+          updateSetting('timerSec', val);
+        });
       }
 
       document.querySelectorAll('[data-toggle-setting]').forEach((btn) => {
@@ -5234,15 +6091,29 @@
     }
 
     /* ========================================================================
-       11. RULES DRAWER, TOP NAV & PWA INSTALL PROMPT
+       11. RULES & HOW TO PLAY DRAWERS, TOP NAV & PWA INSTALL PROMPT
     ======================================================================== */
     const rulesDrawer = document.getElementById('rulesDrawer');
+    const howToPlayDrawer = document.getElementById('howToPlayDrawer');
+
     function openRules() {
+      if (howToPlayDrawer) howToPlayDrawer.classList.add('hidden');
       rulesDrawer.classList.remove('hidden');
       document.getElementById('closeRulesBtn').focus();
     }
     function closeRules() {
       rulesDrawer.classList.add('hidden');
+    }
+    function openHowToPlay() {
+      rulesDrawer.classList.add('hidden');
+      if (howToPlayDrawer) {
+        howToPlayDrawer.classList.remove('hidden');
+        const closeBtn = document.getElementById('closeHowToPlayBtn');
+        if (closeBtn) closeBtn.focus();
+      }
+    }
+    function closeHowToPlay() {
+      if (howToPlayDrawer) howToPlayDrawer.classList.add('hidden');
     }
 
     document.getElementById('navPlay').addEventListener('click', () => {
@@ -5259,8 +6130,22 @@
     rulesDrawer.addEventListener('click', (e) => {
       if (e.target === rulesDrawer) closeRules();
     });
+
+    if (howToPlayDrawer) {
+      const closeHowBtn = document.getElementById('closeHowToPlayBtn');
+      if (closeHowBtn) closeHowBtn.addEventListener('click', closeHowToPlay);
+      const openRulesFromHow = document.getElementById('btnHowToOpenRules');
+      if (openRulesFromHow) openRulesFromHow.addEventListener('click', openRules);
+      howToPlayDrawer.addEventListener('click', (e) => {
+        if (e.target === howToPlayDrawer) closeHowToPlay();
+      });
+    }
+
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && !rulesDrawer.classList.contains('hidden')) closeRules();
+      if (e.key === 'Escape') {
+        if (!rulesDrawer.classList.contains('hidden')) closeRules();
+        if (howToPlayDrawer && !howToPlayDrawer.classList.contains('hidden')) closeHowToPlay();
+      }
     });
     document.getElementById('brandHomeBtn').addEventListener('click', (e) => {
       e.preventDefault();
@@ -5350,11 +6235,14 @@
       showToast('Offline detected — Pass-and-Play continues working locally.');
     });
 
-    // Initial Boot Render
+    // Initial Boot Render & Session Restore (keeps Host/Guest in their Room across page reloads)
     render();
-    if (NET_MODE === 'firebase') {
-      loadFirebaseSDK().catch(() => {});
-    }
+    (async function bootApp() {
+      if (NET_MODE === 'firebase') {
+        try { await loadFirebaseSDK(); } catch {}
+      }
+      await restoreSavedSession();
+    })();
   })();
   </script>
 </body>

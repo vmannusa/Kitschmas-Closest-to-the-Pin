@@ -78,8 +78,16 @@ window.KITSCHMAS_FIREBASE = {
 
 ## Tournament Rules
 
-1. **Podium Scoring (3 · 2 · 1)**: Closest without going over takes the hole podium — **1st Place = 3 pts**, **2nd Place = 2 pts**, **3rd Place = 1 pt** (competition ranking on shared ties).
-2. **Out of Bounds (OB)**: Going over the exact answer by even `0.01` puts your ball in the red OB hazard — `0 pts` and `0%` Pin Accuracy for the hole.
-3. **Hole-in-One Bonus**: Guessing the exact answer lands directly in the cup with a gold **★ HIO** badge (and an optional `+1` bonus point = **4 pts total**, configurable in Lobby Settings).
-4. **Top 10 White Elephant Draft & Tiebreakers**: The **Top 10 finishers** earn Picks **#1–#10** in the White Elephant gift exchange. Equal-point ties are broken automatically by **1st-Place Hole Wins → ★ Hole-in-Ones → Pin Accuracy % → Fewest OB**.
-5. **All-Over & Hole Tie Calls**: If every player goes OB, the Host chooses **Nobody Wins** or **Closest Overall Podium (3/2/1)**. If players tie for 1st on a hole, the Host chooses **Share 1st Place** or launches a **Sudden-Death Tiebreaker** hole.
+1. **The Price Is Right Rule & Out of Bounds (OB)**: Every hole has one exact numeric answer (Hole 22 accepts both `552.9` and `553`). Any guess **above** the answer is **Out of Bounds (OB)** — it always scores **0 pts**, cannot take a podium spot, and counts as **0.0%** Pin Accuracy. The closest guess **at or below** the answer wins.
+2. **Podium Scoring (3 · 2 · 1)**: Eligible (at-or-below) guesses earn **1st Place = 3 pts**, **2nd Place = 2 pts**, **3rd Place = 1 pt** (standard competition ranking on shared ties: e.g., two tied for 1st each earn 3 pts and the next golfer takes 3rd for 1 pt; if all eligible golfers tie for 1st, all earn 3 pts with no 2nd/3rd).
+3. **Hole-in-One Bonus (+1 pt)**: The Host toggles the **Hole-in-One Bonus (On/Off)** in **Room Settings** before the round. When **On**, an exact answer lands in the cup with a gold **★ HIO** badge and earns **4 pts** (`3 + 1`). If two or more golfers tie on the exact answer and the Host chooses **Share the Win**, each earns **4 pts**.
+4. **Host Calls (All OB & Ties)**:
+   - If every golfer goes OB, the Host chooses **Nobody Wins** (`0 pts`) or **Closest Overall** (highlights the closest over-guess for bragging rights only — OB shots still score **0 pts**).
+   - If golfers tie for 1st, the Host chooses **Share the Win** or launches a **Sudden-Death** tiebreaker played only by the tied contenders. Any valid non-tied 2nd/3rd finishers from the main hole keep their carried-over podium spots; going OB in Sudden-Death forfeits podium points for that hole.
+5. **Top 10 White Elephant Draft & Tiebreaker Priority**: The **Top 10 finishers** earn Picks **#1–#10** in the White Elephant gift exchange. Equal-point ties are broken automatically in this order:
+   1. Total Points
+   2. 1st-Place Hole Wins
+   3. ★ Hole-in-Ones
+   4. Pin Accuracy % (Exact = 100.0%; OB = 0.0%; valid guesses below the answer score `max(0, 100 × (1 − |guess − answer| / 50))` on Year holes and `max(0, 100 × (1 − |guess − answer| / answer))` on all other units, averaged across completed holes you guessed on)
+   5. Fewest OB shots
+
