@@ -131,6 +131,95 @@
           }
         }
       }
+    },
+
+    "bracket": {
+      "$code": {
+        ".read": true,
+        ".write": "auth != null && ((!data.exists() && newData.child('meta/hostUid').val() === auth.uid) || data.child('meta/hostUid').val() === auth.uid || (auth.token.email_verified === true && auth.token.email === 'vmann.usa@gmail.com'))",
+        ".validate": "$code.matches(/^[A-Z0-9]{4}$/)",
+
+        "meta": {
+          ".write": "auth != null && ((!data.exists() && newData.child('hostUid').val() === auth.uid) || data.child('hostUid').val() === auth.uid || (auth.token.email_verified === true && auth.token.email === 'vmann.usa@gmail.com'))",
+          ".validate": "newData.hasChildren(['code', 'hostUid', 'title', 'rounds', 'divisions']) && newData.child('code').val() === $code",
+          "code": {
+            ".validate": "newData.isString() && newData.val() === $code"
+          },
+          "hostUid": {
+            ".validate": "newData.isString() && (!data.exists() || data.val() === newData.val())"
+          },
+          "hostEmail": {
+            ".validate": "newData.isString() && newData.val().length <= 120"
+          },
+          "title": {
+            ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 80"
+          },
+          "subtitle": {
+            ".validate": "newData.isString() && newData.val().length <= 140"
+          },
+          "createdAt": {
+            ".validate": "newData.isNumber()"
+          },
+          "rounds": {
+            "$roundId": {
+              ".validate": "$roundId.matches(/^r[1-5]$/) && newData.hasChildren(['name', 'time'])",
+              "name": {
+                ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 60"
+              },
+              "time": {
+                ".validate": "newData.isString() && newData.val().length <= 40"
+              }
+            }
+          },
+          "divisions": {
+            "$divId": {
+              ".validate": "$divId.matches(/^d[1-4]$/) && newData.hasChildren(['name', 'seeds'])",
+              "name": {
+                ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 60"
+              },
+              "seeds": {
+                ".validate": "newData.hasChildren(['0', '1', '2', '3', '4', '5']) && !newData.hasChild('6')",
+                "$seedIdx": {
+                  ".validate": "$seedIdx.matches(/^[0-5]$/) && newData.isString() && newData.val().length >= 1 && newData.val().length <= 80"
+                }
+              }
+            }
+          }
+        },
+
+        "open": {
+          ".write": "auth != null && (root.child('bracket/' + $code + '/meta/hostUid').val() === auth.uid || (auth.token.email_verified === true && auth.token.email === 'vmann.usa@gmail.com'))",
+          "$matchId": {
+            ".validate": "$matchId.matches(/^(pi[1-8]|s[1-8]|f[1-4]|sf[1-2]|champ)$/) && newData.isBoolean()"
+          }
+        },
+
+        "winners": {
+          ".write": "auth != null && (root.child('bracket/' + $code + '/meta/hostUid').val() === auth.uid || (auth.token.email_verified === true && auth.token.email === 'vmann.usa@gmail.com'))",
+          "$matchId": {
+            ".validate": "$matchId.matches(/^(pi[1-8]|s[1-8]|f[1-4]|sf[1-2]|champ)$/) && newData.isString() && (newData.val() === 'a' || newData.val() === 'b')"
+          }
+        },
+
+        "flipped": {
+          ".write": "auth != null && (root.child('bracket/' + $code + '/meta/hostUid').val() === auth.uid || (auth.token.email_verified === true && auth.token.email === 'vmann.usa@gmail.com'))",
+          "$matchId": {
+            ".validate": "$matchId.matches(/^(pi[1-8]|s[1-8]|f[1-4]|sf[1-2]|champ)$/) && newData.isBoolean()"
+          }
+        },
+
+        "votes": {
+          ".write": "auth != null && (root.child('bracket/' + $code + '/meta/hostUid').val() === auth.uid || (auth.token.email_verified === true && auth.token.email === 'vmann.usa@gmail.com')) && !newData.exists()",
+          "$matchId": {
+            ".write": "auth != null && (root.child('bracket/' + $code + '/meta/hostUid').val() === auth.uid || (auth.token.email_verified === true && auth.token.email === 'vmann.usa@gmail.com')) && !newData.exists()",
+            ".validate": "$matchId.matches(/^(pi[1-8]|s[1-8]|f[1-4]|sf[1-2]|champ)$/)",
+            "$uid": {
+              ".write": "auth != null && auth.uid === $uid && root.child('bracket/' + $code + '/open/' + $matchId).val() === true",
+              ".validate": "newData.isString() && (newData.val() === 'a' || newData.val() === 'b')"
+            }
+          }
+        }
+      }
     }
   }
 }

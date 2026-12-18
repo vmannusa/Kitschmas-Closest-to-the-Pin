@@ -19,6 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./bracket.css" />
   <style>
     :root {
       --masters: #0B3B24;
@@ -1930,6 +1931,7 @@
       <nav class="topnav" aria-label="Room Navigation">
         <button type="button" class="nav-link active" data-nav="play" id="navPlay">Home</button>
         <button type="button" class="nav-link" data-nav="scorecard" id="navScorecard">Scorecard</button>
+        <button type="button" class="nav-link" data-nav="bracket" id="navBracket">Bracket</button>
         <button type="button" class="nav-link" data-nav="rules" id="navRules">Rules</button>
       </nav>
 
@@ -2070,6 +2072,7 @@
   <div class="toast-region" id="toastRegion" aria-live="polite"></div>
 
   <script src="./config.js"></script>
+  <script src="./bracket.js"></script>
   <script>
   (() => {
     'use strict';
@@ -3087,7 +3090,7 @@
           } else {
             state.authUser = null;
           }
-          if (!state.room) render();
+          if (!state.room || state.activeTab === 'bracket') render();
         });
 
         auth.getRedirectResult().catch(() => {});
@@ -3417,7 +3420,7 @@
       room: null,
       isHost: false,
       joinedAsRole: null, // 'host' | 'guest'
-      activeTab: 'play', // 'play' | 'scorecard'
+      activeTab: urlParams.get('bracket') ? 'bracket' : 'play', // 'play' | 'scorecard' | 'bracket'
       entryMode: urlParams.get('room') ? 'join' : (NET_MODE === 'offline' ? 'passplay' : 'host'),
       tvMode: false,
       selectedBallUid: null,
@@ -4881,6 +4884,11 @@
             <p style="margin:0;font-size:0.84rem;color:var(--muted);">
               Opens a 4-letter Room Code with a scannable QR code and TV / Projector display toggle.
             </p>
+            <div style="padding-top:12px;border-top:1px solid var(--border);">
+              <button type="button" class="btn btn-outline" id="btnGoHostBracket" style="width:100%;">
+                Host KITSCHMAS 2026 Movie Bracket
+              </button>
+            </div>
           </div>
         `;
       } else if (state.entryMode === 'join') {
@@ -6025,14 +6033,19 @@
     function updateHeader() {
       const navPlay = document.getElementById('navPlay');
       const navScorecard = document.getElementById('navScorecard');
+      const navBracket = document.getElementById('navBracket');
       const topbarAction = document.getElementById('topbarAction');
 
       navPlay.textContent = state.room ? (state.room.meta.status === 'lobby' ? 'Room Lobby' : 'Putting Green') : 'Home';
       navPlay.classList.toggle('active', state.activeTab === 'play');
       navScorecard.classList.toggle('active', state.activeTab === 'scorecard');
       navScorecard.classList.toggle('hidden', !state.room);
+      if (navBracket) navBracket.classList.toggle('active', state.activeTab === 'bracket');
 
-      if (state.room) {
+      if (state.activeTab === 'bracket' && window.KitschmasBracket && window.KitschmasBracket.hasActiveEvent()) {
+        topbarAction.innerHTML = `<button type="button" class="btn-header-ghost" id="btnLeaveBracket">Leave Bracket</button>`;
+        document.getElementById('btnLeaveBracket').addEventListener('click', () => window.KitschmasBracket.leaveBracket());
+      } else if (state.room && state.activeTab !== 'bracket') {
         topbarAction.innerHTML = `<button type="button" class="btn-header-ghost" id="btnLeaveRoom">Leave Room</button>`;
         document.getElementById('btnLeaveRoom').addEventListener('click', leaveRoom);
       } else {
@@ -6044,6 +6057,10 @@
     function render() {
       updateHeader();
       const root = document.getElementById('appRoot');
+      if (state.activeTab === 'bracket' && window.KitschmasBracket) {
+        window.KitschmasBracket.render(root);
+        return;
+      }
       if (!state.room) {
         root.innerHTML = renderLanding();
         bindLandingEvents();
@@ -6131,6 +6148,15 @@
         btnCreate.addEventListener('click', doCreate);
         const hostIn = document.getElementById('hostNameInput');
         if (hostIn) hostIn.addEventListener('keydown', (e) => { if (e.key === 'Enter') doCreate(); });
+      }
+
+      const btnGoHostBracket = document.getElementById('btnGoHostBracket');
+      if (btnGoHostBracket) {
+        btnGoHostBracket.addEventListener('click', () => {
+          state.activeTab = 'bracket';
+          if (window.KitschmasBracket) window.KitschmasBracket.openHostCreate();
+          render();
+        });
       }
 
       const btnJoin = document.getElementById('btnJoinRoom');
@@ -6440,6 +6466,13 @@
       state.activeTab = 'scorecard';
       render();
     });
+    const navBracketBtn = document.getElementById('navBracket');
+    if (navBracketBtn) {
+      navBracketBtn.addEventListener('click', () => {
+        state.activeTab = 'bracket';
+        render();
+      });
+    }
     document.getElementById('navRules').addEventListener('click', openRules);
     document.getElementById('closeRulesBtn').addEventListener('click', closeRules);
     rulesDrawer.addEventListener('click', (e) => {
@@ -6550,13 +6583,45 @@
       showToast('Offline detected — Pass-and-Play continues working locally.');
     });
 
-    // Initial Boot Render & Session Restore (keeps Host/Guest in their Room across page reloads)
+    // Expose shared helpers cleanly for the companion Bracket module
+    window.KitschmasBridge = {
+      NET_MODE,
+      QRCodeSVG,
+      SoundFX,
+      showToast,
+      escapeHtml,
+      randomRoomCode,
+      randomLocalUid,
+      ensureFirebase,
+      loadFirebaseSDK,
+      signInWithGoogle,
+      signOutGoogle,
+      getAuthUser: () => state.authUser,
+      getAuthBusy: () => state.authBusy,
+      renderApp: render
+    };
+
+    // Initial Boot Render & Session Restore (keeps Host/Guest in their Room or Bracket across page reloads)
     render();
     (async function bootApp() {
       if (NET_MODE === 'firebase') {
         try { await loadFirebaseSDK(); } catch {}
       }
+      if (window.KitschmasBracket && window.KitschmasBracket.hasUrlBracketParam()) {
+        state.activeTab = 'bracket';
+        await window.KitschmasBracket.restoreOrAutoJoin();
+        return;
+      }
       await restoreSavedSession();
+      if (!state.room && window.KitschmasBracket) {
+        try {
+          const brSaved = sessionStorage.getItem('kitschmas_bracket_session_v1');
+          if (brSaved) {
+            state.activeTab = 'bracket';
+            await window.KitschmasBracket.restoreOrAutoJoin();
+          }
+        } catch {}
+      }
     })();
   })();
   </script>
