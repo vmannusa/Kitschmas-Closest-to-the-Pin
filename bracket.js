@@ -581,7 +581,10 @@
       b.SoundFX.lockIn();
       b.showToast(`Bracket ${code} created!`);
     } catch (err) {
-      brState.formError = (err && err.message) || 'Could not create bracket event.';
+      const msg = (err && err.message) || 'Could not create bracket event.';
+      brState.formError = /permission_denied/i.test(msg)
+        ? 'Firebase blocked access to /bracket. Paste the updated database.rules.json into Firebase Console → Realtime Database → Rules and click Publish, then try again.'
+        : msg;
     } finally {
       brState.busy = false;
       refreshUI();
@@ -617,7 +620,10 @@
       b.SoundFX.lockIn();
       return true;
     } catch (err) {
-      brState.formError = (err && err.message) || 'Could not open bracket.';
+      const msg = (err && err.message) || 'Could not open bracket.';
+      brState.formError = /permission_denied/i.test(msg)
+        ? 'Firebase blocked access to /bracket. Paste the updated database.rules.json into Firebase Console → Realtime Database → Rules and click Publish, then try again.'
+        : msg;
       return false;
     } finally {
       brState.busy = false;
@@ -657,9 +663,7 @@
       return;
     }
     try {
-      if (!brState.uid) {
-        brState.uid = await BracketTransport.getUid();
-      }
+      brState.uid = await BracketTransport.getUid();
       await BracketTransport.writePath(`votes/${matchId}/${brState.uid}`, side);
       const pickedTeam = side === 'a' ? m.teamA : m.teamB;
       b.SoundFX.lockIn();
